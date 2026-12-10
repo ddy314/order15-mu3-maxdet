@@ -2,18 +2,10 @@ __pycache__/
 *.py[cod]
 .venv/
 
-# Reconstructed proof artifacts
-proof/results/
-proof/new/*.json
-proof/last_three/*.json
-proof/order15_mu3_unified_audit/results/
+# Compiled binaries and large intermediate enumeration scratch tables
+code/bin/
 
-# Reconstructed revision artifacts
-data/automorphisms.json
-data/structure_verified.json
-data/sharp_reduction_verified.json
-
-# LaTeX build products (the source is tracked)
+# LaTeX build products (the source paper/paper.tex is tracked)
 paper/*.aux
 paper/*.log
 paper/*.out
@@ -21,5 +13,5 @@ paper/*.toc
 paper/*.synctex.gz
 paper/*.pdf
 
-# Submission packages and rendered copies
-output/
+# Lean 4 build cache
+lean/.lake/

@@ -1,0 +1,21 @@
+{
+  "distinct_charpolys_certified": 2823,
+  "integer_lmax_roots": 104,
+  "assemblies_tested": 1945,
+  "max_bound_over_B_exact": "59375/62208",
+  "max_bound_over_B_float": 0.9544592335390947,
+  "strictly_below_0_955": true,
+  "maximizing_configuration": {
+    "a": 13,
+    "isolates": 5,
+    "support": "4K_2 + 5K_1"
+  },
+  "per_a_max_bound_over_B": {
+    "8": 0.7155254097550758,
+    "9": 0.7318571477786323,
+    "10": 0.7588733212394427,
+    "11": 0.8026932283915197,
+    "12": 0.8663634394628547,
+    "13": 0.9544592335390947
+  }
+}

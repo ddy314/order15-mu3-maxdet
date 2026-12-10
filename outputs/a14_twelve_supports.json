@@ -1,0 +1,92 @@
+{
+  "seven_K2_unit_norm_bound_equals_B": true,
+  "strictly_exceeding_support_count": 12,
+  "all_have_at_least_2_isolates": true,
+  "all_have_at_least_7_nonsingular_vertices": true,
+  "supports": [
+    {
+      "support": "K_2 + K_2 + K_2 + K_2 + K_2 + 4K_1",
+      "isolates": 4,
+      "min_nonsingular_vertices": 10,
+      "max_bound_over_B_exact": "5875/5472",
+      "max_bound_over_B_float": 1.0736476608187135
+    },
+    {
+      "support": "K_2 + K_2 + K_2 + K_3 + 5K_1",
+      "isolates": 5,
+      "min_nonsingular_vertices": 9,
+      "max_bound_over_B_exact": "34375/32832",
+      "max_bound_over_B_float": 1.0469968323586745
+    },
+    {
+      "support": "K_2 + K_2 + K_2 + K_2 + K_2 + K_2 + 2K_1",
+      "isolates": 2,
+      "min_nonsingular_vertices": 12,
+      "max_bound_over_B_exact": "315/304",
+      "max_bound_over_B_float": 1.0361842105263157
+    },
+    {
+      "support": "K_2 + K_2 + K_2 + K_2 + P_3 + 3K_1",
+      "isolates": 3,
+      "min_nonsingular_vertices": 8,
+      "max_bound_over_B_exact": "292345869649327625/282651072544537344",
+      "max_bound_over_B_float": 1.034299523499111
+    },
+    {
+      "support": "K_2 + K_2 + K_2 + P_4 + 4K_1",
+      "isolates": 4,
+      "min_nonsingular_vertices": 10,
+      "max_bound_over_B_exact": "63370255686526375/61396357418274816",
+      "max_bound_over_B_float": 1.032150087582623
+    },
+    {
+      "support": "K_2 + K_3 + K_3 + 6K_1",
+      "isolates": 6,
+      "min_nonsingular_vertices": 8,
+      "max_bound_over_B_exact": "7240625/7091712",
+      "max_bound_over_B_float": 1.0209981736426972
+    },
+    {
+      "support": "K_2 + K_2 + K_2 + K_2 + K_3 + 3K_1",
+      "isolates": 3,
+      "min_nonsingular_vertices": 11,
+      "max_bound_over_B_exact": "33175/32832",
+      "max_bound_over_B_float": 1.0104471247563354
+    },
+    {
+      "support": "K_2 + K_2 + P_3 + K_3 + 4K_1",
+      "isolates": 4,
+      "min_nonsingular_vertices": 7,
+      "max_bound_over_B_exact": "1282880509196029375/1271929826450418048",
+      "max_bound_over_B_float": 1.0086095022837631
+    },
+    {
+      "support": "K_2 + K_2 + K_2 + K_3+leaf + 4K_1",
+      "isolates": 4,
+      "min_nonsingular_vertices": 10,
+      "max_bound_over_B_exact": "636823744154661125/631919288615929344",
+      "max_bound_over_B_float": 1.0077612056271836
+    },
+    {
+      "support": "K_2 + K_3 + P_4 + 5K_1",
+      "isolates": 5,
+      "min_nonsingular_vertices": 9,
+      "max_bound_over_B_exact": "953428775821121875/947258085881954304",
+      "max_bound_over_B_float": 1.006514264730105
+    },
+    {
+      "support": "K_2 + K_2 + bull/paw-ext(5,5) + 5K_1",
+      "isolates": 5,
+      "min_nonsingular_vertices": 9,
+      "max_bound_over_B_exact": "3836777398493734375/3814906117453028352",
+      "max_bound_over_B_float": 1.005733111213575
+    },
+    {
+      "support": "K_2 + K_2 + K_4 + 6K_1",
+      "isolates": 6,
+      "min_nonsingular_vertices": 8,
+      "max_bound_over_B_exact": "1184375/1181952",
+      "max_bound_over_B_float": 1.0020499986463072
+    }
+  ]
+}

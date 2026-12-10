@@ -1,0 +1,11 @@
+import Det15.Results
+import Det15.FanoFactorComplete
+import Det15.BalancedWeighing
+import Det15.GeneralEnergyGap
+import Det15.CapacityReplay
+import Det15.ColourBranch
+import Det15.MatchingBranch
+import Det15.TriangleNormalization
+import Det15.ColourAssemblyReplay
+import Det15.OrderFifteenReduction
+import Det15.Audit

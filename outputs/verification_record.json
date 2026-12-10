@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "total_elapsed_seconds": 198.66,
+  "timings_seconds": {
+    "compile_enumerate_components": 3.42,
+    "compile_verify_orthogonality": 1.19,
+    "run_enumerate_components": 110.86,
+    "run_verify_components_alt": 37.46,
+    "run_verify_maximality": 12.09,
+    "run_verify_constructions": 12.97,
+    "run_verify_orthogonality": 20.68
+  },
+  "summary": {
+    "component_classes_excluding_k1": 278669,
+    "component_max_vertices": 11,
+    "a13_max_bound_over_B": 0.9544592335390947,
+    "a14_strictly_exceeding_supports": 12,
+    "a15_isolate_survivors": 0,
+    "a15_no_isolate_equal_spectrum_pairs": 22,
+    "a15_surviving_pairs": 1,
+    "bw16_10_designs_checked": 3,
+    "bw16_10_exists": false,
+    "bw25_16_squared_det_H51": 1057114792414440149643233787064103091757366419396102689010795846791865017691921639800832,
+    "extremizer_classes": 18,
+    "orthogonality_capacity_M3_15": 9
+  }
+}

@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\N}{\mathrm N}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\nul}{null}
+
+\title{The maximal determinant of order 15\\ over the third roots of unity}
+\author{Daoyu Dong \and P\'adraig \'O Cath\'ain \and Qichao Wang}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the maximal determinant of a $15\times15$ matrix with entries in the third roots of unity.
+This is the smallest order at which orthogonal rows exist but the Hadamard bound is not attained.
+The proof compares the Gram matrices of the rows and of the columns through the identity $(HH^*)H=H(H^*H)$,
+which reduces the problem to a finite search over graphs. 
+
+The extremal matrix belongs to a family built from balanced weighing matrices, of which we give a second member. 
+At every order divisible by three where the Hadamard bound is not attained, we bound the energy of the Gram matrix from below.
+\end{abstract}
+
+\section{Introduction}
+
+Hadamard showed that an $n\times n$ complex matrix $H$ with entries of modulus one satisfies $\det HH^* \leq n^n$, with equality if and only if $HH^*=nI$, \cite{Hadamard, Survey}. For an $n \times n$ matrix $M$ with entries in the $k$th roots of unity, the Hadamard bound cannot be attained unless there exists a vanishing sum of $n$ $k$th roots of unity. In particular, the Hadamard bound is not attained over $\{ \pm 1\}$ when $n>1$ is odd. For $n\equiv1\pmod 4$ a classical result of Barba gives $\det MM^\top\le(2n-1)(n-1)^{n-1}$, with equality exactly when, up to permutation and negation of rows, $MM^\top=(n-1)I+J$, where $J$ is the all-ones matrix; this requires $2n-1$ to be a square, \cite{Barba}. When $n\equiv3\pmod 4$ the behaviour is more subtle, and it is unknown whether the bound of Ehlich is ever attained; Tamura has shown that it is not attained for $n<511$, \cite{Ehlich, Tamura}. 
+
+Now let $\omega=e^{2\pi i/3}$ and $\mu_3=\{1,\omega,\omega^2\}$. A matrix with entries in $\mu_3$ meeting the Hadamard bound is a Butson matrix $BH(n,3)$, and exists only if $3\mid n$, \cite{Butson}. When $3\nmid n$ no two rows over $\mu_3$ are orthogonal, and Nu\~nez Ponasso showed that Barba's bound $|\det H|^2\le(2n-1)(n-1)^{n-1}$ holds for $n>2$, \cite{Nunez,NP}; it can be attained only if $n\equiv1\pmod 3$. For $n\equiv2\pmod 3$ Munemasa and Nu\~nez Ponasso~\cite{MNP} obtained a sharper bound.
+
+In this paper we address the more delicate case in which pairs of rows are orthogonal but a full orthogonal set of vectors over $\mu_k$ does not exist. For matrices with entries in $\mu_3$, we have $\det H\in\mathbb Z[\omega]$, so a further necessary condition is that $n^n$ be a norm from $\mathbb Z[\omega]$; this fails when $n$ is odd and some prime congruent to $2$ modulo $3$ divides $n$ to an odd power. The smallest such order divisible by three is $n=15$. Lampio and \"Osterg\aa rd showed that at most nine vectors of length $15$ over $\mu_3$ are mutually orthogonal, and that nine are possible, \cite{LO}. 
+
+The real case, due to Ehlich~\cite{Ehlich} and Wojtas~\cite{Wojtas}, is illuminating: when $n\equiv2\pmod 4$, there exist orthogonal pairs of vectors with entries in $\{\pm 1\}$ but no orthogonal triples. Let $w(u)$ be the number of entries of a $\pm1$ vector $u$ equal to $-1$. Two such vectors $u$ and $v$ of length $n$ differ in a number of coordinates congruent to $w(u)+w(v)$ modulo $2$, so
+\[
+ u\cdot v\equiv n+2\bigl(w(u)+w(v)\bigr)\pmod 4.
+\]
+Let $n\equiv2\pmod 4$, and divide the rows of $M$ into two classes by the parity of $w$; negating or permuting rows and columns preserves this partition. Two rows in the same class have inner product congruent to $2$ modulo $4$, which is not zero, while two rows in different classes may be orthogonal. If the classes have $r$ and $n-r$ rows, let $A$ and $D$ be the principal submatrices of $MM^\top$ on them. Fischer's inequality~\cite{Fischer} gives $\det MM^\top\le\det A\det D$, and Ehlich and Wojtas showed that each factor is at most the determinant of $(n-2)I+2J$ of the same size, so
+\[
+ \det MM^\top\le(n-2)^{n-2}(n-2+2r)(3n-2-2r)\le(2n-2)^2(n-2)^{n-2},
+\]
+with equality on the right only if $r=n/2$. Over $\mu_3$ the \emph{colour} of a row is the sum of the exponents of its entries modulo $3$; this takes the place of the parity of $w$. Rows of the same colour can be orthogonal, and rows of different colours cannot (Lemma~\ref{lem:colours}). The entries of the Gram matrix that must be nonzero therefore lie between the colour classes, so maximising the determinant pushes the rows into one large class instead of balancing them. 
+
+Our second main ingredient is a development of a computational method first devised by Moyssiadis and Kounias which computes maximal determinants by ruling out every candidate Gram matrix of larger determinant, \cite{MK82}. It has settled the problem for $\pm1$ matrices at orders $15$, $17$, $19$, $21$ and $37$, \cite{MK82,CKM87,Orrick,Brent}. In the real case, deciding whether a candidate $G$ factors as $MM^{\top}$ for a matrix $M$ with entries $\pm1$ is the key difficulty. We set $G=HH^*$ and $K=H^*H$, which satisfy $GH=HK$, so that $H$ intertwines the two Gram matrices. Because the entries of $H$ have modulus one, this identity gives linear conditions relating the eigenspaces of $G$ to those of $K$ (Lemma~\ref{lem:spectral}), which depend only on the graphs recording the nonzero entries of $G$ and $K$ and on the spectra of their components. These conditions, with a determinant bound of the usual kind, leave a single pair of candidates for $G$ and $K$, which we exclude directly. 
+
+The maximal determinants over $\mu_3$ for $n\le13$ were determined by Nu\~nez Ponasso~\cite{Nunez}. At orders $14$ and $15$, a greedy search proposed by Wagner resulted in candidate maximal determinant matrices; Nu\~nez Ponasso asked whether the matrices were maximal~\cite[\S5.3.3]{NP}. Very recently, Naugle announced a computer-assisted proof, formalised in Lean, for order $14$~\cite{Naugle}. Our contribution is the analogous result for $n = 15$. 
+
+\begin{theorem}\label{thm:main}
+The maximal value of $|\det H|$ over $15\times15$ matrices with entries in $\mu_3$ is $2^{11}3^{10}\sqrt{19}$.
+\end{theorem}
+
+In addition to this result, we show that the extremal matrix of order 15 is the first of a family built from balanced weighing matrices (Section~\ref{sec:construction}), and at every order divisible by three the identity $GH=HK$ bounds the energy of $G$ from below (Section~\ref{sec:energy}).
+
+
+\section{Matrices from balanced weighing matrices}\label{sec:construction}
+
+A \emph{weighing matrix} $W(v,w)$ is a $v\times v$ matrix over $\{0,\pm1\}$ with $WW^\top=wI$. It is \emph{balanced}, written $BW(v,w)$, if the positions of its nonzero entries form the incidence matrix of a symmetric $2$-design, \cite{Mu}. Let $J$ be an all-ones matrix, $\one$ an all-ones vector, and
+\[
+ P=\begin{pmatrix}\omega&\omega^2\\ \omega^2&\omega\end{pmatrix}.
+\]
+
+\begin{proposition}\label{prop:construction}
+Let $W$ be a $BW(v,6s-2)$ with $v=9s-2$. Replace each entry $0$, $1$, $-1$ of $W$ by the block $J_2$, $P$, $\overline P$ respectively, to obtain a $2v\times2v$ matrix $M$. Then
+\[
+ H=\begin{pmatrix}M&\omega^2\one\\ \one^\top&1\end{pmatrix}
+\]
+has order $n=18s-3$ and $|\det H|^2=(n-3)^v(n+3)^{v-1}(n^2+3)$.
+\end{proposition}
+
+\begin{proof}
+The zeros of $W$ form a symmetric $(9s-2,3s,s)$ design. Let $N$ be its incidence matrix, so that $NN^\top=2sI+sJ$ and $NJ=3sJ$. Let $E$ and $F$ be the orthogonal projections of $\mathbb C^2$ onto the lines spanned by $(1,1)$ and $(1,-1)$. Then $J_2=2E$ and $P=-E+i\sqrt3\,F$, so
+\[
+ M=(3N-J)\otimes E+i\sqrt3\,W\otimes F .
+\]
+Here $(3N-J)(3N-J)^\top=(n+3)I-2J$ and $3WW^\top=(n-3)I$, and the last column of $H$ contributes $2J\otimes E$ to the Gram matrix of the first $2v$ rows. Since $EF=0$, that Gram matrix is $(n+3)I\otimes E+(n-3)I\otimes F$. Every row of $M$ sums to $2$, so each of the first $2v$ rows has inner product $2+\omega^2=1-\omega$ with the last row. Hence
+\[
+ HH^*=\begin{pmatrix}I_v\otimes\begin{pmatrix}n&3\\3&n\end{pmatrix}&(1-\omega)\one\\ (1-\omega^2)\one^\top&n\end{pmatrix}.
+\]
+Its eigenvalues are $n-3$ with multiplicity $v$, $n+3$ with multiplicity $v-1$, and the two eigenvalues of $\left(\begin{smallmatrix}n+3&\sqrt{6v}\\ \sqrt{6v}&n\end{smallmatrix}\right)$, whose product is $n(n+3)-6v=n^2+3$.
+\end{proof}
+
+For $s=1$ the matrix
+\[
+ W_7=\begin{pmatrix}
+ 0&0&+&-&0&+&+\\
+ -&0&0&+&-&0&+\\
+ -&0&+&0&+&-&0\\
+ 0&-&0&+&+&+&0\\
+ 0&+&-&0&+&0&+\\
+ +&-&0&0&0&-&+\\
+ -&-&-&-&0&0&0
+ \end{pmatrix}
+\]
+is a $BW(7,4)$ whose zeros form the Fano plane. The resulting matrix $H_{15}$ has $|\det H_{15}|^2=12^7\,18^6\,228=2^{22}3^{20}19$. Interchanging the two rows or the two columns of a block interchanges $P$ and $\overline P$ and fixes $J_2$, so each pair of signed permutation matrices $(X,Y)$ with $XW_7Y^\top=W_7$ gives an automorphism of $H_{15}$; with the scalars these form a group $C_3\times C_2\times\mathrm{GL}(3,2)$ of order $1008$.
+
+For $s=2$ no $BW(16,10)$ exists~\cite{repo}. For $s=3$ a $BW(25,16)$ exists; one is given in the repository~\cite{repo}. The resulting matrix $H_{51}$ has $|\det H_{51}|^2=48^{25}\,54^{24}\,2604$, so that $|\det H_{51}|>0.9311\cdot51^{51/2}$. In general the matrix of Proposition~\ref{prop:construction} satisfies
+\[
+ |\det H|^2=n^n\exp\bigl(-\tfrac{15}{2n}+O(n^{-2})\bigr),
+\]
+so its determinant approaches the Hadamard bound as $s$ grows. When $v$ is odd, $\det(W)^2=w^v$ requires $w=6s-2$ to be an even square, giving $n=12r^2+3$ with $3\nmid r$ (subject also to the Bruck--Ryser--Chowla condition on the underlying design); when $v$ is even, the Bruck--Ryser--Chowla theorem requires the design order $2s$ to be a square, giving $n=36r^2-3$. The first two members of the first family ($n=15,51$) exist, whereas the first member of the second ($n=33$) does not.
+
+
+\section{Maximality at order 15}\label{sec:max}
+
+Throughout this section and the next, $3\mid n$, $H$ is an $n\times n$ matrix with entries in $\mu_3$, $G=HH^*$ and $K=H^*H$, and $\N(z)=z\bar z$. Two such matrices are \emph{equivalent} if one is obtained from the other by permuting rows and columns and multiplying rows and columns by elements of $\mu_3$; equivalence preserves $|\det H|$. Let $B=2^{22}3^{20}19=|\det H_{15}|^2$. The matrix $\overline{H_{15}}$ is equivalent to the bordered circulant matrix given in~\cite{MNP}.
+
+\subsection{Energy and the determinant}\label{sec:energyQ}
+
+The \emph{energy} of $H$ is
+\[
+ Q=\sum_{i<j}\N(G_{ij})=\tfrac12\bigl(\operatorname{tr}G^2-n^3\bigr).
+\]
+It is unchanged by equivalence, and, since $\operatorname{tr}G^2=\operatorname{tr}K^2$, by replacing $H$ with $H^*$.
+
+\begin{lemma}\label{lem:envelope}
+Let $t=\sqrt{2Q/(n(n-1))}$. Then
+\[
+ \det G\le(n-t)^{n-1}\bigl(n+(n-1)t\bigr),
+\]
+and the right-hand side is a decreasing function of $Q$.
+\end{lemma}
+
+\begin{proof}
+The eigenvalues $x_1,\dots,x_n$ of $G$ are nonnegative, with $\sum x_i=n^2$ and $\sum x_i^2=n^3+2Q$. At a maximum of $\sum\log x_i$ under these two constraints, Lagrange multipliers give $1/x_i=\theta+2\phi x_i$ for all $i$, so the $x_i$ take at most two values $p<q$, and $2\phi=-1/(pq)$. If $q$ occurred twice, moving those two coordinates apart at equal rates would preserve both constraints to first order, and the second derivative of the Lagrangian in that direction would be $2(1/(pq)-1/q^2)>0$, which is impossible. So $q$ occurs once, and the constraints give $p=n-t$ and $q=n+(n-1)t$. The derivative of the logarithm of the bound with respect to $t$ is $-n(n-1)t/(pq)$.
+\end{proof}
+
+At $n=15$ the bound with $t=319/250$ is less than $B$, and $Q\ge171$ gives $t>319/250$. So if $\det G>B$ then $Q\le170$.
+
+\subsection{Colours of rows and columns}\label{sec:colours}
+
+\begin{definition}
+The \emph{colour} of a row of $H$ is the sum of the exponents of its entries modulo~$3$, and the colour of a column is defined in the same way. The rows of a given colour form a \emph{colour class}.
+\end{definition}
+
+Multiplying a row by an element of $\mu_3$ does not change its colour, since $3\mid n$, and multiplying a column by $\omega^e$ adds $e$ to the colour of every row. So the sizes of the colour classes of the rows, and of the columns, are invariants of equivalence; replacing $H$ by $H^*$ exchanges the two. The vectors of colour $0$ are the \emph{balanced} vectors of Nu\~nez Ponasso~\cite{Nunez}, who used them to normalise matrices of order $n$ with $3\nmid n$, and showed that the inner product of two balanced vectors of length $n$ lies in $n+3\mathbb Z[\omega]$; for colour $0$ this is the first statement of the next lemma.
+
+\begin{lemma}\label{lem:colours}
+The inner product of two rows of the same colour lies in $3\mathbb Z[\omega]$. The inner product of two rows of different colours has norm congruent to $3$ modulo~$9$. If the colour classes have sizes $a$, $b$ and $c$, then $Q\ge3(ab+ac+bc)$ and $Q\equiv3(ab+ac+bc)\pmod 9$.
+\end{lemma}
+
+\begin{proof}
+Put $\delta=1-\omega$, so that $\delta^2=-3\omega$ and $\omega^e\equiv1-e\delta$ modulo $3\mathbb Z[\omega]$. Summing over the $n$ coordinates, the inner product of rows with colours $r$ and $r'$ is congruent to $(r'-r)\delta$ modulo $3\mathbb Z[\omega]$, since $3\mid n$. If $z=\pm\delta+3y$ with $y\in\mathbb Z[\omega]$, then $\N(z)=3+9\N(y)\pm3(\delta\bar y+\bar\delta y)$, and $\delta\bar y+\bar\delta y\in3\mathbb Z$.
+\end{proof}
+
+Since $a+b+c\equiv0\pmod 3$, we have $ab+ac+bc\equiv-(a-b)^2\pmod 3$, so $Q\equiv0$ or $6\pmod 9$, and $Q\equiv0$ only if $a\equiv b\equiv c\pmod 3$. At $n=15$, the bound $Q\le170$ therefore improves to $Q\le168$ whenever $\det G>B$.
+
+\subsection{Graphs of nonzero inner products}\label{sec:graph}
+
+\begin{definition}
+Let $\Gamma$ be the graph on the rows of $H$ in which distinct rows $i$ and $j$ are adjacent when $G_{ij}\neq0$.
+\end{definition}
+
+By Lemma~\ref{lem:colours}, rows of different colours are always adjacent, and the principal submatrix of $G$ on a colour class is $nI+3T$, where $T$ is Hermitian with entries in $\mathbb Z[\omega]$ and zero diagonal. So $\Gamma$ is the join of the subgraphs induced on the colour classes; the subgraph induced on a class is its \emph{support}, the graph of the nonzero entries of $T$, and each of its edges contributes at least $9$ to $Q$. A component of a support with one vertex is an \emph{isolate}. A set of rows is independent in $\Gamma$ exactly when its rows are mutually orthogonal. The colouring of the rows is \emph{pure} if all rows have the same colour. Let $M$ be a largest colour class of rows and $a=|M|$, and from now on let $T$ be the matrix for $M$; then $T=\bigoplus_DT_D$, where $D$ runs over the components of the support of $M$ and $T_D$ is the principal submatrix of $T$ on $D$. For the columns, $M'$, $a'$ and $S=\bigoplus_CS_C$ are defined in the same way from $K$, and the supports of $M$ and $M'$ are the \emph{row support} and the \emph{column support}. For $H_{15}$, the first fourteen rows have colour $2$ and the last has colour $0$; the support of the fourteen is $7K_2$, one edge for each block $\left(\begin{smallmatrix}n&3\\3&n\end{smallmatrix}\right)$ of $HH^*$, and $\Gamma$ is $7K_2$ joined to a single vertex, with $Q=7\cdot9+14\cdot3=105$.
+
+From now on $n=15$ and $\det G>B$, so that $Q\le168$ and $G$ is positive definite. By the theorem of Lampio and \"Osterg\aa rd~\cite{LO} no support has an independent set of size ten, so a support on $m$ rows has at least $m-9$ edges. Hence there are at most $18$ edges inside colour classes, and the bound $Q\ge3(ab+ac+bc)+9\sum_m\max(0,m-9)$, where $m$ runs over the sizes of the classes, restricts them: the largest class has at least $8$ rows, and there are three nonempty classes only if it has at least $11$. The rest of the proof is organised by $a$, and applies equally to $H^*$. Section~\ref{sec:components} shows that every component of the support of $M$ lies in a finite list, and each value of $a$ is then excluded by a test on disjoint unions of its members: a one-sided bound on $\det G$ for $a\le13$ (Section~\ref{sec:a13}), the isolates of the row and column supports for $a=14$ (Section~\ref{sec:a14}), and the spectra of the components, through $GH=HK$, for $a=15$ (Section~\ref{sec:a15}).
+
+\subsection{Components of large determinant}\label{sec:components}
+
+For a component $D$ of the support of $M$ let $\rho_D=\det(I+T_D/5)$, and let $u_D$ be the sum of the norms of the entries of $T_D$ above the diagonal, so that $9\sum_Du_D\le Q$. These entries lie in the set $L$ of the $45$ numbers $z/3$ with $z\neq0$ in $3\mathbb Z[\omega]$ an inner product of two vectors of length $15$ over $\mu_3$.
+
+\begin{lemma}\label{lem:components}
+Every component $D$ of the support of $M$ has $\rho_D>B/15^{15}$ and $u_D\le18$. If $v$ is a vertex of $D$ and $D-v$ is connected, then $\rho_{D-v}\ge\rho_D$.
+\end{lemma}
+
+\begin{proof}
+By Hadamard's inequality each $\rho_D\le1$, and with Fischer's inequality $B<\det G\le\det(15I+3T)\cdot15^{15-a}=15^{15}\prod_D\rho_D$. Since $9u_D\le Q\le168$, $u_D\le18$. Fischer's inequality gives $\rho_D\le\rho_{D-v}$.
+\end{proof}
+
+Here $B/15^{15}\approx0.6346$. Every connected graph has a vertex whose removal leaves it connected, so by the lemma every possible $T_D$ is obtained from a possible $T_{D-v}$ by adding a row and a column. We built the list in this way, one vertex at a time starting from the $1\times1$ zero matrix: we added rows with entries in $\{0\}\cup L\cup-L$, retained the matrices with connected graph that remain positive definite and satisfy the bounds of the lemma ($\rho_D>B/15^{15}$ and $u_D\le18$, preserving positive definiteness at each extension by Cauchy interlacing), and kept one matrix from each class under simultaneous permutation of rows and columns and conjugation by diagonal matrices over $\pm\mu_3$, operations that preserve the characteristic polynomial. In exact arithmetic this gives $278{,}669$ nontrivial classes, none with more than eleven vertices~\cite{repo}, and every component of the support of $M$ is equivalent to one of them.
+
+\subsection{At most thirteen rows of one colour}\label{sec:a13}
+
+\begin{lemma}\label{lem:oneside}
+With $D$ running over the components of the support of $M$,
+\[
+ \det G\ \le\ 15^a\prod_D\rho_D\cdot\Bigl(15-\sum_D\frac{|D|}{5+\lambda_{\max}(T_D)}\Bigr)^{15-a}.
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume that $G$ is positive definite. Order the rows so that $G=\left(\begin{smallmatrix}A&Z\\Z^*&C\end{smallmatrix}\right)$ with $A=15I+3T$, so that $\det A=15^a\prod_D\rho_D$. Then $\det G=\det A\cdot\det(C-Z^*A^{-1}Z)$, and by Hadamard's inequality the second factor is at most $\prod_z(15-z^*A^{-1}z)$, the product over the columns $z$ of $Z$. Every entry of $z$ is an inner product of rows of different colours, so it has norm at least~$3$. Since $A^{-1}=\bigoplus_D(15I+3T_D)^{-1}$, we have $z^*A^{-1}z\ge\sum_D\|z_D\|^2/(15+3\lambda_{\max}(T_D))\ge\sum_D|D|/(5+\lambda_{\max}(T_D))$.
+\end{proof}
+
+Since $8\le a\le14$, we have $ab+ac+bc\ge a(15-a)\ge14$, so $\sum_Du_D\le14$ by Lemma~\ref{lem:colours}. The eigenvalues of $T_D$ sum to zero and their squares sum to $2u_D$, so $\lambda_{\max}(T_D)^2\le2u_D\le28$. As $\sum_D|D|=a$, Lemma~\ref{lem:oneside} then gives $\det G\le B$ unless $\rho_D>0.697$ for every $D$. For these components a second program, which starts from the connected graphs and searches their labellings, finds the same graphs and characteristic polynomials~\cite{repo}. We evaluated the bound of Lemma~\ref{lem:oneside} on every support of $M$ with $a\le13$ formed from these components and isolates, with no independent set of size ten and $9\sum_Du_D+3(ab+ac+bc)\le168$, certifying each $\lambda_{\max}(T_D)$ by an integer root of the characteristic polynomial of $T_D$ or by rational bounds. It is largest for $a=13$ and the support $4K_2\sqcup5K_1$, where it is less than $0.955\,B$. So if $\det G>B$ then $a\ge14$, and likewise $a'\ge14$.
+
+\subsection{Fourteen rows of one colour}\label{sec:a14}
+
+\begin{lemma}\label{lem:frame}
+Let $Y$ be an $n\times r$ matrix with entries of modulus one and $Y^*Y=nI$. Then any $d$ rows of $Y$ form a matrix of rank at least $dr/n$.
+\end{lemma}
+
+\begin{proof}
+The singular values of $Y$ are all $\sqrt n$, so those of the $d$ rows are at most $\sqrt n$, and the sum of their squares is the sum of the squared moduli of the entries, $dr$.
+\end{proof}
+
+\begin{lemma}\label{lem:isolates}
+Suppose that $a=a'=n-1$, that the column support has $r'\ge1$ isolates, and that the row support has at least one. Then for every union $U$ of components of the row support,
+\[
+ (|U|+1)\,r'\le n\,(\nul T_U+1).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $h$ and $h'$ be the row and the column outside $M$ and $M'$. We may assume that row $h$ and column $h'$ consist of ones. Let $R'$ be the set of isolates of the column support, and for $j\in R'$ let $y_j$ be the restriction of column $j$ of $H$ to $M$. Column $j$ of $K$ is $ne_j+K_{h'j}e_{h'}$, so column $j$ of $HK=GH$ gives
+\[
+ 3\,(Ty_j)_i+G_{ih}=K_{h'j}\qquad(i\in M).
+\]
+If $i$ is an isolate of the row support then $(Ty_j)_i=0$, so $K_{h'j}=G_{ih}$ is the same for all $j\in R'$. Hence $Ty_j$ does not depend on $j$, and $T(y_j-y_{j'})=0$ for $j,j'\in R'$. Let $Y$ be the submatrix of $H$ in rows $U\cup\{h\}$ and columns $R'$. If $c\in\mathbb C^{R'}$ has coordinate sum zero, then $Yc$ vanishes in row $h$ and its restriction to $U$ lies in the kernel of $T_U$; hence $\rank Y\le\nul T_U+1$. The columns of $H$ in $R'$ are mutually orthogonal, so $(|U|+1)r'\le n\rank Y$ by Lemma~\ref{lem:frame}.
+\end{proof}
+
+Suppose that $a=14$ and $\det G>B$. Then $Q\equiv3\cdot14\equiv6\pmod 9$, so the columns are not of pure colour, and $a'=14$ by Section~\ref{sec:a13}. For the support $7K_2$, Lemma~\ref{lem:oneside} gives $\det G\le216^7(15-\tfrac73)=B$, with equality at unit edge norms and strict inequality otherwise. Exactly twelve other supports on $14$ vertices, with no independent set of size ten, have a bound greater than $B$ in Lemma~\ref{lem:oneside} for some choice of the matrices $T_D$. Each has at least two isolates, and its components $D$ with $T_D$ nonsingular cover at least seven vertices. If the row support is one of them, Lemma~\ref{lem:isolates} with $U$ the union of those components gives $8r'\le15$, so the column support has at most one isolate; but the column support is also one of the twelve. So $a=14$ is impossible when $\det G>B$.
+
+\subsection{Rows of a single colour}\label{sec:a15}
+
+For a Hermitian matrix $X$ and a real number $\lambda$, let $E_\lambda(X)$ be the orthogonal projection onto the $\lambda$-eigenspace of $X$, which is zero unless $\lambda$ is an eigenvalue.
+
+\begin{lemma}\label{lem:spectral}
+Suppose that the rows and the columns of $H$ are of pure colour. For components $D$ of the row support and $C$ of the column support, and for real $\lambda$, let $x_\lambda(D,C)$ be the sum of the squared moduli of the entries of $E_\lambda(T_D)H_{DC}$. Then $E_\lambda(T_D)H_{DC}=H_{DC}E_\lambda(S_C)$, and
+\begin{gather*}
+ \sum_\lambda x_\lambda(D,C)=|D|\,|C|,\\
+ \sum_Cx_\lambda(D,C)=(15+3\lambda)\rank E_\lambda(T_D),\qquad
+ \sum_Dx_\lambda(D,C)=(15+3\lambda)\rank E_\lambda(S_C).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Here $G=15I+3T$ and $K=15I+3S$, so $TH=HS$ and hence $T_DH_{DC}=H_{DC}S_C$. It follows that $f(T_D)H_{DC}=H_{DC}\,f(S_C)$ for every polynomial $f$, which gives the first assertion. Consequently $H_{DC}=\sum_\lambda E_\lambda(T_D)H_{DC}E_\lambda(S_C)$, an orthogonal decomposition of a matrix whose $|D|\,|C|$ entries have modulus one; this is the first sum. For the second, $\sum_Cx_\lambda(D,C)$ is the trace of $E_\lambda(T_D)\,(15I+3T_D)\,E_\lambda(T_D)=(15+3\lambda)E_\lambda(T_D)$. The third is the second applied to $H^*$.
+\end{proof}
+
+If row $i$ is an isolate then $H_{iC}=H_{iC}E_0(S_C)$ for every $C$. So $S_C$ has a kernel vector with entries in $\mu_3$: unless $C$ is an isolate, $S_C$ is singular and $C$ has no vertex of degree one.
+
+Suppose that $a=15$ and $\det G>B$. Then $a'=15$ by Sections~\ref{sec:a13} and~\ref{sec:a14}, and the components of both supports are in the list of Section~\ref{sec:components}. We formed every row support and every column support from that list and isolates with no independent set of size ten and with $\det(15I+3T)$ greater than $B$ and a norm from $\mathbb Z[\omega]$, and tested every pair for which $T$ and $S$ have the same characteristic polynomial, as $G$ and $K$ do. If the row support has an isolate then, by the remark above, the column support consists of isolates and of components $C$ with $S_C$ singular and no vertex of degree one, and every such support has an independent set of size ten or a determinant that is at most $B$ or not a norm; the same holds with rows and columns exchanged. If neither support has an isolate, each has between nine and eleven edges, and the system of Lemma~\ref{lem:spectral} has a nonnegative solution for exactly one pair: both supports are $K_3\sqcup6K_2$, every nonzero entry of $T$ and $S$ has norm one, and the triangles $T_\Delta$ and $S_{\Delta'}$ have eigenvalues $1,1,-2$. For every other pair, either some component of one support has no eigenvalue in common with some component of the other, so that the first equation of Lemma~\ref{lem:spectral} has no terms, or a rational dual vector, checked with rational intervals for the eigenvalues, proves that the system has no nonnegative solution. Lemma~\ref{lem:triangle} shows that the remaining pair does not occur.
+
+\begin{lemma}\label{lem:triangle}
+There is no $15\times15$ matrix over $\mu_3$ with rows and columns of pure colour whose row and column supports are both $K_3\sqcup6K_2$, with every nonzero entry of $T$ and $S$ of norm one and with eigenvalues $1,1,-2$ on the triangles.
+\end{lemma}
+
+\begin{proof}
+The eigenvalue $-2$ belongs only to $T_\Delta$ and $S_{\Delta'}$, so by Lemma~\ref{lem:spectral} $x_{-2}(\Delta,\Delta')=9=|\Delta|\,|\Delta'|$ and $H_{\Delta\Delta'}$ has rank one. After rescaling rows and columns, $H_{\Delta\Delta'}=J_3$ and $T_\Delta=S_{\Delta'}=I-J$. Let $D=\{i,j\}$ be a pair of rows; after rescaling row $j$, $T_{ij}=\pm1$. Since $-1$ is not an eigenvalue of $S_{\Delta'}$, $E_{-1}(T_D)H_{D\Delta'}=0$. If $T_{ij}=-1$ this says that rows $i$ and $j$ sum to zero on $\Delta'$, which is impossible for cube roots of unity. So $T_{ij}=1$ and rows $i$ and $j$ agree on $\Delta'$. Since $H_{D\Delta'}E_{-2}(S_{\Delta'})=0$, the entries of this common restriction sum to zero, and after rescaling both rows it is $w=(1,\omega,\omega^2)$ or $\bar w$. Likewise the two columns of each pair restrict to $w^\top$ or $\bar w^\top$ on $\Delta$.
+
+Rows $1$ and $2$ of $\Delta$ have inner product $-3$, of which $3$ comes from $\Delta'$; if $k$ of the six pairs of columns restrict to $w^\top$, the rest is $2k\omega^2+2(6-k)\omega$, so $k=3$. Likewise three pairs of rows restrict to $w$. For pairs $D$ and $C$ the block $H_{DC}$ commutes with $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, so it is $\left(\begin{smallmatrix}\beta&\gamma\\\gamma&\beta\end{smallmatrix}\right)$ with $\beta,\gamma\in\mu_3$. Put $s_{DC}=\beta+\gamma$, which is $2\beta$ if $\beta=\gamma$ and is otherwise the negative of a cube root of unity. The two rows of $D$ have inner product $3$, all of it from $\Delta'$, so $\sum_C2\,\mathrm{Re}(\beta\bar\gamma)=0$; each term is $2$ or $-1$, hence $\beta=\gamma$ for exactly two of the six $C$. Each row of $D$ is orthogonal to the rows of $\Delta$; as $w$ and $\bar w$ are linearly independent, this says that the $s_{DC}$ sum to zero over the three $C$ that restrict to $w^\top$, and over the other three. Three such numbers with at most two of the form $2\beta$ sum to zero only if they are $2\beta,-\beta,-\beta$ in some order or $-1,-\omega,-\omega^2$; as exactly two of the six have the form $2\beta$, the former holds in both groups. The same applies to columns. Hence the $6\times6$ matrix $(s_{DC})$, with the pairs grouped by their restrictions, consists of four blocks $\varepsilon(3P-J_3)$ with $\varepsilon\in\mu_3$ and $P$ a permutation matrix.
+
+Finally, let the rows of $D$ restrict to $w$ and those of $D'$ to $\bar w$. The four inner products of a row of $D$ with a row of $D'$ are zero, and the restrictions to $\Delta'$ are orthogonal, so $\sum_Cs_{DC}\,\overline{s_{D'C}}=0$. But two rows of blocks $\varepsilon(3P-J)$ and $\varepsilon'(3P'-J)$ have inner product $6\varepsilon\bar\varepsilon'$ or $-3\varepsilon\bar\varepsilon'$, so the sum has two terms, each $6$ or $-3$ times a cube root of unity, and such terms do not cancel.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $\det G>B$ then $Q\le168$, and Sections~\ref{sec:a13} to~\ref{sec:a15} exclude every value of $a$. So $|\det H|^2=\det G\le B$ for every $15\times15$ matrix $H$ over $\mu_3$, and $H_{15}$ attains this bound.
+\end{proof}
+
+Besides $H_{15}$, seventeen further equivalence classes of matrices attain the bound; representatives are given in~\cite{repo}.
+
+\section{Energy and orthogonal rows at orders divisible by three}\label{sec:energy}
+
+At a general order the search of Section~\ref{sec:max} is not available, but Lemmas~\ref{lem:colours} and~\ref{lem:frame} still bound the energy from below. Let $3\mid n$ and let $H$, $G$, $K$ and $Q$ be as in Section~\ref{sec:max}.
+
+\begin{lemma}\label{lem:complete}
+Any $n-1$ mutually orthogonal vectors of length $n$ over $\mu_3$ extend to a $BH(n,3)$.
+\end{lemma}
+
+\begin{proof}
+Let the vectors be the rows of $X$. Then $nI-X^*X$ is positive semidefinite of rank one with diagonal entries $1$, so its entries have modulus one. Since $3\mid n$ they are units of $\mathbb Z[\omega]$ congruent to $1$ modulo $1-\omega$, so they lie in $\mu_3$, and the conjugate transpose of any column completes $X$.
+\end{proof}
+
+\begin{theorem}\label{thm:gap}
+If no $BH(n,3)$ exists, then $Q\ge\min\bigl\{\tfrac92n,\ 3n+9\sqrt{2n}-21\bigr\}$.
+\end{theorem}
+
+\begin{proof}
+Since a $BH(3,3)$ and a $BH(6,3)$ exist, $n\ge9$. Suppose first that the rows and the columns are of pure colour. Then $G=nI+3T$ and $K=nI+3S$, where $T$ and $S$ are Hermitian matrices over $\mathbb Z[\omega]$ with zero diagonal, nonzero since $H$ is not a $BH(n,3)$, and $TH=HS$. Let $e$ and $e'$ be the numbers of nonzero entries above the diagonal of $T$ and of $S$, so that $Q\ge9e$ and $Q\ge9e'$. If $T$ has no zero row then $e\ge n/2$, and likewise for $S$. Suppose that both have zero rows, and let $T$ have $v$ nonzero rows and $S$ have $v'$, where we may assume $v\ge v'$. Some nonzero row $i$ of $T$ has $d\le2e/v$ nonzero entries. Let $Y$ consist of the $n-v'$ columns of $H$ indexed by the zero columns of $S$; they are mutually orthogonal and $TY=0$. Row $i$ of this equation is a linear dependence among $d$ rows of $Y$, so $d(n-v')\le n(d-1)$ by Lemma~\ref{lem:frame}. Hence $n\le dv'\le2e$. In every case $Q\ge9n/2$.
+
+Otherwise, replacing $H$ by $H^*$ if necessary, the rows have colour classes of sizes $x\ge y\ge z$ with $y\ge1$, and $Q\ge3\sigma$ with $\sigma=xy+xz+yz$, by Lemma~\ref{lem:colours}. If $x\le n-2$ then $\sigma\ge x(n-x)\ge2(n-2)$, so $Q\ge6(n-2)\ge9n/2$. If $x=n-1$ then $\sigma=n-1$ and $Q\equiv6\pmod 9$, so the columns are not of pure colour, and we may assume that they too have a colour class of $n-1$ columns. Let the row support have $u$ vertices that are not isolates, in $c$ components, and define $u'$ and $c'$ in the same way for the column support. By Lemma~\ref{lem:complete}, $c\ge1$ and $c'\ge1$. The supports have at least $u-c$ and $u'-c'$ edges, each contributing at least $9$ to $Q$, so $Q\ge3(n-1)+9m$ with $m=\max(u-c,u'-c')$. If $u=n-1$ or $u'=n-1$ then $m\ge(n-1)/2$. Otherwise both supports have isolates. Each $T_D$ is nonzero with zero trace, so it has rank at least $2$, and Lemma~\ref{lem:isolates} with $U$ the union of the components with more than one vertex gives $(u+1)(n-1-u')\le n(u-2c+1)$, that is, $(u+1)(u'+1)\ge2cn$; likewise $(u+1)(u'+1)\ge2c'n$. Put $C=\max(c,c')$. Then $C\le m$ and $(m+C+1)^2\ge2Cn$, and since $(m+1+C)^2/C$ decreases for $1\le C\le m+1$, we get $(m+2)^2\ge2n$. In either case $Q\ge3(n-1)+9(\sqrt{2n}-2)$.
+\end{proof}
+
+By Lemma~\ref{lem:envelope}, $|\det H|^2\le n^n\exp(-3/n+O(n^{-3/2}))$ whenever $3\mid n$ and no $BH(n,3)$ exists.
+
+At the orders $n=18s-3$ at which a $BW(9s-2,6s-2)$ exists, this bound and Proposition~\ref{prop:construction} differ only in the energy. Write the eigenvalues of $G$ as $n+y_i$, so that $\sum y_i=0$ and $\sum y_i^2=2Q$. If $Q=O(n)$ then every $|y_i|$ is $O(\sqrt n)$, and expanding $\sum\log(1+y_i/n)$ gives $|\det H|^2=n^n\exp(-Q/n^2+O(n^{-3/2}))$. The Gram matrix of the matrix of Proposition~\ref{prop:construction} has, above the diagonal, $v$ entries equal to $3$ and $2v$ entries of norm $3$, so its energy is $15v=15(n-1)/2$. By Lemma~\ref{lem:envelope}, a matrix whose determinant is at least as large also has $Q=O(n)$. Hence the maximal value of $|\det H|^2$ at order $n$ is $n^n\exp(-Q_n/n^2+O(n^{-3/2}))$, where $Q_n$, the least energy of a matrix of order $n$ over $\mu_3$, lies between the bound of Theorem~\ref{thm:gap} and $\tfrac{15}{2}(n-1)$.
+So a bound $|\det H|^2\le Cn^n$ with a constant $C<1$ at every order divisible by three without a $BH(n,3)$ would imply that a $BW(9s-2,6s-2)$ exists for only finitely many $s$.
+
+At order $51$ the proof of Theorem~\ref{thm:gap} gives $Q\ge231$: in the pure case $Q$ is a multiple of $9$ and at least $9n/2$, and otherwise $(m+2)^2\ge102$ gives $m\ge9$. So the maximal determinant at order $51$ lies between $0.9311\cdot51^{51/2}$ and $0.9655\cdot51^{51/2}$. We do not know whether $H_{51}$ has maximal determinant.
+
+\begin{thebibliography}{99}
+\bibitem{Barba} G.~Barba, Intorno al teorema di Hadamard sui determinanti a valore massimo, \emph{Giorn. Mat. Battaglini} \textbf{71} (1933), 70--86.
+\bibitem{Brent} R.~P.~Brent, W.~P.~Orrick, J.~Osborn and P.~Zimmermann, Maximal determinants and saturated D-optimal designs of orders 19 and 37, arXiv:1112.4160.
+\bibitem{Survey} P.~Browne, R.~Egan, F.~Hegarty and P.~\'O Cath\'ain, A survey of the Hadamard maximal determinant problem, \emph{Electron. J. Combin.} \textbf{28}(4) (2021), P4.41.
+\bibitem{Butson} A.~T.~Butson, Generalized Hadamard matrices, \emph{Proc. Amer. Math. Soc.} \textbf{13} (1962), 894--898.
+\bibitem{CKM87} T.~Chadjipantelis, S.~Kounias and C.~Moyssiadis, The maximum determinant of $21\times21$ $(+1,-1)$-matrices and D-optimal designs, \emph{J. Statist. Plann. Inference} \textbf{16} (1987), 167--178.
+\bibitem{Ehlich} H.~Ehlich, Determinantenabsch\"atzungen f\"ur bin\"are Matrizen, \emph{Math. Z.} \textbf{83} (1964), 123--132.
+\bibitem{Fischer} E.~Fischer, \"Uber den Hadamardschen Determinantensatz, \emph{Arch. Math. Phys. (3)} \textbf{13} (1908), 32--40.
+\bibitem{Hadamard} J.~Hadamard, R\'esolution d'une question relative aux d\'eterminants, \emph{Bull. Sci. Math.} \textbf{17} (1893), 240--246.
+\bibitem{LO} P.~H.~J.~Lampio and P.~R.~J.~\"Osterg\aa rd, Classification of difference matrices over cyclic groups, \emph{J. Statist. Plann. Inference} \textbf{141} (2011), 1194--1207.
+\bibitem{MK82} C.~Moyssiadis and S.~Kounias, The exact D-optimal first order saturated design with 17 observations, \emph{J. Statist. Plann. Inference} \textbf{7} (1982), 13--27.
+\bibitem{Mu} R.~C.~Mullin, A note on balanced weighing matrices, in \emph{Combinatorial Mathematics III}, Lecture Notes in Math.\ \textbf{452}, Springer (1975), 28--41.
+\bibitem{MNP} A.~Munemasa and G.~N\'u\~nez Ponasso, Determinantal upper bounds for ternary matrices, arXiv:2611.27591 (2026).
+\bibitem{Naugle} C.~Naugle, The maximal determinant of order 14 over the third roots of unity, manuscript (28 November 2026), \url{https://github.com/cnaugzzz/det14-maximal-determinant}.
+\bibitem{Nunez} G.~Nu\~nez Ponasso, Maximal determinants of matrices over the roots of unity, \emph{Linear Algebra Appl.} \textbf{723} (2025), 201--243.
+\bibitem{NP} G.~Nu\~nez Ponasso, \emph{Combinatorics of complex maximal determinant matrices}, PhD thesis, Worcester Polytechnic Institute (2023), arXiv:2404.09040.
+\bibitem{Orrick} W.~P.~Orrick, The maximal $\{-1,1\}$-determinant of order 15, \emph{Metrika} \textbf{62} (2005), 195--219.
+\bibitem{repo} D.~Dong, P.~\'O~Cath\'ain and Q.~Wang, Computations, outputs and Lean formalisation for maximal determinants of order~$15$ over~$\mu_3$, \url{https://github.com/ddy314/order15-mu3-maxdet}.
+\bibitem{Tamura} H.~Tamura, D-optimal designs and group divisible designs, \emph{J. Combin. Des.} \textbf{14} (2006), 451--462.
+\bibitem{Wojtas} M.~Wojtas, On Hadamard's inequality for the determinants of order non-divisible by $4$, \emph{Colloq. Math.} \textbf{12} (1964), 73--83.
+\end{thebibliography}
+\end{document}

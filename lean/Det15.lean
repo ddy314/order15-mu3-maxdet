@@ -8,4 +8,10 @@ import Det15.MatchingBranch
 import Det15.TriangleNormalization
 import Det15.ColourAssemblyReplay
 import Det15.OrderFifteenReduction
+import Det15.CapacityGraph
+import Det15.ComplexClassification
+import Det15.ThirteenExclusion
+import Det15.FourteenSupport
+import Det15.ResidualSupport
+import Det15.OrderFifteen
 import Det15.Audit

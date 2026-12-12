@@ -7,6 +7,9 @@ on:
     paths:
       - "paper/**"
       - "code/**"
+      - "lean/Det15/Representatives.lean"
+      - "lean/Det15/SpectralCases.lean"
+      - "lean/scripts/generate_fano_factors.py"
       - "outputs/**"
       - "Makefile"
       - ".github/workflows/verify.yml"
@@ -14,6 +17,9 @@ on:
     paths:
       - "paper/**"
       - "code/**"
+      - "lean/Det15/Representatives.lean"
+      - "lean/Det15/SpectralCases.lean"
+      - "lean/scripts/generate_fano_factors.py"
       - "outputs/**"
       - "Makefile"
       - ".github/workflows/verify.yml"

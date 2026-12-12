@@ -1,0 +1,25 @@
+{
+  "row_choices": [
+    79,
+    158,
+    632,
+    316,
+    632,
+    632,
+    632
+  ],
+  "normalized_tables": 141,
+  "tables_by_representative": [
+    1,
+    7,
+    7,
+    7,
+    28,
+    28,
+    7,
+    28,
+    28
+  ],
+  "checked_permutation_witnesses": 141,
+  "classes_including_conjugates": 18
+}

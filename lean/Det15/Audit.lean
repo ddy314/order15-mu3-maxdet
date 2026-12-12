@@ -8,6 +8,12 @@ import Det15.MatchingBranch
 import Det15.TriangleNormalization
 import Det15.ColourAssemblyReplay
 import Det15.OrderFifteenReduction
+import Det15.CapacityGraph
+import Det15.ComplexClassification
+import Det15.ThirteenExclusion
+import Det15.FourteenSupport
+import Det15.ResidualSupport
+import Det15.OrderFifteen
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
@@ -107,7 +113,44 @@ private def auditedStageResults : List Name :=
    ``Det15.small_colour_assembly_excludes_threshold,
    ``Det15.competitive_no_small_majority_fibre, ``Det15.competitive_exists_colour_fibre_thirteen,
    ``Det15.competitive_colour_fibre_cases, ``Det15.competitive_pure_or_single_minority_both,
-   ``Det15.majority_opposite_isolates_le_one_of_full_rank]
+   ``Det15.majority_opposite_isolates_le_one_of_full_rank,
+   ``Det15.BitsetClique.testBit_difference, ``Det15.BitsetClique.noClique_sound,
+   ``Det15.OrthogonalCapacity.testBit_vertexMask,
+   ``Det15.OrthogonalCapacity.CapacityBitset.Counts.read_increment,
+   ``Det15.OrthogonalCapacity.CapacityBitset.read_count,
+   ``Det15.OrthogonalCapacity.CapacityBitset.Counts.testBit_equalTo,
+   ``Det15.OrthogonalCapacity.CapacityBitset.testBit_count_equalTo,
+   ``Det15.OrthogonalCapacity.CapacityBitset.Counts.testBit_atLeast,
+   ``Det15.OrthogonalCapacity.CapacityBitset.testBit_orthogonalMask,
+   ``Det15.OrthogonalCapacity.CapacityBitset.testBit_scoreMask_of_le,
+   ``Det15.OrthogonalCapacity.CapacityBitset.testBit_neighbourMask_of_permitted,
+   ``Det15.OrthogonalCapacity.CapacityGraph.pool_eq,
+   ``Det15.OrthogonalCapacity.CapacityGraph.checkVertex_of_chunk,
+   ``Det15.OrthogonalCapacity.CapacityGraph.checkVertex_sound,
+   ``Det15.OrthogonalCapacity.CapacityGraph.excludes_suffix,
+   ``Det15.OrthogonalCapacity.no_orthogonal_ten_of_suffix_checks,
+   ``Det15.competitive_colour_principal_bound_of_radii,
+   ``Det15.competitive_colour_principal_bound,
+   ``Det15.competitive_colour_thirteen_principal_ratio,
+   ``Det15.competitive_colour_fourteen_principal_ratio,
+   ``Det15.competitive_colour_minor_ratio, ``Det15.single_cross_lower,
+   ``Det15.det_le_prefix_of_weighted_predecessors, ``Det15.det_le_of_weighted_predecessors,
+   ``Det15.competitive_colour_forbids_predecessors_of_ratio,
+   ``Det15.competitive_colour_thirteen_forbids_five_predecessors,
+   ``Det15.competitive_colour_fourteen_forbids_eight_predecessors,
+   ``Det15.competitive_thirteen_component_count, ``Det15.competitive_thirteen_complete_components,
+   ``Det15.competitive_thirteen_edge_norm, ``Det15.triangle_le_of_modulus,
+   ``Det15.competitive_no_thirteen_fibre_of_capacity_nine,
+   ``Det15.competitive_colour_types_of_capacity_nine,
+   ``Det15.competitive_fourteen_isolate_free_pairs, ``Det15.competitive_fourteen_isolate_free_complete,
+   ``Det15.complex_monomial_iff, ``Det15.complex_attaining_classification_iff,
+   ``Det15.complex_attainingMatrices_inequivalent,
+   ``Det15.competitive_classified_or_residual_support,
+   ``Det15.RectangleShape.exclude, ``Det15.coprime_of_integer_identity,
+   ``Det15.spectralCases_obstructed, ``Det15.capacity_of_three_graphs,
+   ``Det15.exclude_fourteen_isolates, ``Det15.no_opposite_isolate,
+   ``Det15.pureProfile_compatible, ``Det15.exclude_pure_profiles, ``Det15.exclude_pure_census,
+   ``Det15.competitive_of_censuses, ``Det15.order_fifteen_of_censuses]
 
 #print axioms Det15.attaining_105_paired
 

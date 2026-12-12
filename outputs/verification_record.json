@@ -1,14 +1,16 @@
 {
   "status": "PASS",
-  "total_elapsed_seconds": 198.66,
+  "total_elapsed_seconds": 120.51,
   "timings_seconds": {
-    "compile_enumerate_components": 3.42,
-    "compile_verify_orthogonality": 1.19,
-    "run_enumerate_components": 110.86,
-    "run_verify_components_alt": 37.46,
-    "run_verify_maximality": 12.09,
-    "run_verify_constructions": 12.97,
-    "run_verify_orthogonality": 20.68
+    "compile_enumerate_components": 1.89,
+    "compile_verify_orthogonality": 0.63,
+    "run_enumerate_components": 64.65,
+    "run_verify_components_alt": 22.95,
+    "run_verify_maximality": 7.54,
+    "run_verify_constructions": 7.33,
+    "run_verify_rectangles": 0.77,
+    "run_verify_equality": 0.74,
+    "run_verify_orthogonality": 14.01
   },
   "summary": {
     "component_classes_excluding_k1": 278669,
@@ -16,8 +18,11 @@
     "a13_max_bound_over_B": 0.9544592335390947,
     "a14_strictly_exceeding_supports": 12,
     "a15_isolate_survivors": 0,
-    "a15_no_isolate_equal_spectrum_pairs": 22,
-    "a15_surviving_pairs": 1,
+    "a15_no_isolate_equal_spectrum_pairs": 23,
+    "inclusive_squared_threshold": 277868041444786176,
+    "a15_pairs_excluded_by_rectangles": 22,
+    "a15_triangle_pairs": 1,
+    "equality_tables": 141,
     "bw16_10_designs_checked": 3,
     "bw16_10_exists": false,
     "bw25_16_squared_det_H51": 1057114792414440149643233787064103091757366419396102689010795846791865017691921639800832,

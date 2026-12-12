@@ -1,0 +1,471 @@
+{
+  "unordered_pairs": 23,
+  "distinct_rectangles": 20,
+  "ordered_pairs": [
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "row_components": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "column_components": [
+        6
+      ],
+      "area": 30,
+      "capacity": 24,
+      "gcd_gram_coefficients": [
+        1,
+        -24,
+        144
+      ],
+      "lean_index": 0
+    },
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        6
+      ],
+      "area": 6,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 1
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        6
+      ],
+      "area": 6,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 2
+    },
+    {
+      "pair": [
+        3,
+        3
+      ],
+      "triangle": true
+    },
+    {
+      "pair": [
+        4,
+        4
+      ],
+      "row_components": [
+        0,
+        1
+      ],
+      "column_components": [
+        5
+      ],
+      "area": 20,
+      "capacity": 18,
+      "gcd_gram_coefficients": [
+        1,
+        -18
+      ],
+      "lean_index": 3
+    },
+    {
+      "pair": [
+        5,
+        5
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        6
+      ],
+      "area": 6,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 4
+    },
+    {
+      "pair": [
+        5,
+        7
+      ],
+      "row_components": [
+        6
+      ],
+      "column_components": [
+        0
+      ],
+      "area": 6,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 5
+    },
+    {
+      "pair": [
+        6,
+        6
+      ],
+      "row_components": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "column_components": [
+        5
+      ],
+      "area": 40,
+      "capacity": 30,
+      "gcd_gram_coefficients": [
+        1,
+        -30,
+        216
+      ],
+      "lean_index": 6
+    },
+    {
+      "pair": [
+        7,
+        5
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        6
+      ],
+      "area": 6,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 4
+    },
+    {
+      "pair": [
+        7,
+        7
+      ],
+      "row_components": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "column_components": [
+        5
+      ],
+      "area": 40,
+      "capacity": 30,
+      "gcd_gram_coefficients": [
+        1,
+        -30,
+        216
+      ],
+      "lean_index": 7
+    },
+    {
+      "pair": [
+        8,
+        8
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        5
+      ],
+      "area": 8,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 8
+    },
+    {
+      "pair": [
+        9,
+        9
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        4
+      ],
+      "area": 9,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 9
+    },
+    {
+      "pair": [
+        10,
+        10
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        3
+      ],
+      "area": 8,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 10
+    },
+    {
+      "pair": [
+        11,
+        11
+      ],
+      "row_components": [
+        0,
+        1
+      ],
+      "column_components": [
+        5
+      ],
+      "area": 20,
+      "capacity": 18,
+      "gcd_gram_coefficients": [
+        1,
+        -18
+      ],
+      "lean_index": 11
+    },
+    {
+      "pair": [
+        12,
+        12
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        3
+      ],
+      "area": 8,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 12
+    },
+    {
+      "pair": [
+        13,
+        13
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        5
+      ],
+      "area": 10,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 13
+    },
+    {
+      "pair": [
+        14,
+        14
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        5
+      ],
+      "area": 8,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 14
+    },
+    {
+      "pair": [
+        14,
+        15
+      ],
+      "row_components": [
+        5
+      ],
+      "column_components": [
+        0
+      ],
+      "area": 8,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 15
+    },
+    {
+      "pair": [
+        15,
+        14
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        5
+      ],
+      "area": 8,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 14
+    },
+    {
+      "pair": [
+        15,
+        15
+      ],
+      "row_components": [
+        0,
+        1,
+        2
+      ],
+      "column_components": [
+        4
+      ],
+      "area": 36,
+      "capacity": 30,
+      "gcd_gram_coefficients": [
+        1,
+        -30,
+        216
+      ],
+      "lean_index": 16
+    },
+    {
+      "pair": [
+        16,
+        16
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        4
+      ],
+      "area": 6,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 1
+    },
+    {
+      "pair": [
+        17,
+        17
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        4
+      ],
+      "area": 9,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 17
+    },
+    {
+      "pair": [
+        18,
+        18
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        2
+      ],
+      "area": 6,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 1
+    },
+    {
+      "pair": [
+        19,
+        19
+      ],
+      "row_components": [
+        0
+      ],
+      "column_components": [
+        4
+      ],
+      "area": 14,
+      "capacity": 0,
+      "gcd_gram_coefficients": [
+        1
+      ],
+      "lean_index": 18
+    },
+    {
+      "pair": [
+        20,
+        20
+      ],
+      "row_components": [
+        0,
+        1
+      ],
+      "column_components": [
+        5
+      ],
+      "area": 20,
+      "capacity": 12,
+      "gcd_gram_coefficients": [
+        1,
+        -12
+      ],
+      "lean_index": 19
+    }
+  ]
+}

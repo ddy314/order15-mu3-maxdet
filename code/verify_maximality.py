@@ -322,11 +322,30 @@ def main():
         assert nonsing_v >= 7, f"Expected >=7 nonsingular vertices, got {nonsing_v}"
         by_supp14[supp].append((bval, nonsing_v, ch))
 
+    # Check both orientations of every pair, including repeated supports.
+    for _, _, ch in hits14:
+        nonsingular = sum(c[2] for c in ch if not c[5])
+        for _, opposite_isolates, _ in hits14:
+            if opposite_isolates:
+                assert (nonsingular + 1) * opposite_isolates > 15
     assert len(by_supp14) == 12, f"Expected 12 supports, got {len(by_supp14)}"
     supp14_records = []
     for supp, items in sorted(by_supp14.items(), key=lambda kv: (-max(x[0] for x in kv[1]), kv[0][0])):
         iso, gs = supp
-        max_b = max(x[0] for x in items)
+        max_b, _, best = max(items, key=lambda item: item[0])
+        # Certify strict excess, even when a spectral radius is irrational.
+        # A negative coefficient of p(x + lo) implies lo < the largest root
+        # since every characteristic polynomial here is real-rooted.
+        lower_schur = 15 - Fraction(iso, 5)
+        prod = 15**14
+        for rho, upper, k, _, _, _, _, cp, _ in best:
+            lower = upper
+            if not cp_to_lmax[cp][1]:
+                lower -= Fraction(1, 10**6)
+                assert not shift_poly_nonneg([1, *map(int, cp.split(","))], lower)
+            lower_schur -= Fraction(k, 5 + lower)
+            prod *= rho
+        assert prod * lower_schur > B
         min_ns = min(x[1] for x in items)
         names = [describe_graph(g) for g in gs]
         if iso:
@@ -361,19 +380,20 @@ def main():
     iso_survivors = []
 
     def dfs_iso(idx, rem_v, rem_u, rem_alpha, prod_det5I, chosen):
-        if 1 <= rem_v <= rem_alpha:
+        # The isolate belongs to the *opposite* support. This one may have none.
+        if rem_v <= rem_alpha:
             full_det5I = prod_det5I * (5 ** rem_v)
-            if (3 ** 15) * full_det5I > B and is_eisenstein_norm(full_det5I):
+            if (3 ** 15) * full_det5I >= B and is_eisenstein_norm(full_det5I):
                 iso_survivors.append((rem_v, full_det5I, chosen))
         if rem_v < 2 or rem_u == 0:
             return
-        if (3 ** 15) * prod_det5I * (5 ** rem_v) <= B:
+        if (3 ** 15) * prod_det5I * (5 ** rem_v) < B:
             return
         for i in range(idx, len(iso_list)):
             k, u, det5I, al, cp = iso_list[i]
             if u > rem_u:
                 break
-            if k > rem_v - 1 or al > rem_alpha:
+            if k > rem_v or al > rem_alpha:
                 continue
             dfs_iso(i, rem_v - k, rem_u - u, rem_alpha - al, prod_det5I * det5I, chosen + [iso_list[i]])
 
@@ -409,7 +429,7 @@ def main():
     kud_list = []
     for (k, u, det5I), al in min_alpha_kud.items():
         rho = Fraction(det5I, 5 ** k)
-        if (15 ** 15) * rho * best_rho[15 - k] > B and u <= 18 - (15 - k + 1) // 2:
+        if (15 ** 15) * rho * best_rho[15 - k] >= B and u <= 18 - (15 - k + 1) // 2:
             kud_list.append((k, u, det5I, al))
     kud_list.sort(key=lambda x: (x[1], x[0], -x[2]))
 
@@ -417,12 +437,12 @@ def main():
 
     def dfs_kud(idx, rem_v, rem_u, rem_alpha, prod_rho, prod_det5I, chosen):
         if rem_v == 0:
-            if (3 ** 15) * prod_det5I > B and is_eisenstein_norm(prod_det5I):
+            if (3 ** 15) * prod_det5I >= B and is_eisenstein_norm(prod_det5I):
                 kud_survivors.append((prod_det5I, chosen))
             return
         if rem_v < 2 or rem_u < (rem_v + 1) // 2:
             return
-        if (15 ** 15) * prod_rho * best_rho[rem_v] <= B:
+        if (15 ** 15) * prod_rho * best_rho[rem_v] < B:
             return
         if rem_v - rem_alpha > rem_u:
             return
@@ -435,7 +455,7 @@ def main():
             if rem_u - u < (rem_v - k + 1) // 2:
                 continue
             new_rho = prod_rho * Fraction(det5I, 5 ** k)
-            if (15 ** 15) * new_rho * best_rho[rem_v - k] <= B:
+            if (15 ** 15) * new_rho * best_rho[rem_v - k] < B:
                 continue
             dfs_kud(i, rem_v - k, rem_u - u, rem_alpha - al, new_rho, prod_det5I * det5I, chosen + [(k, u, det5I)])
 
@@ -633,7 +653,12 @@ def main():
     si, sj = surviving_pairs[0]
     assert si == sj and spec_assemblies[si][3] == ((2, "0,-1"),) * 6 + ((3, "0,-3,2"),)
 
+    # A 3-vertex block of weight three and nonzero determinant is a
+    # unit triangle. A path would have zero determinant.
+    assert spec_assemblies[si][1:3] == (9, [9])
     out15 = {
+        "inclusive_threshold": B,
+        "opposite_support_may_be_isolate_free": True,
         "isolate_case_survivors": 0,
         "no_isolate_spectral_assemblies": [
             {

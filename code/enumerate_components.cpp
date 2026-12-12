@@ -1,6 +1,6 @@
 // Exact vertex-by-vertex enumeration of Section 3.4 component classes.
 // Enumerates all connected Hermitian matrices T_D over {0} U L U -L
-// satisfying rho_D = det(I + T_D/5) > B / 15^15 and u_D <= 18,
+// satisfying rho_D = det(I + T_D/5) >= B / 15^15 and u_D <= 18,
 // up to simultaneous row/column permutation and diagonal switching by +-mu_3.
 
 #include <algorithm>
@@ -56,7 +56,7 @@ static const array<Eis, 6> UNITS = {{
 
 // 5^15 = 30517578125
 // B / 15^15 = (2^22 * 3^20 * 19) / (3^15 * 5^15) = (2^22 * 3^5 * 19) / 5^15
-static constexpr i128 B_RED_NUM = (i128(1) << 22) * 243 * 19; // 193765113856
+static constexpr i128 B_RED_NUM = (i128(1) << 22) * 243 * 19; // 19365101568
 static constexpr i128 POW5_15 = 30517578125LL;
 
 static i128 pow5(int k) {
@@ -68,9 +68,9 @@ static i128 pow5(int k) {
 static bool passes_det_threshold(int k, i128 det5I) {
     if (det5I <= 0) return false;
     if (k <= 15) {
-        return det5I * pow5(15 - k) > B_RED_NUM;
+        return det5I * pow5(15 - k) >= B_RED_NUM;
     }
-    return det5I > B_RED_NUM * pow5(k - 15);
+    return det5I >= B_RED_NUM * pow5(k - 15);
 }
 
 struct Comp {
@@ -397,17 +397,17 @@ int main(int argc, char** argv) {
             // lambda_max(T_base) <= sqrt(2 * base.u), use integer upper bound L_base = ceil(sqrt(2*u))
             int L_base = 0;
             while (L_base * L_base < 2 * base.u) L_base++;
-            // det(5I+T_new)*5^(15-(k+1)) > B_RED_NUM and det <= det_base * (5 - ||x||^2 / (5 + L_base))
-            // So ||x||^2 < (5 + L_base) * (5 - B_RED_NUM / (det_base * 5^(14-k)))
+            // det(5I+T_new)*5^(15-(k+1)) >= B_RED_NUM and det <= det_base * (5 - ||x||^2 / (5 + L_base))
+            // So ||x||^2 <= (5 + L_base) * (5 - B_RED_NUM / (det_base * 5^(14-k)))
             // In exact integers (for k+1 <= 15):
-            // ||x||^2 * det_base * 5^(14-k) < (5 + L_base) * (5 * det_base * 5^(14-k) - B_RED_NUM)
+            // ||x||^2 * det_base * 5^(14-k) <= (5 + L_base) * (5 * det_base * 5^(14-k) - B_RED_NUM)
             int max_x_norm = rem_budget;
             if (k + 1 <= 15) {
                 i128 p5 = pow5(14 - k);
                 i128 rhs = (i128)(5 + L_base) * (base.det5I * pow5(15 - k) - B_RED_NUM);
                 i128 denom = base.det5I * p5;
                 if (rhs <= 0) continue;
-                i128 bound_norm = (rhs - 1) / denom; // strict inequality
+                i128 bound_norm = rhs / denom; // inclusive threshold
                 if (bound_norm < max_x_norm) max_x_norm = static_cast<int>(bound_norm);
             }
             if (max_x_norm < 1) continue;

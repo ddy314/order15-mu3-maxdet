@@ -69,12 +69,36 @@ def measure(order, rows, uniform, scale):
           f"assemblies={visited} surviving={surviving} maximum_over_B={maximum}")
 
 
+def measure_diagonal_cuts(path):
+    """Count component profiles retained by the energy-based diagonal Schur cut."""
+    cuts = {}
+    for a in (13, 14):
+        remaining_energy = 168 - 3 * a * (15 - a)
+        penalty = (21 * a - Fraction(2, 3) * remaining_energy) / 108
+        ratio = Fraction(BOUND, 15**a) / (15 - penalty)**(15-a)
+        cuts[a] = remaining_energy // 9, ratio
+    counts = {a: Counter() for a in cuts}
+    with path.open() as stream:
+        next(stream)
+        for line in stream:
+            order, weight, determinant, *_ = line.rstrip().split("\t", 3)
+            k, u, det = map(int, (order, weight, determinant))
+            for a, (budget, ratio) in cuts.items():
+                if 2 <= k <= a and u <= budget and det * ratio.denominator >= 5**k * ratio.numerator:
+                    counts[a][u] += 1
+    for a, (budget, ratio) in cuts.items():
+        print(f"order={a} budget={budget} diagonal_ratio={ratio} "
+              f"classes={counts[a].total()} by_weight={sorted(counts[a].items())}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("catalogue", type=Path, nargs="?", default=ROOT / "code/bin/components_all.tsv")
     parser.add_argument("--spectral-scale", type=int, default=1,
                         help="round the spectral upper bound up to a multiple of 1/scale")
     parser.add_argument("--lean-output", type=Path, help="write the Lean numerical frontier")
+    parser.add_argument("--diagonal-cuts", action="store_true",
+                        help="also measure the energy-based diagonal Schur cut")
     args = parser.parse_args()
     if args.spectral_scale < 1:
         parser.error("spectral scale must be positive")
@@ -96,6 +120,8 @@ def main():
     for order in range(8, 15):
         for uniform in (True, False):
             measure(order, frontier, uniform, args.spectral_scale)
+    if args.diagonal_cuts:
+        measure_diagonal_cuts(args.catalogue)
 
 
 if __name__ == "__main__":

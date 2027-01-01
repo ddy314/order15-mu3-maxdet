@@ -57,8 +57,14 @@ $$
 For each $0<\alpha<1/2$ the [converse construction](large-spectrum.md)
 realizes **every** such pair with $m$ sufficiently large and
 $1+m^{-\alpha}\le R<4/3$. Among distinct short candidate ratios
-with $m\le M$, the fraction missed is at most $M^{-1/2+o(1)}$.
-The proof uses the ternary Hadamard orders from PR #2 as local
+with $m\le M$, the fraction missed is between $c/M$ and
+$M^{-1/2+o(1)}$ for some $c>0$ and large $M$. The
+[lower bound](natural-gap.md) gives an infinite family of ratios
+that pass the integer test and fail at every order. For example,
+take $m=4j^2-1$ with any sufficiently large odd prime $j$.
+Uniqueness of the two parameters prevents a larger array of
+rectangles from realizing the same ratio.
+The positive construction uses the ternary Hadamard orders from PR #2 as local
 group sizes and absorbs the remainder in the constant directions.
 In fact all these constructions can use **equal squares**.
 

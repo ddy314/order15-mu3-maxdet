@@ -39,6 +39,11 @@ replaces the alphabet constraint by a specified action on a
 finite quotient. This is an equivalence, leaving full attainment
 open in that range.
 
+For $n\equiv1\bmod3$ a [four-circulant example](barba-22.md)
+attains the ternary Barba bound at order 22. Its row Gram is
+$21I+J$, so $D_3(22)^2=43\cdot21^{21}$. The certificate
+uses the counts of the three phase differences at each shift.
+
 ## Stability and a gap below equality
 
 For the continuous problem, [the inverse theorem](ehlich-stability.md)

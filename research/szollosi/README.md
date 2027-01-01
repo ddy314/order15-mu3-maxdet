@@ -55,6 +55,16 @@ way to construct such columns is to choose two subspaces, over
 $\mathbb F_4$ and $\mathbb F_{67}$. All sixth-root lines that
 satisfy the resulting linear conditions are mutually orthogonal.
 
+There is a way to [drop the choice over $\mathbb F_4$](frames.md).
+Keep only the ordinary subspace at 67. Given the list of
+individual lines, one can count and construct all solutions
+by pairings and independent tests in dimensions at most eight.
+The [four-coordinate argument](tetrads.md) shows why large
+components reduce to complete bipartite graphs. At every
+order $2m$ with $m$ odd, any two completions with the same
+column span modulo $m$ are connected by changes of at most
+eight new columns at a time.
+
 For **any** number of missing columns, with $3\nmid n$ and the
 determinant condition satisfied, the
 [ternary lifting theorem](lifting.md) gives an exact interpretation of

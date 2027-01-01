@@ -187,6 +187,17 @@ part sizes. These implications require no existence hypothesis.
 
 ## Order 51
 
+There is a complementary bound on orthogonal subsets. At this
+order at most **45** ternary rows can be mutually orthogonal.
+The [volume proof](partial-volume.md) works at every odd
+multiple $n$ of three. Let $P(n)$ be the product of the primes
+$p\equiv2\bmod3$ occurring to odd order in $n$. A family of
+$n-k$ orthogonal rows, $k\ge1$, requires $3^{k-1}P(n)\le k^k$.
+For $k=5$ a sharp geometric bound improves $k^k$ to $6^4$,
+excluding $P(n)\ge17$. The proof uses small volumes of a
+complementary frame and is independent of the determinant
+bounds below.
+
 **Theorem.** For every ternary matrix of order 51,
 
 $$

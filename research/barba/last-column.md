@@ -210,8 +210,8 @@ For $b=3$ the two possibilities have concrete descriptions.
 
 Both recipes give the required $Y$ whenever $12\mid N$, by reversing
 the counts. They leave the orthogonal sign basis of $S$ to construct.
-Neither the numerical upper estimates for these families nor the
-construction of $Y$ asserts the existence of that basis.
+For $N=84$ the [order-85 construction](order85.md) supplies such
+a basis for seven copies of the affine plane and gives $D(B)=73/7$.
 
 ## 5. Starting with the even parameter
 

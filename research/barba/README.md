@@ -1,4 +1,4 @@
-# Barba equality for every even prime power, including order 145
+# Barba equality for every even prime power and a lower bound at order 85
 
 [Problem 5 of Egan et al.](https://arxiv.org/pdf/2610.27175v3#page=11)
 asks whether the real Barba bound is attained whenever $2v-1$ is a
@@ -23,8 +23,21 @@ border completes the construction. The proof includes the
 required Hadamard orders and the determinant upper bound.
 
 With the [odd prime power construction](permutations.md) this
-covers every prime power $q$. The case $q=6$, giving order 85,
-remains open in these notes.
+covers every prime power $q$.
+
+**Order 85.** For $q=6$ the [explicit sign matrix](order85.md)
+improves the [listed lower bound](https://leapsinbounds.org/constants/hadamard-maxdet-85/)
+from $4509$ to $4599$ in units of $21^{40}2^{84}$. Thus
+
+$$
+\boxed{\frac{73}{7}\,84^{42}\le D_{85}\le13\cdot84^{42}.}
+$$
+
+The nine points of the affine plane of order three give nine
+orthogonal rows. We construct the other 76 using a character
+table and seven rows of sixth roots of unity. The first 84
+columns have Gram $84I+J$, which determines an optimal last
+column for them. Equality in the upper bound remains open here.
 
 **How many optimal matrices?** At 145 one [explicit family](count.md)
 gives exactly

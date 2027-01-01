@@ -19,6 +19,25 @@ way to construct such columns is to choose two subspaces, over
 $\mathbb F_4$ and $\mathbb F_{67}$. All sixth-root lines that
 satisfy the resulting linear conditions are mutually orthogonal.
 
+## A six-row border
+
+The [six-row construction and converse](six.md) start with the
+rank of the missing part of the Gram matrix. For an abelian group
+of order $m>24$ prime to three, a border of this width forces a
+cyclic quotient of order four. A real character twist puts all
+three exceptional frequencies in that quotient.
+
+At order 134 take $m=64$. It suffices to choose a character $\chi$
+of order four and two words whose periodic autocorrelations sum to
+
+$$
+134\,{\bf1}_{t=0}+2-8\,{\bf1}_{t\in\ker\chi},
+\qquad |\widehat x(\chi)|^2\ne3.
+$$
+
+The note gives the border explicitly and works out examples at
+orders 22 and 38. The length-64 pair remains to be found.
+
 ## An eight-row border
 
 The [survey's Appendix C](https://arxiv.org/pdf/2610.27175v3#page=22)

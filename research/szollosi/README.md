@@ -7,10 +7,20 @@ consists of matrices over the sixth roots of unity with row Gram matrix $nI$.
 ## Arbitrary partial columns
 
 The [column completion theorem](completion.md) needs no symmetry.
-For even $n$, any $n-2$ orthogonal columns over the sixth roots
-extend to a full matrix. For $3\nmid n$, with three missing, a
-test over $\mathbb F_3$ decides between a full extension and no
-further column at all. A $10\times7$ example proves sharpness.
+At **every order** any $n-2$ orthogonal columns over the sixth
+roots extend to a full matrix. This guarantee is sharp.
+
+With **three missing** the [classification](triples.md) decides
+both existence and the exact number of completions from $n$ and
+the remaining Gram matrix. The only counts are $0,1,2,3,7,12$
+up to scaling and permuting the new columns. Each occurs at
+[infinitely many orders](triple-examples.md). A failed test
+prevents adding even one column.
+
+For $3\nmid n$ the existence test after the determinant condition
+uses just a reduction modulo three. When the reduced Gram vanishes
+at a multiple of three, four mutually unbiased bases replace that
+test. A $12\times9$ example uses all four and cannot extend.
 
 At order 134 one may therefore start with 131 columns passing
 the test. The rank over $\mathbb F_4$ then gives the exact number
@@ -19,7 +29,8 @@ way to construct such columns is to choose two subspaces, over
 $\mathbb F_4$ and $\mathbb F_{67}$. All sixth-root lines that
 satisfy the resulting linear conditions are mutually orthogonal.
 
-For **any** number of missing columns and $3\nmid n$, the
+For **any** number of missing columns, with $3\nmid n$ and the
+determinant condition satisfied, the
 [ternary lifting theorem](lifting.md) gives an exact interpretation of
 the sign reduction. Any completion over $\mathbb F_3$ lifts to an
 exact rational Hermitian Gram factor integral at any prescribed

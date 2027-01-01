@@ -1,11 +1,13 @@
 # Completing columns over the sixth roots of unity
 
-Let $n$ be even. An $n\times(n-h)$ matrix $P$ over $\mu_6$ is partial
+An $n\times(n-h)$ matrix $P$ over $\mu_6$ is partial
 if $P^*P=nI$. The rows and the given columns stay fixed. We count
 completions up to permutation and sixth-root scaling of the new columns.
 
-**Theorem 1.** Every partial matrix with at most two columns missing
-completes to a $BH(n,6)$. With three missing and $3\nmid n$, write
+**Theorem 1.** At every order, any partial matrix with at most two
+columns missing completes to a $BH(n,6)$. For three missing assume
+$n$ is even or an Eisenstein norm, as is necessary for a full
+matrix. When $3\nmid n$, write
 $z=e^{\pi i/3}$, replace each $z^j$ in $P$ by $(-1)^j$, and call the
 result $S$. Form
 
@@ -16,6 +18,11 @@ $$
 If $D$ has no zero row, the three columns can be filled. If $D$ has
 a zero row, **even one more column is impossible**. Both possibilities
 occur. In particular the unconditional bound of two is sharp.
+
+The [classification for three missing columns](triples.md) includes
+$3\mid n$ and determines the exact count at **every** order.
+The possible counts are $0,1,2,3,7,12$. The proof below gives
+the underlying integral factor and a shorter count for large primes.
 
 **Theorem 2.** For $n=2p$ with $p$ prime and $p>27$, suppose $h\le3$
 and completion is possible. Reduce $P$ modulo 2, sending $z$ to a root
@@ -34,6 +41,36 @@ $N(a+bz)=a^2+ab+b^2$. The units are $\mu_6$, and 2 is not a norm
 since every norm is 0 or 1 modulo 3. The equilateral triangles
 of side one with vertices in $E$ give covering radius $1/\sqrt3$.
 In particular $E$ is Euclidean.
+
+### The determinant condition
+
+For a full matrix, $n^n$ is the norm of its determinant. For odd
+$n$ this forces $n$ itself to be a norm in $E$. Indeed $n$ is
+then a norm in the fraction field, and every positive integer
+which is such a norm is an integral norm. In the prime factorization
+the inert primes have even exponent, since a rational denominator
+contributes a square. The other rational primes are themselves
+norms by unique factorization, using $N(1-z^2)=3$ at three.
+
+For $h=1,2$ the partial matrix already forces this condition.
+Put $D_0=nI-PP^*$ and choose $h$ indices $I$ with
+$\det (D_0)_{I,I}>0$, possible since $D_0/n$ is a projection of
+rank $h$. Writing $P_I$ for the indicated rows gives
+
+$$
+|\det P_{I^c}|^2
+=\det(nI_{n-h}-P_I^*P_I)
+=n^{n-2h}\det (D_0)_{I,I}
+$$
+
+by interchanging the factors in $\det(I-AB)=\det(I-BA)$.
+The last minor is one for $h=1$. For $h=2$ it is $4-N(a)$
+for an Eisenstein integer $a$, hence one of $1,3,4$. These
+are all norms, so $n^n$ is a norm in the fraction field as required.
+
+Henceforth suppose $n$ is even or an Eisenstein norm.
+
+### A self-dual module
 
 In $V=(E/nE)^n$ use the Hermitian form $x^*y$. Take any submodule
 $C=C^\perp$. Collect the columns
@@ -68,7 +105,10 @@ submodule also gives vanishing of the constant coefficient, by
 multiplication by $z$. The size formula follows by the usual
 orthogonality of characters.
 
-Here is an explicit self-dual submodule $B$. Work at each prime
+Here is an explicit self-dual submodule $B$. If $n=N(u)$ take
+the multiples of $u$ in every coordinate. This is isotropic of
+size $n^n$. For even $n$ we can always proceed as follows.
+Work at each prime
 power $\ell^a$ exactly dividing $n$.
 
 * For $\ell=3$ use the multiples of $(1-z^2)^a$ in every coordinate.
@@ -144,6 +184,18 @@ entries must be units because 2 is not a norm. This proves the
 unconditional assertion, inside **every** self-dual extension.
 In particular a module with $n-2$ flat lines supplies all $n$.
 
+With one missing column the count is one. For two, choose two
+independent rows of $W$ and scale the columns so that the first
+is $(1,1)$. If the inner product is nonzero it determines the
+other row up to interchange of coordinates, since two unit
+complex numbers with given nonzero sum are the endpoints of a
+unique chord. These rows then determine every row from the Gram
+matrix. If all independent pairs are orthogonal, the rows are
+unit multiples of two perpendicular representatives. The second
+can be $(u,-u)$ for any $u\in\mu_6$, giving three choices up to
+interchange. This also proves uniqueness in the former case
+whenever any independent pair has nonzero product.
+
 For $h=3$ the only other possibility in a row is a permutation
 of the norms $(3,0,0)$. The elements of norm three are divisible
 by $\delta=1-z^2$, and $E/\delta E=\mathbb F_3$ with $z\mapsto-1$.
@@ -151,7 +203,7 @@ A row of this second kind would give a zero row of $WW^*$ modulo
 $\delta$, hence of $D$. If $D$ has no zero row every entry of $W$
 is a unit, again in every extension.
 
-For the converse, any further orthogonal column $x$ satisfies
+For the converse when $3\nmid n$, any further orthogonal column $x$ satisfies
 $(nI-PP^*)x=nx$. A zero row modulo $\delta$ would force the
 corresponding entry of $x$ to vanish modulo $\delta$ since $3\nmid n$.
 A unit cannot do so. This last argument works for any $h$.

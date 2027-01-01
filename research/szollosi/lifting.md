@@ -1,7 +1,9 @@
 # What the ternary reduction can lift
 
-Let $n$ be even with $3\nmid n$, let $z=e^{\pi i/3}$,
-$E=\mathbb Z[z]$, $K=\mathbb Q(z)$ and $\delta=1-z^2$.
+Let $z=e^{\pi i/3}$, $E=\mathbb Z[z]$, $K=\mathbb Q(z)$
+and $\delta=1-z^2$. Suppose $3\nmid n$ and that $n$ is even
+or an Eisenstein norm. This is the
+[determinant condition](completion.md) on the order.
 Reduction modulo $\delta$ sends $z$ to $-1$ in $\mathbb F_3$.
 Keep the given columns of a partial matrix $P$ as in the
 [completion theorem](completion.md) and write $S=P\bmod\delta$.
@@ -128,7 +130,8 @@ of $\ell I_2$ by the generator would have norm one and hence be
 a unit. Thus the generator has norm $\ell$. The prime three is
 already the norm of $\delta$. Multiplication proves the assertion.
 
-Use a norm-$n$ matrix $R(a,b)$ in each coordinate pair. This gives
+Use a norm-$n$ matrix $R(a,b)$ in each coordinate pair.
+For odd $n$ use a scalar of norm $n$ on the last line. This gives
 the required basis of the full rational space. Align the given
 columns successively by unitary transformations. For two distinct
 unit vectors $a,b$ in the scaled form, set $v=a-b$ and use

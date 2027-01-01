@@ -11,6 +11,12 @@ After normalization, changing signs to binary entries divides the
 first eigenvalue by four. This gives a construction over
 $\mathbb F_{127}$. No group of automorphisms is prescribed.
 
+* [The two norm equations](arithmetic.md) handle the whole seven-group
+  family. They characterize rational solvability and construct an
+  integral table of block sums. At 511 **every** allowed table and
+  isotropic subspace can occur together in an exact rational Gram
+  factor with denominators avoiding any prescribed finite set of
+  primes. An explicit subspace can never occur in an integral factor.
 * [Recovering the seven simplices](roots.md) gives a necessary and
   sufficient condition on one 252-dimensional totally isotropic
   subspace. Any 504 independent roots of its lattice force the whole
@@ -23,8 +29,9 @@ $\mathbb F_{127}$. No group of automorphisms is prescribed.
   With eight missing there is an exact parity test. Up to nine missing,
   a completion is unique if it exists, for fixed row groups and table.
 
-The two results describe all normalized solutions. They leave open
-whether there is one. Both are written proofs.
+These written proofs describe all normalized solutions and explain
+the gap between local integrality and a sign matrix. They leave open
+whether there is a solution at 511.
 
 ## A consequence for symmetries
 

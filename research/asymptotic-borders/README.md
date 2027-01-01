@@ -1,8 +1,9 @@
 # Ternary determinants approaching the Hadamard bound at obstructed orders
 
 At orders divisible by three, two ternary rows can be orthogonal even
-when a full orthogonal basis is impossible. Can this obstruction cost
-a fixed fraction of the Hadamard bound? The answer is **no**.
+when a full orthogonal basis is impossible. Does this obstruction cost
+a fixed positive fraction of the Hadamard bound uniformly over all
+such orders? The answer is **no**.
 We give an unconditional construction with ratios tending to one.
 The final corollary places such an order just above every sufficiently
 large real number, up to a relative error tending to zero.
@@ -308,3 +309,10 @@ We may thus choose $t$ with $0\le s+\theta t-Y=o(1)$. Then
 $n/x=4^{s+\theta t-Y}(1+4^{-s})=1+o(1)$ and
 $3^{-t}=x^{-1/10+o(1)}$, as claimed. This does not estimate the
 maximum at every intervening order.
+
+## 6. What changes at the orders of the repository?
+
+Every order here is divisible by nine. For orders such as 15 and 51,
+which have just one factor of three, the [support obstruction](obstruction.md)
+explains why simply varying the two unitary bases while keeping a
+unique intermediate index and a skew-Hermitian cross term cannot work.

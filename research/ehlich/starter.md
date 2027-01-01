@@ -4,6 +4,8 @@ In the [incidence formulation](completion.md) a column has weight
 247. Two columns of the same type meet in 120 positions and two
 of different types in 119. We construct all 73 columns of one type.
 We also give the exact space in which to continue the construction.
+The [second group](two-groups.md) realizes another 73 columns
+simultaneously using the three repeated blocks below.
 
 Index groups by $\mathbb F_7$ and positions in a group by
 $\mathbb F_{73}$. Take the table

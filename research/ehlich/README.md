@@ -11,7 +11,13 @@ After normalization, changing signs to binary entries divides the
 first eigenvalue by four. This gives a construction over
 $\mathbb F_{127}$. No group of automorphisms is prescribed.
 
-* [One full group](starter.md) gives 73 explicit **binary**
+* [Two full groups](two-groups.md) give **146 binary columns**
+  at 511. Three equal blocks in the first group turn the second
+  construction into a linear equation and a coloring. Two short
+  tables check the new intersections. The two groups have combined
+  projected rank 144 over $\mathbb F_{127}$, leaving a split quotient
+  of dimension 216. The other five groups need no symmetry.
+* [The first group](starter.md) gives 73 explicit **binary**
   columns at order 511. Four difference counts verify the Gram
   matrix. The construction reduces a new column to four blocks
   and a flow problem. After fixing the first group, the remaining

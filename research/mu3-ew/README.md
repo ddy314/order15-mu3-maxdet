@@ -19,7 +19,35 @@ that test silent. We instead use the two Gram matrices simultaneously.
 An isolated column gives a linear relation, and a small spectral component
 can force a vector of prescribed shape in every component on the other side.
 
-## General orders
+## A sharp bound with an energy gap
+
+Suppose $n$ is odd, $3\mid n$, and $n$ is not a norm from
+$\mathbb Q(\omega)$. This includes all $n\equiv15\pmod{18}$.
+Put $v=(n-1)/2$ and
+
+$$
+Q_*=\tfrac{15}{2}(n-1),\qquad
+B_*^2=(n-3)^v(n+3)^{v-1}(n^2+3).
+$$
+
+**Mixed-colour theorem.** At every such order $n\ge10^6$,
+every mixed matrix either has the paired form of
+[the construction](../../paper/paper.tex) at the level of its Grams,
+with $Q=Q_*$ and $|\det H|^2=B_*^2$, or satisfies both
+
+$$
+Q>Q_*+0.03n,\qquad |\det H|^2<B_*^2\exp(-0.005/n).
+$$
+
+The [rigidity proof](mixed-rigidity.md) changes one corner so that
+the exceptional links disappear to first order. Near equality then
+forces the two perturbations to have bipartite supports apart from a
+possible loop. A [norm obstruction on the kernels](kernel.md) forces
+the loop. This recovers the entire paired normal form without assuming
+it exists at the order in question. The [constants](mixed-constants.md)
+are conservative. The other results below do not need this threshold.
+
+## Bounds at all orders under the indicated hypotheses
 
 | Hypotheses | Energy lower bound | Proof |
 |---|---|---|

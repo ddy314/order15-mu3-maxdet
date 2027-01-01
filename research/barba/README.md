@@ -36,8 +36,12 @@ $$
 The nine points of the affine plane of order three give nine
 orthogonal rows. We construct the other 76 using a character
 table and seven rows of sixth roots of unity. The first 84
-columns have Gram $84I+J$, which determines an optimal last
-column for them. Equality in the upper bound remains open here.
+columns have Gram $84I+J$. With this Gram and even one absolute
+row sum of 30 on those columns, [Section 5](order85.md#5-a-sharp-bound-from-a-single-row)
+proves that $4599$ is optimal. All other rows and the last column
+may vary. Without the row restriction, the only larger candidates
+for an optimal last column under this Gram are $4662$ and the
+Barba value $5733$. Whether either occurs at 85 remains open here.
 
 **How many optimal matrices?** At 145 one [explicit family](count.md)
 gives exactly

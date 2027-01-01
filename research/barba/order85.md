@@ -12,6 +12,12 @@ This improves the [record of Orrick and Solomon listed for order
 from $4509$ to $4599$ in the same units. The Barba upper bound
 is $13\cdot84^{42}$, or $5733$ in these units.
 
+There is also a sharp bound with just one row prescribed.
+Among matrices whose first 84 columns have Gram $84I+J$, if
+**one row on those columns has absolute sum 30**, the displayed
+determinant is the largest possible. Section 5 proves this even
+when all 84 other rows and the last column are free to change.
+
 We construct the first 84 columns with Gram $84I+J$. The
 [orthogonal families criterion](last-column.md) suggests using
 nine rows from the affine plane of order three. Their orthogonal
@@ -194,9 +200,62 @@ $$
 \end{aligned}
 $$
 
-This realizes the nine-row alternative of the
-[last-column theorem](last-column.md). Its bound for this
-alternative is $74/7$ in units of $84^{42}$. The loss of
-$1/7$ comes from the single absolute sum 30. In units of six,
-the pattern $5,1,1$ has the same sum of squares as $3,3,3$
-and a sum smaller by two.
+## 5. A sharp bound from a single row
+
+Let $B$ be any $85\times84$ sign matrix with $B^TB=84I+J$.
+Suppose no last column gives Barba equality. For an arbitrary
+sign column $c$ write $d=|\det[B\ c]|/84^{42}$. We claim that
+
+$$
+d>71/7\quad\Longrightarrow\quad
+d\in\{72/7,73/7,74/7\}.
+$$
+
+In units of $21^{40}2^{84}$ these values are $4536,4599,4662$.
+The first two occur here. For $4536$ choose a row of $X$ of
+absolute sum 6 in Section 4 and reverse its entry in column 85.
+
+Indeed the maximum over last columns is at least $d$. By the
+[last-column theorem, Sections 2 and 3](last-column.md), above
+$71/7$ the only remaining pair is $(a,b)=(14,3)$. Nine absolute
+row sums of $B$ are 28 and the other 76 are $6u_i$ with $u_i$
+positive odd integers satisfying $\sum_i u_i^2=196$. Put
+
+$$
+T=\sum_{i=1}^{76}\binom{(u_i-1)/2}{2}.
+$$
+
+Summing $(u_i-1)(u_i-3)$ gives
+$8T=196-4\sum_i u_i+3\cdot76$, so $\sum_i u_i=106-2T$.
+Choose the overall sign of $c$ to have nonnegative inner product with
+the null vector of Section 1 of the last-column theorem. Where
+$c$ disagrees with the signs of this vector, let $L$ be the sum
+of the corresponding $u_i$ in the 76 rows and $M$ the number
+of disagreements in the nine rows. The projection formula gives
+
+$$
+d=\frac{6(106-2T)+9\cdot28-12L-56M}{84}
+  =\frac{74-T-L}{7}-\frac{2M}{3}.
+$$
+
+Thus $d>71/7$ forces $M=0$ and $T+L\le2$, proving the claim.
+The value $74/7$ requires $T=L=M=0$, hence exactly 61 absolute
+sums of 6 and 15 of 18 in the 76 rows. Conversely those counts
+and nine absolute sums of 28 suffice with an optimal last column.
+
+Now an absolute sum of 30 rules out Barba completion, which
+requires sums of absolute value 12 or 14. It gives $u_i=5$
+and contributes one to $T$ whenever $d>71/7$. Hence $d\le73/7$.
+Section 4 attains this for any prescribed sign row of absolute
+sum 30. Permute the rows and the first 84 columns and change
+the row sign if necessary.
+
+This also explains the role of the four special rows in (2).
+For **any** direction signs $s$, the four odd integers
+$s_i(Es)_i$ have sum zero and squared sum 12. Up to permutation
+they are $(-1,-1,-1,3)$ or $(1,1,1,-3)$. The special sums
+$3(7s+Es)$ therefore include an absolute sum of 30 or 24.
+The latter excludes both Barba completion and $d>71/7$ by
+the same argument. Keeping just these four rows already
+prevents any improvement by changing the phases in (3), even
+independently in different blocks, while preserving the Gram.

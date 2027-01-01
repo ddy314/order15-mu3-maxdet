@@ -19,7 +19,51 @@ that test silent. We instead use the two Gram matrices simultaneously.
 An isolated column gives a linear relation, and a small spectral component
 can force a vector of prescribed shape in every component on the other side.
 
-## A sharp bound with an energy gap
+## An upper bound and its inverse construction
+
+**Theorem.** At all sufficiently large $n\equiv15\pmod{18}$, put
+$k=(n+3)/3$ and $t=(n-6)/9$. Every ternary $H$ satisfies
+
+$$
+ Q(H)\ge6n-9,\qquad
+ |\det H|^2\le (n^2-9)^k\big((n+3)^2(n-6)\big)^t .
+$$
+
+Equality in one bound implies equality in both. On each side,
+after third-root scalings and permutations, the Gram matrix minus
+$nI$ must consist of $k$ pairs with entry $3$ and $t$ triangles
+with entries $-3$. Equality requires $n\equiv87\pmod{108}$, and
+the [factorization criterion](triangle-factors.md) reduces its
+attainment to two independent construction problems. Existence
+at the remaining orders is open in this argument.
+
+Here is how the proof fits together.
+
+* In the mixed case the [bound from short relations](degree-bound.md)
+  gives $Q\ge(15/2-o(1))n$.
+* For a pure matrix with a row or column orthogonal to all the others
+  on that side, the [gap theorem](isolate-gap.md) gives
+  $Q\ge(6+\delta)n$ for an absolute $\delta>0$. Its key step is
+  to compare the signs of two edges on opposite sides. This forces
+  an exact polynomial identity on the graph of proportional rows.
+* Both estimates imply strictness for the determinant too.
+  Indeed, writing $L=-\log(|\det H|^2/n^n)$, the
+  [moment inequality](third-moment.md) gives
+  $L\ge(Q/n^2)/(1+2\sqrt{2Q}/(3n))$ by the spectral bound on the
+  third moment. This is increasing in $Q$, whereas the reference
+  squared determinant has loss $6/n-3/n^2+O(n^{-3})$ by direct
+  expansion. Singular matrices already give strictness.
+* In the remaining pure case, [the argument with triples](triangles.md)
+  proves both inequalities and determines the equality pattern.
+
+In particular
+
+$$ \log\frac{D_3(n)}{n^{n/2}}\le-\frac3n+\frac{3}{2n^2}+O(n^{-3}). $$
+
+The theorem has no explicit threshold, because the proof with isolates
+uses subsequences. The finite estimates below do not depend on it.
+
+## A sharp mixed-colour bound with an energy gap
 
 Suppose $n$ is odd, $3\mid n$, and $n$ is not a norm from
 $\mathbb Q(\omega)$. This includes all $n\equiv15\pmod{18}$.

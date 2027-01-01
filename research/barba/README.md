@@ -30,6 +30,14 @@ The identity choice recovers the known existence result. Independent
 permutation choices give at least $(1+\lfloor q/2\rfloor)(q!)^q$
 completions on the same labeled points for $q\ge5$.
 
+**An example at 85.** Four short [rows of sixth roots](triples.md)
+specify 36 blocks through one point. Every possible further block
+is constant on 28 triples. The largest extensions have 60 blocks
+and correspond to real Hadamard matrices of order 28 with four
+rows whose product sums to $\pm20$. We give such a matrix.
+Deleting any one of the 24 new blocks gives a family passing
+every local integrality test.
+
 **An example at 145.** The [tensor square](tensor.md) of an array
 from the affine plane of order three yields 81 blocks. We add 36
 more and prove that the largest extension has 120 blocks. At 119

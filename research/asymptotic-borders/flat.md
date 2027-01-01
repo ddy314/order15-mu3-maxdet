@@ -17,8 +17,11 @@ In particular all the singular values of $H/\sqrt n$ lie in
 $[1-n^{-\alpha/2},1+n^{-\alpha/2}]$, so the least attainable
 condition number tends to one. The determinant estimate for every
 order in the companion note is stronger than the one implied by
-this singular-value bound. Neither assertion implies that the
-unpowered determinant ratio tends to one for all orders.
+this singular-value bound. The [graph construction](edges.md)
+improves the singular-value estimate and controls the determinant
+simultaneously. Its intermediate unitary permits entries near
+zero. None of these estimates gives convergence of the unpowered
+determinant ratio to one for all orders.
 
 For the real sign analogue see
 [Alexeev, Jasper and Mixon, Theorems 1 and 2](https://arxiv.org/pdf/2511.14653#page=2).

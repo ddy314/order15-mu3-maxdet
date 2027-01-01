@@ -227,13 +227,23 @@ Here we tensor two character matrices and border using independent
 pairs of a column and a correlated row. The first moment of the
 determinant factors over permutation cycles.
 
-For $0<\alpha<7/29$ and every large $n$, there is also a
-[unitary matrix](flat.md) $U$ with every entry of $\sqrt n U$
-within $n^{-\alpha}$ of a third root. There is a ternary $H$
-with $\|H/\sqrt n-U\|_{\rm op}\le n^{-\alpha/2}$. In particular
-the smallest possible condition number tends to one. The proof
-returns deleted outputs of a larger unitary matrix to its deleted
-inputs with carefully chosen phases. This controls each singular
-value individually. These two uniform estimates may use different
-matrices. Neither yields convergence of the unpowered determinant
-ratio to one at all orders.
+The [graph construction](edges.md) attains the same power of
+$n$ in the exponent while controlling every singular value on
+the **same matrix**. More precisely for every $0<\rho<14/29$
+and all sufficiently large $n$ one can arrange
+$$
+ \frac{|\det H|}{n^{n/2}}\ge e^{-n^{1-\rho}},\qquad
+ \max_i\big|s_i(H)/\sqrt n-1\big|\le n^{-\rho/2}.
+$$
+Here the order is the number of edges in a bipartite graph.
+At each endpoint we use a local unitary whose size is the degree.
+There is at most one intermediate edge contributing to any entry.
+We adjust the order by deleting entire complete bipartite graphs
+and use feedback to remove the small remainder.
+
+The same proof gives an exactly unitary $U$ with each entry of
+$\sqrt n\,U$ within $n^{-\rho}$ of zero or a third root.
+When zero is forbidden the [other unitary construction](flat.md)
+gives an error at most $n^{-\rho/2}$. These uniform results do
+not yield convergence of the unpowered determinant ratio to one
+at all orders.

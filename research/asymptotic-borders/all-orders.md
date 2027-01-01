@@ -153,4 +153,5 @@ by filling the off-diagonal zeros of the identity as above.
 
 A [different use of the same order approximation](flat.md) gives
 uniform control of every singular value at every sufficiently large
-order. The two estimates can use different matrices.
+order. An alternative [construction on edges](edges.md) gives (1) and
+stronger singular-value control on a single matrix.

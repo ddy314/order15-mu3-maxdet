@@ -11,6 +11,13 @@ After normalization, changing signs to binary entries divides the
 first eigenvalue by four. This gives a construction over
 $\mathbb F_{127}$. No group of automorphisms is prescribed.
 
+* [One full group](starter.md) gives 73 explicit **binary**
+  columns at order 511. Four difference counts verify the Gram
+  matrix. The construction reduces a new column to four blocks
+  and a flow problem. After fixing the first group, the remaining
+  space has dimension 360. Every maximal isotropic choice there
+  passes the local tests, yet a proportion less than $2^{-739}$
+  even allows a 74th column for this table.
 * [The two norm equations](arithmetic.md) handle the whole seven-group
   family. They characterize rational solvability and construct an
   integral table of block sums. At 511 **every** allowed table and

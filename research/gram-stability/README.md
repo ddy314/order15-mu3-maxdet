@@ -54,10 +54,12 @@ It satisfies
 $$
  R=\frac{4mj^2}{m^2+3j^2},\qquad 1\le j\le m,\qquad j\equiv m\bmod2 .
 $$
-For each $0<\alpha<7/29$ the [converse construction](large-spectrum.md)
+For each $0<\alpha<1/2$ the [converse construction](large-spectrum.md)
 realizes **every** such pair with $m$ sufficiently large and
 $1+m^{-\alpha}\le R<4/3$. Among distinct short candidate ratios
-with $m\le M$, at most an $O_\alpha(M^{-\alpha})$ fraction are missed.
+with $m\le M$, the fraction missed is at most $M^{-1/2+o(1)}$.
+The proof uses the ternary Hadamard orders from PR #2 as local
+group sizes and absorbs the remainder in the constant directions.
 For small parameters and the remaining interval near one we have
 a rational feasibility condition, without a general decision algorithm.
 

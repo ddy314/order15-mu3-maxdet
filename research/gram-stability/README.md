@@ -34,6 +34,33 @@ Even reducing their energy by a fixed fraction requires this
 many changes. The construction replaces a unitary by a rank-one
 map while preserving orthogonality between different groups.
 
+## Recovery and completion
+
+The [decoding theorem](decode.md) recovers an exact ternary
+Hadamard matrix from any $t$ errors and $e$ erasures whenever
+$2t+e<n$. The threshold is sharp. It uses rational linear
+programs and requires no catalogue of matrices. If $Q<3n^2/4$
+and there are no erasures, it gives the nearest exact matrix
+or certifies distance at least
+$(n+\sqrt{n^2-4Q/3})/2$ from all of them.
+
+With $n-k$ mutually orthogonal rows and $k^2Q=o(n^2)$, the
+[repair theorem](orthogonal-repair.md) shows that the second
+outcome costs at least $(9-o(1))n$ energy. In particular for
+$k=o(\sqrt n)$ and $Q\le(9-\epsilon)n$, at most two edits
+are needed. Examples with only three missing rows have
+$Q=9(n-3)$ and nearest distance exactly $n-3$. These examples
+have completions, all of them far away.
+
+For $3\mid n$ the [completion theorem](completion.md) gives
+exactly one completion of $n-1$ or $n-2$ orthogonal rows,
+up to phasing and permuting the new rows. With three missing
+rows the complementary Gram decides between zero, one and three
+completions. Sixth roots always suffice. A [signed construction](signed-three.md)
+shows that even at orders admitting exact matrices, there can
+be $n-3$ orthogonal rows admitting no further ternary row,
+inside a matrix whose determinant ratio tends to one.
+
 ## Comparing two matrices directly
 
 [The distance theorem](separation.md) works without assuming a Gram

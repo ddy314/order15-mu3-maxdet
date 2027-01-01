@@ -17,6 +17,10 @@ $\mathbb F_{127}$. No group of automorphisms is prescribed.
   isotropic subspace can occur together in an exact rational Gram
   factor with denominators avoiding any prescribed finite set of
   primes. An explicit subspace can never occur in an integral factor.
+* [The rank test](marked.md) keeps arbitrary partial columns fixed.
+  All local integrality conditions reduce to linear independence of
+  at most seven deficit vectors, one per group. The proof uses a
+  primitive family of orthogonal vectors with characteristic sum.
 * [Recovering the seven simplices](roots.md) gives a necessary and
   sufficient condition on one 252-dimensional totally isotropic
   subspace. Any 504 independent roots of its lattice force the whole

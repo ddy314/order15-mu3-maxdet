@@ -197,88 +197,15 @@ theorem gives a self-dual $C$.
 
 ## 4. Integrality at any prescribed primes
 
-Fix any $Q,C$ as in the theorem. We first build a solution over the
-$\ell$-adic integers at each requested prime, including those in $p$.
-
-**Away from $m$.** The two summands of the coordinate space split
-integrally, since the group average has denominator $m$. On $L$
-take the inverse image $L_C$ of $C$ and divide its dot form by $p$.
-This is even and integral. Its determinant is $m^7$, since the
-index $p^{7(m-1)/2}$ cancels the scaling. Thus $L$ and the scaled
-$L_C$ are unimodular at $\ell$ and have the same determinant.
-They are isometric there.
-
-Here are details of the last local assertion. At odd $\ell$,
-diagonalize modulo $\ell$ and pair off nonsquare entries. Any
-nonzero field element is a sum of two squares by the sizes of the
-two sets of squares involved, so a pair of identical nonsquares
-can be replaced by two ones. This proves isometry modulo $\ell$.
-For Gram matrices $B,D$, a basis with error $D-B$ divisible by
-$\ell^j$ can be corrected by $I+B^{-1}(D-B)/2$ to attain precision
-$\ell^{2j}$.
-
-At two, an even unimodular form splits into planes with odd off-diagonal
-entry. In rank at least four the half-norm has a nonzero zero modulo
-two. Indeed use one plane if possible, and otherwise add vectors
-of odd half-norm from two orthogonal planes. Lift the zero by
-successive powers of two using a vector pairing oddly with it.
-Pair the resulting primitive isotropic vector with a vector of
-pairing one, then subtract the latter's half-norm times the first
-vector to split a hyperbolic plane. In the last plane
-$\left(\begin{smallmatrix}2a&b\\b&2c\end{smallmatrix}\right)$
-the determinant modulo eight distinguishes the split case $7$
-from the other case $3$. In the latter, $a,c$ are odd. Take a
-vector of half-norm one by lifting modulo two and pair it with
-a vector of pairing one. In this basis replace the second vector
-$f$ by $f+t(e-2f)$. Its pairing stays one and its half-norm
-$c+(1-4c)t+(4c-1)t^2$ can be made one by lifting from $t=0\bmod2$.
-Thus the two forms have the same final plane.
-
-An isometry from $L$ onto the scaled $L_C$ is the required local
-similitude. Use $Q$ on group constants as before.
-
-**At $\ell\mid m$.** Here $\ell$ is odd and $p$ is a unit.
-Inside each group separate the zero-sum space on the first $m-1$
-positions, the all-ones vector $h_j$ and
-$v_j=h_j-m e_{j,m}$. These spaces are orthogonal. On the first
-spaces use the scalar $\sqrt p$, which lifts from $r/2$ modulo
-$\ell$. On the $h_j$ use $Q$, and on the $v_j$ use a matrix $R$
-with
-
-$$
-R^TR=pI,\qquad R\equiv Q\pmod m
-$$
-
-over the local integers. Such a matrix exists since $Q^TQ\equiv pI$
-modulo $m$. The odd-prime correction just given starts at $Q$ and
-preserves that congruence. This defines an integral map on the full
-coordinate lattice. In fact the images of
-$e_{j,m}=(h_j-v_j)/m$ are integral by the congruence, and $m-1$
-is invertible. This proves the local claim.
-
-**One rational map.** Fix the rational similitude on $L$ from
-Section 2. The local similitudes differ from it on the right by
-orthogonal maps. Arrange determinant $+1$ for these maps by
-precomposing locally with a transposition within a source group
-when needed. This does not change the image subgroup.
-
-Each orthogonal map is a product of reflections in vectors of
-nonzero squared length. To see this, on a nonisotropic vector $e$
-compare $e$ and its image. At least one of their sum and difference
-has nonzero squared length. Reflection in that vector takes the
-image to $e$ or $-e$, and a reflection in $e$ corrects the sign.
-Continue on the perpendicular space. Thus we have even lists of
-reflections, which we can pad with equal pairs to the same length.
-
-Approximate the reflecting vectors in a rational basis of $L$
-simultaneously at the chosen primes. Clearing denominators and
-applying the Chinese remainder theorem to the coordinates does
-this to arbitrary precision. Reflections are rational functions
-continuous wherever their denominators are nonzero. The resulting
-single rational similitude therefore gives an integral local matrix
-at each chosen prime and the prescribed image modulo $p$ if the
-precision is high enough. Keeping the table fixed throughout proves
-(4) and the theorem.
+We can now use the [marked lattice theorem](marked.md), which also
+handles prescribed partial arrays. The lattice in that theorem is
+integral unimodular, is rationally standard by Section 2, and has
+seven orthogonal marked vectors $g_j$ of squared length $m$.
+They span a primitive sublattice because pairing with them maps
+the lattice onto $\mathbb Z^7$. The theorem gives an orthonormal
+rational basis, integral at the selected primes, in which the $g_j$
+are the group indicators. Reading its incidence coordinates gives
+(4). With columns prescribed, primitivity is the exact extra condition.
 
 ## 5. A genuine gap at 511
 

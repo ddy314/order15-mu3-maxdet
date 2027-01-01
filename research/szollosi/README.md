@@ -1,82 +1,188 @@
-# Szőllősi's sixth-root conjecture through two circulants
+# An eight-row border from unequal sixth-root Fourier energies
 
-[Problem 9 of Egan et al., §5.3](https://arxiv.org/pdf/2610.27175v3#page=12)
-asks for a matrix of sixth roots $H$ with $HH^*=2pI$ for every prime $p$.
-This is the zero off-diagonal Gram energy case over the same Eisenstein
-integer ring used in the order-15 problem, with the alphabet enlarged by signs.
+[Problem 9 in the survey](https://arxiv.org/pdf/2610.27175v3#page=12)
+asks for a matrix in $BH(2p,6)$ for every prime $p$. Here $BH(n,6)$
+consists of matrices over the sixth roots of unity with row Gram matrix $nI$.
+The [survey's Appendix C](https://arxiv.org/pdf/2610.27175v3#page=22)
+points to 106. [Schumer, Theorems 1.1, 1.2 and 5.1](https://hexagonmath.org/pdf/2612.04056v1)
+reports 106 and 118 and proposes an eight-row border for 134.
+His sufficient hypothesis at each of four exceptional frequencies is a
+pair of squared moduli $(4,4)$.
 
-**Pilot result.** For two circulants with each word constant on multiplicative
-cosets of index at most six, the primes that work are exactly
+The construction below also allows $(1,7)$ and $(7,1)$. Its key step
+is to change the character basis on an affine line of three frequencies
+by a quadratic phase. We give the full border and
+[four inequivalent examples at order 26](examples.md). For the
+two-circulant core over $G=\mathbb F_3^2\times C_7$ we obtain a
+[necessary and sufficient condition](criterion.md) for *any* eight-row
+border. Exactly two types of Fourier data are allowed. Finding a core
+with these data at order 134 remains open here.
 
-$$2,3,5,7,11,13,17,19,29,31,61.$$
+We use the two-circulant form of [Czifra, Matolcsi and Szöllősi,
+equations (14)–(15)](https://arxiv.org/pdf/2511.11230#page=9),
+with both circulants developed over the same abelian group.
 
-The two indices can differ. This restricted computation makes no claim of
-priority. It leaves the unrestricted conjecture open.
+## The construction
 
-## How to reproduce
+Write $z=e^{\pi i/3}$, $\omega=z^2$ and $\mu_6=\langle z\rangle$.
+For a finite abelian group $G$ of order $m$ put $n=2m+8$. Use the convention
 
-Run from the repository root with Python 3 and the standard library.
+$$
+\widehat x(\chi)=\sum_{g\in G} x(g)\chi(g).
+$$
 
-```sh
-python research/szollosi/search.py
+**Theorem.** Let $x,y:G\to\mu_6$. Suppose four distinct characters
+$\chi_0,\chi_1,\chi_2,\rho$ take values in $\mu_3$, with
+$\chi_j=\eta\lambda^j$ for $\eta=\chi_0$ and $\lambda$ of order three.
+Assume the following values.
+
+| Frequency | $\lvert\widehat x\rvert^2$ | $\lvert\widehat y\rvert^2$ |
+|---|---:|---:|
+| $\chi_0$ | 1 | 7 |
+| $\chi_1$ | 4 | 4 |
+| $\chi_2$ | 7 | 1 |
+| $\rho$ | 4 | 4 |
+
+At every other character require $|\widehat x|^2+|\widehat y|^2=n$.
+Then $BH(n,6)$ is nonempty.
+
+### Normalization
+
+We first arrange the actual Fourier values at the four characters,
+in table order, to be
+
+$$
+(-1,2,2-3z,2),\qquad (2-3z,2,-1,2).
+$$
+
+Here is why this costs no extra hypothesis. Write $x(g)=s_g\omega^{r_g}$
+with $s_g\in\{\pm1\}$, and set $\delta=1-\omega$. In the Eisenstein
+ring $\delta^2=-3\omega$. For $\chi(g)=\omega^{\ell(g)}$ put
+$S=\sum s_g$, $R=\sum s_g r_g$ and $v=\sum s_g g\in G$. Then
+
+$$
+\widehat x(\chi)\equiv S-\delta(R+\ell(v))\pmod{3}.
+$$
+
+The norm 4 at $\rho$ implies $3\nmid S$. Negate the word if necessary
+so that $S\equiv2\bmod3$. A translation and a common phase multiply
+the transform by $\omega^e\chi(b)$. Taking $b=-t v$ and $e=-t R$
+where $tS\equiv1\bmod3$ makes every cubic-character coefficient
+congruent to 2 modulo 3. For $a+bz$ the norm is $a^2+ab+b^2$.
+At norms 1, 4 and 7 in this residue class the only possibilities
+are respectively $-1$, $2$, and the conjugate pair $2-3z,-1+3z$.
+This follows at once from $(2a+b)^2+3b^2=4N$.
+Replacing $x(g)$ by $\overline{x(-g)}$ conjugates the transform
+without changing any individual energy. Apply this argument separately
+to each word.
+
+### Core and exceptional subspace
+
+Form $X_{g,h}=x(h-g)$ and $Y_{g,h}=y(h-g)$ from the normalized
+words and set
+
+$$
+M=\begin{pmatrix}X&Y\\Y^*&-X^*\end{pmatrix}.
+$$
+
+Each character column diagonalizes both circulants. On the two copies
+of the same character $\chi$ the matrix is
+
+$$
+A_\chi=
+\begin{pmatrix}
+a&b\\\overline b&-\overline a
+\end{pmatrix},\qquad
+a=\widehat x(\chi),\quad b=\widehat y(\chi).
+$$
+
+Thus both Gram matrices of $M$ equal $nI-2mP$, where $P$ projects
+onto the eight-dimensional space of the four exceptional characters
+in the two copies.
+
+For $\lambda(g)=\omega^{u(g)}$ and $s,t\in\mathbb F_3$, define
+
+$$
+f_{s,t}(g)=\eta(g)\omega^{(s+t)u(g)-u(g)^2}.
+$$
+
+These are cubic-root columns. For fixed $s$ they are an orthogonal
+basis of the line subspace, each of squared length $m$. Indeed
+
+$$
+f_{s,t}=\frac1{i\sqrt3}\sum_{j=0}^2
+\omega^{(j-t-s)^2}\chi_j,
+$$
+
+by completing the square and using $1+2\omega=i\sqrt3$.
+
+Let $B(c,d)$ have eight columns, numbered from zero. A superscript
+indicates the copy, with zero in the other copy. The column order is
+
+$$
+\rho^+,\ \rho^-,\
+f_{c,0}^+, f_{c,1}^+, f_{c,2}^+,\
+f_{d,0}^-, f_{d,1}^-, f_{d,2}^-.
+$$
+
+Build each border by replacing each indicated pair of columns $a,b$
+of the corresponding basis by $a+z^e b,\ a-z^e b$, in that order.
+
+| Border | Basis | Pairs in order | Corresponding exponents $e$ |
+|---|---|---|---|
+| $U$ | $B(0,2)$ | $(0,5),(2,1),(3,6),(4,7)$ | $0,0,1,2$ |
+| $V$ | $B(1,1)$ | $(0,5),(2,1),(3,7),(4,6)$ | $0,0,-1,-1$ |
+
+Every pair visits opposite copies. Thus $U,V$ have sixth-root
+entries, $U^*U=V^*V=2m I_8$ and $UU^*=VV^*=2mP$.
+
+### Corner and Gram identity
+
+Put $W=V^*MU/(2m)$. Below each digit $j$ denotes $z^j$.
+The rows of $W$ are
+
+```
+00030212
+00033545
+00304023
+33034023
+41115404
+03002104
+03005431
+14445404
 ```
 
-The columns count words passing a row-sum filter, distinct autocorrelation
-vectors for these words and ordered pairs, followed by a witness when one
-exists. Digits are exponents of $z=\exp(\pi i/3)$ in increasing powers of the
-least positive primitive root modulo $p$. The script checks all shifts directly
-for one witness at every successful prime. Counts include symmetries and
-do not count equivalence classes.
+For a direct check of this small multiplication, let $D_U,D_V$ be the
+two pair replacements above expressed in the standard basis, so
+$U=B(0,2)D_U$ and $V=B(1,1)D_V$. The matrix
+$L=B(1,1)^*M B(0,2)/m$ has first block $A_\rho$, zero cross blocks,
+and the following entries in the remaining block for
+$r,t=0,1,2$ and copies $a,b\in\{+,-\}$.
 
-## Why only finitely many primes need checking
+$$
+L_{(a,r),(b,t)}=
+\frac13\sum_{j=0}^2
+\omega^{(j-t-s_b)^2-(j-r-1)^2}(A_{\chi_j})_{ab},
+\qquad (s_+,s_-)=(0,2).
+$$
 
-Use the [two-circulant construction of Czifra, Matolcsi and Szöllősi,
-equations (14)–(15)](https://arxiv.org/pdf/2511.11230#page=9).
-For circulants $X,Y$ with first rows $x,y$, the block matrix
+This uses only the three displayed Fourier values on each side.
+For example $L_{(+,0),(+,0)}=(-\omega^2+2\omega+2-3z)/3=0$.
+Now $W=D_V^* L D_U/2$ gives the eight rows above with $z^2=z-1$.
+In particular the corner has the required alphabet.
 
-$$H=\begin{pmatrix}X&Y\\Y^*&-X^*\end{pmatrix}$$
+Finally set
 
-works exactly when $C_x(t)+C_y(t)=0$ at every nonzero shift, where
-$C_x(t)=\sum_j \overline{x_j}x_{j+t}$ with indices modulo $p$.
-The off-block terms cancel because circulants commute. Summing over shifts
-gives $|\sum x_j|^2+|\sum y_j|^2=2p$.
+$$
+H=\begin{pmatrix}-W^*&U^*\\V&M\end{pmatrix}.
+$$
 
-Normalize each word at zero to 1 by an independent phase. For a word of
-index $k\mid p-1$, set $d=(p-1)/k$. Its sum is $1+du$, where $u$ is the
-sum of the $k$ coset values. A nonzero Eisenstein integer has modulus at
-least 1. At least one side has $u\ne0$ since $2p>2$. For that side,
+The lower diagonal block of $HH^*$ is $2mP+nI-2mP=nI$.
+The lower left block vanishes since $VW=PMU=MU$.
+On the range of $P$ one has $M^*M=8I$, so
+$W^*W=U^*M^*PMU/(2m)=8I$. This gives the upper block $nI$
+and proves the theorem.
 
-$$(d-1)^2\le |1+du|^2\le 2p=2+2dk.$$
-
-Hence $d(d-2k-2)\le1$ and $d\le 2k+2$ for integral $d,k\ge1$.
-For $k\le6$ this gives $p\le85$.
-
-For each remaining prime the script enumerates all allowed exponent
-strings, keeping only minimal periods to avoid duplicate words. It drops
-a word of squared row sum $N$ if no word has squared row sum $2p-N$.
-Multiplying the shift by a subgroup element leaves the autocorrelation
-unchanged by a change of summation variable. Thus $k$ shifts suffice per
-word. Expanding them into a common order permits exact matching across
-different indices. Coordinates in the basis $1,z$ use $z^2=z-1$ throughout.
-
-## What to try next
-
-The [survey's Appendix C](https://arxiv.org/pdf/2610.27175v3#page=22)
-records orders 86 and 94 and points to 106. A later
-[preprint by Schumer, Table 1 and §8](https://hexagonmath.org/pdf/2612.04056v1)
-reports 106 and 118 and points to 134. As a positive control the script
-reconstructs the first order-106 example from Table 1 and verifies every
-periodic correlation. The second word uses conjugation on alternating
-blocks of 13 digits. This example lies outside the search above.
-
-| Order | Eligible words | Distinct vectors | Ordered pairs |
-|---:|---:|---:|---:|
-| 106 | 0 | 0 | 0 |
-| 122 | 4,504 | 2,262 | 48 |
-| 134 | 5,400 | 2,712 | 0 |
-
-At $p=67$ the row-sum filter alone leaves plenty of candidates. None has
-the required opposite vector. The next available index is 11, giving
-$6^{11}$ raw words per side. A useful next test is to group them by
-row sum before computing correlations and compare the cost with the
-eight-row border in Schumer's Theorem 5.1. Neither larger search is run here.
+The [examples](examples.md) use this border as printed. The
+[converse](criterion.md) also supplies a second corner for completing
+a given core without conjugating either word separately.

@@ -9,7 +9,9 @@ of vectors whose sum in each group is zero.
 
 After normalization, changing signs to binary entries divides the
 first eigenvalue by four. This gives a construction over
-$\mathbb F_{127}$. No group of automorphisms is prescribed.
+$\mathbb F_{127}$. The first construction covers arbitrary
+solutions. A second one makes a simultaneous cycle of the seven
+groups explicit.
 
 * [A balanced square](basis.md) reduces the whole design to two
   independently chosen orthogonal matrices of order 252 over
@@ -20,6 +22,19 @@ $\mathbb F_{127}$. No group of automorphisms is prescribed.
   constructed individually from 252 bits each. Every complete
   design admits these choices, even with a specified position
   excluded in each group.
+* [Cycling the seven groups](seven.md) gives just two possible
+  group profiles and a cyclotomic isometry in dimension 73.
+  Its trace forces the binary alphabet. After fixing the integral
+  quotient, three ordinary subspaces over $\mathbb F_{127}$
+  suffice. Each fiber has at most one answer, determined by at
+  most 36 of its sets. Answers for any 72 fibers force the last.
+* [Eight affine planes](planes.md) construct a quotient $T$ of
+  order 73 with entries from 0 to 7, line sums 247 and both
+  Gram matrices $127I+834J$. A [splitting into binary layers](layers.md)
+  realizes this quotient, the 49 block line sums and the
+  intersections inside every seven-element fiber on **both**
+  sides of a square of order 511. The individual products
+  between different fibers remain to be realized.
 * [Two full groups](two-groups.md) give **146 binary columns**
   at 511. Three equal blocks in the first group turn the second
   construction into a linear equation and a coloring. Two short

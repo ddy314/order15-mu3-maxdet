@@ -32,6 +32,15 @@ completion have a prescribed pattern on 20 four-entry cells.
 It suffices to construct 57 of these rows satisfying linear
 conditions using moduli 20 and 4.
 
+**Four independent word problems at 145.** A
+[choice of the cell pairings](words.md) makes each further block
+equivalent to a type and five letters from a four-element alphabet.
+In each type the tests are linear equations and one quadratic
+on ten bits. Nine compatible words in a type recover all sixteen.
+An [explicit input](word-example.md) realizes a whole type and
+has an exact maximum of 97 blocks. It uses different starting
+blocks from the tensor example below.
+
 **Projective planes.** For prime powers $q$ a
 [projective plane and a weighing matrix](plane.md) give
 $q^2+q+1$ blocks. The possible new blocks correspond exactly

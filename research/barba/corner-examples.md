@@ -198,7 +198,9 @@ In either case each distinguished group occurs on $t^2$ rows
 by the column sums. Translating these rows to binary gives
 the inputs to (6) and (8) of the [corner theorem](corner.md).
 At 145 it suffices to find 57 distinct such rows satisfying those
-tests for a common translate. Existence of these rows is open here.
+tests for a common translate. We use (4) as an ingredient in a
+[different pairing of the cells](words.md), which reduces the
+conditions to four independent problems on words of length five.
 
 ## 4. Why the first example needs to change
 

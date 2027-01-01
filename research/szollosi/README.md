@@ -19,10 +19,16 @@ With all 17 blocks Hadamard, any 34 orthogonal sixth-root rows
 of length 66 give 68 orthogonal rows of length 134. The remaining
 rows are determined by words of length 66. For a construction
 using 22 triples, a [perfect matching test](pairs.md) applies
-before choosing the last twelve initial words. We construct
-**74 orthogonal rows** and prove that this is the maximum with
-our particular first 68 held fixed. A full construction at 134
-remains open here.
+before choosing the last twelve initial words. A first example
+reaches 74 rows, the maximum with those particular 68 held fixed.
+
+The [matched construction](modes.md) builds in a perfect matching
+and reduces the remaining conditions to two matrices of order 22.
+In this construction 21 compatible groups of three rows force the
+last group. We give a complete example at 38 and a
+[different starting array at 134](matched.md) with **80 orthogonal
+rows**. Each of its 22 groups can be realized separately and four
+work simultaneously. A full construction at 134 remains open here.
 
 ## Arbitrary partial columns
 

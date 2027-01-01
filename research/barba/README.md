@@ -1,9 +1,43 @@
-# Barba equality from partial designs and root lattices
+# Barba equality from two orthogonal families and partial designs
 
 [Problem 5 of Egan et al.](https://arxiv.org/pdf/2610.27175v3#page=11)
 asks whether the real Barba bound is attained whenever $2v-1$ is a
-square. Write $\sqrt{2v-1}=2q+1$. The following results apply to
-all integers $q\ge2$, without a symmetry assumption.
+square. Write $\sqrt{2v-1}=2q+1$ with $q\ge2$. We start with
+two equivalent ways to build an equality matrix. Neither requires
+an automorphism.
+
+## Building the rows
+
+**Orthogonal families.** Delete a sign column and suppose the
+remaining Gram matrix is $(v-1)I+J$. The [last-column theorem](last-column.md)
+determines the largest possible determinant and splits the rows into
+two orthogonal families. At 85 and 145 there are explicit gaps below
+equality under this Gram hypothesis. For a construction, one can
+first pick 36 orthogonal rows of length 84 with column sums six,
+then find 42 orthogonal sign vectors in a prescribed subspace.
+At 145 the two counts are 64 and 74.
+
+**Projective planes.** For prime powers $q$ a
+[projective plane and a weighing matrix](plane.md) give
+$q^2+q+1$ blocks. The possible new blocks correspond exactly
+to sparse integral vectors satisfying linear conditions. At 145
+the note gives 73 initial blocks and a sufficient test involving
+65 orthogonal vectors of weight eight in dimension 72.
+
+For odd prime powers we specify a starting array for which **every**
+completion is given by [permutation matrices](permutations.md).
+The identity choice recovers the known existence result. Independent
+permutation choices give at least $(1+\lfloor q/2\rfloor)(q!)^q$
+completions on the same labeled points for $q\ge5$.
+
+**An example at 145.** The [tensor square](tensor.md) of an array
+from the affine plane of order three yields 81 blocks. We add 36
+more and prove that the largest extension has 120 blocks. At 119
+all the local integrality tests below still pass. At 120 no point
+pair occurs more than 27 times.
+The upper bound is specific to keeping those 117 blocks.
+
+## Completing partial designs
 
 **Completion.** Take $k$-subsets of a labeled $v$-set with every two
 meeting in exactly $\lambda$ points. Any $v-7$ such subsets extend to
@@ -25,7 +59,7 @@ equivalent to actual completion. With nine missing it can pass even
 when only one more block is possible. A 25-point example proves
 this by three congruences.
 
-**Construction.** In the zero-sum space modulo $d$, start with a
+**Root lattices.** In the zero-sum space modulo $d$, start with a
 self-dual subgroup on which the quadratic form $\sum x_i^2/2$
 vanishes. All blocks whose centered residues lie in this subgroup
 already have the right intersections. Alternatively [recover the

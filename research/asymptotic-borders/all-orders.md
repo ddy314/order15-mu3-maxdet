@@ -16,7 +16,9 @@ not give a positive constant lower bound for the unpowered ratio.
 The proof combines the [uniform existence theorem](inflation.md)
 with a way to add $d$ rows and columns at a cost $O(d)$ in
 log determinant, with no factor $\log n$. Each added row is
-chosen together with its corresponding column.
+chosen together with its corresponding column. For a different
+proof of (1) that also controls all singular values of the same
+matrix see [the construction by chains](chains.md).
 
 ## 1. A correlated border for any ternary weighing matrix
 

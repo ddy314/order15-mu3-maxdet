@@ -24,7 +24,10 @@ progression of such orders throughout $[x/2,2x]$.
 
 The [determinant application](all-orders.md) uses orders from
 below. The [unitary application](flat.md) uses orders from above.
-No hypothesis on primes in short intervals is needed.
+The [joint construction](chains.md) uses a matrix in place of
+one scalar variable below. It controls determinant and singular
+values on a single realization. No hypothesis on primes in short
+intervals is needed.
 
 ## 1. The idea
 

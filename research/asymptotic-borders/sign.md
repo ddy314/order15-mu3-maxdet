@@ -125,21 +125,24 @@ $AB=BA$ and $T_+F_-^*+F_+T_-^*=0$, and so does its adjoint.
 In particular a conference matrix of this kind need not be
 symmetric, by taking $B=I$.
 
-## 5. An obstruction to reducing 18 to six by a row exchange
+## 5. Why the row exchange first works at 18
 
-There are no two ternary Hadamard matrices of order six of the form
-$$
- T=\begin{pmatrix}A\\ B\end{pmatrix},\qquad
- F=\begin{pmatrix}UB\\-U^*A\end{pmatrix}
-$$
-where $U$ is unitary of order three. Indeed the six columns of $A$
-are pairwise nonproportional. Otherwise the corresponding inner
-product would be $3\zeta$ for a third root $\zeta$. The lower
-three entries could not contribute $-3\zeta$, since equality
-in the triangle inequality would require three copies of
-$-\zeta$. The same holds for the six columns of $UB$.
-There are only $3^3/3=9$ directions of ternary vectors in three
-coordinates. Hence some $A_j=\zeta U B_k$, which would put
-$-\zeta B_k$ in a column of the lower half of $F$. This is
-impossible. The argument does not exclude other constructions
-at the smaller orders.
+Suppose $T,F\in BH(b,3)$ and $F=WT$ where $W$ is a skew-Hermitian
+unitary with at least one zero entry. If $b>1$, then $9\mid b$.
+
+Set $\pi=1-\omega$. Orthogonality of any two rows of a ternary
+Hadamard matrix forces the three possible phase differences to
+occur equally often. Thus $3\mid b$, and in each matrix all row
+exponent sums are equal modulo three. Since
+$\omega^j\equiv1-j\pi\bmod\pi^2$ and $(\pi^2)=(3)$, all entries
+of $FT^*=bW$ are congruent modulo three. One entry is zero, so
+the whole matrix is divisible by three in $\mathbb Z[\omega]$.
+
+If $3$ divides $b$ only once, every entry of $W$ can now be
+reduced modulo $\pi$ by cancelling the three in the denominator.
+Reducing $WT=F$ gives $W\mathbf1=\mathbf1$ over $\mathbb F_3$.
+This contradicts $W^2=-I$.
+
+In a row exchange between two equal halves $b$ is even and the
+two diagonal blocks of $W$ vanish. Hence $18\mid b$, and Section 2
+attains the minimum. This restriction concerns the exchange identity.

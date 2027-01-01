@@ -8,7 +8,24 @@ $$
  Q(H)=\sum_{i<j}|(HH^*)_{ij}|^2=\tfrac12\|HH^*-nI\|_F^2.
 $$
 
-There are three different scales in these notes.
+**Main result.** Among orders $n$ for which equality in the
+Hadamard bound is impossible, let $\Delta_n=1-D_3(n)/n^{n/2}$.
+Then
+$$
+ \limsup_{\substack{n\to\infty\\BH(n,3)\ \mathrm{absent}}}
+ \frac{-\log\Delta_n}{\log n}=1 .
+$$
+This remains true on restricting to odd multiples of three.
+The [optimal power theorem](optimal-power.md) proves
+$\Delta_n=\Omega(1/n)$ at every obstructed order and constructs
+orders with $\Delta_n=n^{-1+o(1)}$ and least energy $n^{1+o(1)}$
+in every interval $[x,x+O_\eta(x^{1-\eta})]$ for $0<\eta<1/14$
+and large $x$, using the [odd order theorem](odd-orders.md).
+The proof changes
+basis in a direct sum of **two** exact orders. Only a small
+corner needs to be filled in after the change of basis.
+
+Three distinctions matter for this conclusion.
 
 * **An exact enlargement theorem.** For every positive integer $m$
   there is a ternary Hadamard matrix of order $m108^e$ with
@@ -21,10 +38,10 @@ There are three different scales in these notes.
 * **The class of orders 15 and 51.** The construction below has
   determinant ratio tending to one, with deficit $O(n^{-1/2})$.
   Section 4 gives such orders with vanishing relative gaps.
-* **A faster rate at other obstructed odd orders.** A
-  [construction with growing blocks](beyond.md) gives
-  $Q=O(n^{19/13})$ and deficit $O(n^{-7/13})$ on an infinite
-  sequence. Those orders are divisible by nine.
+* **The two statements have different scope.** The direct sums
+  giving the optimal power have many factors of three in their
+  orders. They leave open both an $O(1/n)$ deficit and the optimal
+  power within $15\bmod18$.
 
 **Theorem.** Take $q=2^{2r+1}$ for any integer $r\ge0$ and
 $n=3(q^2+1)$. Then $n\equiv15\bmod18$, no $BH(n,3)$ exists,
@@ -239,17 +256,17 @@ coordinates, a correction of rank $\omega(\sqrt n)$ is required to
 reach $Q=o(n^{3/2})$. In the finite criterion with $0<h<b$, the
 energy is $\Omega(n^{3/2})$ even when the block sizes grow.
 
-The [construction breaking this scale](beyond.md) therefore uses
-$h=b$. In a pair of Fourier bases it makes every interaction
-between opposite colours cancel. Only nine small diagonal terms
-remain before applying the auxiliary order-nine matrix.
+[The direct sum](optimal-power.md) avoids these two constraints.
+Six components have one order and three have another. Even before
+the small corner is filled, the Gram error is spread across every
+singular direction.
 
 ## 6. Uniform estimates over all orders
 
 Write $L(n)=\exp(C\log n/\log\log n)$ with a sufficiently large
 absolute constant $C$. The [uniform existence theorem](inflation.md)
 bounds the distances to exact orders on either side of $n$ by $L(n)$.
-There are two applications.
+This has the following applications.
 
 * A [correlated border](all-orders.md) gives
   $\log(n^{n/2}/D_3(n))\le L(n)$ for every sufficiently large $n$.
@@ -259,6 +276,10 @@ There are two applications.
   It also gives a ternary $H$ with
   $\|H/\sqrt n-U\|_{\rm op}\le n^{-\alpha/2}$.
   In particular the best possible condition number tends to one.
+* A [construction by chains of rectangles](chains.md) achieves
+  both a log loss at most $\exp(O_c(\log n/\log\log n))$ and
+  singular values within $\exp(-c\log n/\log\log n)$ of one
+  after normalization **on the same matrix**, for any fixed $c>0$.
 
-The two estimates may use different matrices. They do not imply
-that the unpowered determinant ratio tends to one at all orders.
+These all-order bounds do not imply convergence of the unpowered
+determinant ratio to one.

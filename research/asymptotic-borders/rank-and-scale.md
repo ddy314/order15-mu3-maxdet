@@ -73,8 +73,8 @@ $$
  \tag{2}
 $$
 In particular taking the small matrix sizes to infinity inside
-this criterion cannot yield $o(n^{3/2})$. The case $h=b$ allows
-a [different construction](beyond.md) that does attain this smaller scale.
+this criterion cannot yield $o(n^{3/2})$. The border assumption $0<h<b$ is essential
+in this proof.
 
 Indeed set $Z=F-A$ and $L_s=T_sZ^*+ZT_s^*$. The Gram block of
 distinct points of direction $s$ is $L_s$. This follows by writing

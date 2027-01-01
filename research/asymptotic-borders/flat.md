@@ -18,7 +18,9 @@ $$
 $$
 by expanding the logarithm about one. The [determinant bound
 for every order](all-orders.md) is stronger and may use another
-matrix.
+matrix. The [construction by chains](chains.md) gives a
+subpolynomial bound on log loss and a weaker bound on the
+singular-value error simultaneously.
 
 For the real sign analogue see
 [Alexeev, Jasper and Mixon, Theorems 1 and 2](https://arxiv.org/pdf/2511.14653#page=2).

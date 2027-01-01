@@ -8,6 +8,29 @@ an automorphism.
 
 ## Building the rows
 
+**A common basis at 85.** In every full design there are
+[42 blocks independent at both primes](half.md), even when a
+specified block must be omitted. Start with any such partial
+family. It suffices to give 36 more blocks, testing each only
+against the original 42. All solutions fit together and give
+the unique completion. This criterion uses no symmetry.
+
+**A small prescribed border.** For even $q$ a Hadamard matrix
+of order $2q+4$ supplies $2q+3$ initial blocks. In every
+completion the remaining square is a [group-divisible
+design](divisible.md). Its row products alone suffice to
+reconstruct the two partitions and fill the border. At order
+85 only 28 interior rows need to be selected jointly.
+
+With cyclic development in each group, a [cyclotomic
+isometry](cyclotomic.md) and one congruence force the binary
+alphabet by equality of traces. This gives a full construction
+at 41. At 85 it suffices in this class to choose seven vectors
+of length 14 together and six more individually. An
+[example of the seven vectors](seven.md) realizes both ranks
+and gives 50 blocks. We prove it has exactly eight further
+solutions beyond its 42-block basis.
+
 **Orthogonal families.** Delete a sign column and suppose the
 remaining Gram matrix is $(v-1)I+J$. The [last-column theorem](last-column.md)
 determines the largest possible determinant and splits the rows into

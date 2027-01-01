@@ -11,6 +11,15 @@ After normalization, changing signs to binary entries divides the
 first eigenvalue by four. This gives a construction over
 $\mathbb F_{127}$. No group of automorphisms is prescribed.
 
+* [A balanced square](basis.md) reduces the whole design to two
+  independently chosen orthogonal matrices of order 252 over
+  $\mathbb F_{127}$ and a binary corner of order 252. The only
+  remaining test is that the resulting residues be binary.
+  Alternatively, choose 36 columns in each of the seven groups
+  with joint projected rank 252. All further columns can be
+  constructed individually from 252 bits each. Every complete
+  design admits these choices, even with a specified position
+  excluded in each group.
 * [Two full groups](two-groups.md) give **146 binary columns**
   at 511. Three equal blocks in the first group turn the second
   construction into a linear equation and a coloring. Two short

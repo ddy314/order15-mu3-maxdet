@@ -99,8 +99,7 @@ whereas the unrestricted maximum is about $0.796590$. Preserving an exact
 core therefore loses even at this small order. The construction supplies
 an unrestricted lower bound along these sequences, but the upper bound
 requires the core. The unrestricted asymptotics remain a separate question.
-A next test is to allow changes inside the core and measure how many are
-needed to beat the fixed-border bound.
-
-The [split Fourier construction](README.md) uses a different family
-of orders and has no requirement to preserve such a core.
+The [tail inequality](core-edits.md) allows changes inside the core
+and shows how many are needed for a ratio tending to one.
+The [affine plane construction](README.md) uses a different family
+of orders and starts with a prescribed three-dimensional nullspace.

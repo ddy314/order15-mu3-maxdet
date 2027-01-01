@@ -1,234 +1,372 @@
-# Removing a second exceptional vertex at order 51
+# Projecting the exceptional rows at order 51
 
-Write $n=51$, $G=HH^*$ and $K=H^*H$ for a ternary matrix $H$.
-The energy is $Q=\sum_{i<j}|G_{ij}|^2$ and has the same value for $K$.
+Let $H$ be ternary of order $n=51$, $G=HH^*$, $K=H^*H$,
+$Q=\sum_{i<j}|G_{ij}|^2$, and put $B_*^2=48^{25}54^{24}\cdot2604$.
 The colour of a row or column is its exponent sum modulo three.
-For $3\mid n$ the inner product of two rows of the same colour is
+
+**Theorem.** Suppose that at least one side has more than one colour.
+Under **either** of the hypotheses
+$$
+ Q\le375\qquad\text{or}\qquad |\det H|^2\ge B_*^2,
+$$
+each side has one exceptional index and 50 indices of one colour.
+In particular there is no energy cutoff in the determinant assertion.
+
+The main point is to measure the cost of projecting the exceptional
+rows on the ordinary ones. With two exceptions, their difference is
+a particularly expensive direction once they agree on many positions.
+
+## 1. Frames, colours and completion
+
+For $3\mid n$ the inner product of rows of the same colour is
 divisible by 3 in $\mathbb Z[\omega]$. For different colours its
-squared modulus is 3 modulo 9. Both facts follow by expanding
-$\omega^a=(1-(1-\omega))^a$ modulo $(1-\omega)^2$ and using
-$(1-\omega)^2=-3\omega$. They also apply to columns.
+squared modulus is 3 modulo 9. Indeed expand
+$\omega^j\equiv1-j(1-\omega)\bmod 3$ and use $(1-\omega)^2=-3\omega$.
+In the second case division by $1-\omega$ leaves an element nonzero
+modulo that prime, of norm one modulo three. The rules apply to
+columns too.
 
-**Claim.** If $Q\le375$ and at least one side has more than one colour,
-then each side has a single exceptional vertex and 50 ordinary vertices.
-
-## 1. Frames and active vertices
-
-We record a completion fact. For $3\mid n$, any $n-2$ orthogonal ternary
-rows $X$ of length $n$ can be completed to a $BH(n,3)$. Indeed
-$L=nI-X^*X$ is positive semidefinite of rank two with diagonal 2.
-Its entries have modulus at most 2 and are congruent to $-1$ modulo
-$1-\omega$. The norm $a^2-ab+b^2$ thus leaves only $-\mu_3$ and
-$2\mu_3$. In a realization of $L$ by vectors in $\mathbb C^2$, those
-on a common line differ by third-root phases. Pick one per line,
-normalizing pairings with the first to $-1$. For two further lines the
-remaining pairing $z$ has modulus one. The three-vector Gram determinant
-is $2+2\operatorname{Re}z=0$, hence $z=-1$. At most three lines occur,
+For $3\mid n$, any $n-2$ orthogonal ternary rows $X$ of length $n$
+can be completed to a $BH(n,3)$. Indeed $L=nI-X^*X$ is positive
+semidefinite of rank two with diagonal 2. Its entries have modulus
+at most 2 and are congruent to $-1$ modulo $1-\omega$. The norm
+$a^2-ab+b^2$ leaves only $-\mu_3$ and $2\mu_3$. In a realization
+by vectors in $\mathbb C^2$, those on a common line differ by
+third-root phases. Pick one per line, normalizing pairings with the
+first to $-1$. For two further lines the remaining pairing $z$ has
+modulus one. The three-vector Gram determinant is
+$2+2\operatorname{Re}z=0$, hence $z=-1$. At most three lines occur,
 since $3I_k-J_k$ must be positive semidefinite. Use as many of
-$(1,1),(\omega,\omega^2),(\omega^2,\omega)$ as needed and undo the
-scalings. This realizes $L=Z^*Z$ with two ternary rows, as claimed.
+$(1,1),(\omega,\omega^2),(\omega^2,\omega)$ as needed and undo
+the scalings. This realizes $L$ by two ternary rows.
 
-There is no $BH(51,3)$, since 17 has odd valuation in $51^{51}$
-and even valuation in every nonzero Eisenstein norm. Indeed modulo 17
-the norm form vanishes only at zero, as there is no nontrivial cube
-root of unity. The completion fact therefore forces a nonorthogonal
-pair in every set of at least 49 rows or columns.
+At 51 this completion is impossible, since the inert prime 17 has
+odd valuation in $51^{51}$ and even valuation in every nonzero
+Eisenstein norm. Indeed modulo 17 the norm form vanishes only at
+zero, as there is no nontrivial cube root of unity. Thus any class
+of at least 49 indices contains a nonorthogonal pair.
 
-Write $51-k$ for the largest row colour class $I$, and $51-l$ for the
-largest column class $J$. Vertices outside the largest class are
-exceptional. If $k\ge3$ then $Q\ge3k(51-k)\ge432$, and likewise for
-$l$. A class of size 50 gives $Q\equiv6\pmod9$. At size 49 the residue
-is 6 if the two exceptions have the same colour and zero otherwise,
-by counting different-colour pairs. A single colour gives residue zero.
-It remains to exclude cases with two exceptions.
+For a matrix $Y$ of $s$ mutually orthogonal columns of $H$, the
+projection $I-YY^*/51$ has constant diagonal $p=(51-s)/51$.
+Its range contains the adjoints of the row relations of $Y$.
+Thus $a$ independent relations on $c$ coordinates require $a\le pc$,
+by compressing and taking the trace. Each vector in that range
+satisfies $|z_i|^2\le p\|z\|^2$ by Cauchy–Schwarz. Conversely,
+$c$ rows of $Y$ of rank at most $a$ have $cs\le51a$ by their
+Frobenius and operator norms. The transposed statements also hold.
 
-Write $G_{II}=51I_{|I|}+3T$ and $K_{JJ}=51I_{|J|}+3S$. The perturbations
-$T,S$ are Hermitian with zero diagonal. On each ordinary set join
-vertices at the nonzero entries and assign weight equal to the squared
-modulus in $T$ or $S$. Vertices meeting an edge are active. Use
-$u,v$ for the active counts and $R,C$ for the respective sets of
-isolates within the ordinary sets. Write $r=|R|$, $s=|C|$.
-Each graph is nonempty. The maximum total weight on a side with
-zero, one or two exceptions is respectively 41, 25 or 9.
-For two exceptions of different colours the bound improves to 8.
+## 2. A bound on the projected lengths
 
-For later use, if $Y$ consists of $s$ mutually orthogonal columns
-of $H$, the projection $P=I-YY^*/51$ has diagonal $p=(51-s)/51$.
-Any $a$ independent relations on their rows supported on $b$ coordinates
-give $a\le pb$, by compressing the projection to those coordinates.
-Indeed the conjugate transposes of the relations lie in its image. Also
-$|z_i|^2\le p\|z\|^2$ for every $z$ in that image by Cauchy–Schwarz.
-Dually, if $b$ rows of $Y$ have rank at most $a$, then $bs\le51a$
-by their squared Frobenius norm and the operator norm of $Y$.
-
-## 2. Two mixed sides
-
-Let $k,l>0$, with at least one equal to two. Denote the exceptional
-index sets by $E,F$ respectively. On the ordinary rows and isolated
-columns the identity $GH=HK$ reads
-
+Work on one side, say the rows. If the largest colour has size
+$m=51-k$, write the row Gram as
 $$
-3T H_{I,C}+G_{I,E}H_{E,C}=H_{I,F}K_{F,C}. \tag{1}
+ G=\begin{pmatrix}D&U\\U^*&B\end{pmatrix},
+ \qquad D=51I_m+3T,\quad e=\|T\|_F^2/2 .
 $$
-
-When $H_{R,F}$ has full column rank, restricting (1) to $R$ and taking a
-left inverse shows that all rows of $K_{F,C}$ lie in the span of
-$H_{E,C}$. Thus every row of $T$ gives a relation on the columns $C$
-supported on its neighbours together with $E$. For minimum positive
-degree $d$ and rank $a$ of $T$, we obtain
-
+The entries of $T$ are Eisenstein integers. Call $m$ rows ordinary,
+the other $k$ exceptional. If $Q\le375$, then $Q\ge3km$ already gives
+$k\le2$ and the ordinary weight $e$ is at most 25 or 9 for
+$k=1$ or 2. In this section assume instead $|\det H|^2\ge B_*^2$.
+Then
 $$
-(d+k)(v+l)\ge51,\qquad 102\le51a\le(u+k)(v+l). \tag{2}
+ \mathcal L=-51^2\log(|\det H|^2/51^{51})<371.1 .
 $$
+Indeed after division by $51^2$ the benchmark loss is
+$-25\log(1-x)+\log(1+y)-\log(1+z)$, with
+$x=9/51^2,y=3/51,z=3/51^2$. Use the upper bounds
+$x+x^2/(2(1-x))$, $y-y^2/2+y^3/3$ and $-z+z^2/2$ for the
+three log terms before the factor 25.
 
-Here $a\ge2$ by a principal edge. Also, if $f$ distinct vertices are
-neighbours of leaves in $T$, the rows indexed by them and $E$ have
-rank at most $k$ on $C$, so $(f+k)s\le51k$. The same conclusions
-apply with the sides exchanged given the opposite full-rank condition.
-If the graph has $e$ edges, then $u\le e+f$ since
-every active component with fewer edges than vertices is a tree
-and supplies a neighbour of a leaf.
-
-For checking rank, two ternary rows proportional on $b$ columns have
-inner product of modulus at least $(3b-51)/2$, by aligning them and
-taking the real part. This applies to columns as well.
-
-**Two exceptions on each side.** We have $u,v\le18$, $r,s\ge31$,
-so both full-rank conditions hold. Proportionality on 31 entries
-would contribute at least $21^2>375$. Now $(f+2)s\le102$ implies
-$f\le1$, giving $u\le10$, and dually $v\le10$. This increases
-$r,s$ to at least 39, excluding leaves altogether. Thus $u,v\le9$.
-The product bound in (2) forces $u,v\ge8$. Now $d\le18/u\le9/4$,
-contradicting the first inequality of (2).
-
-**One row exception and two column exceptions.** Here $s\ge31$.
-We first show $r>0$. Otherwise $T$ is a perfect matching of unit
-edges, and all its exceptional links are minimal. Hence $G-51I$ has
-nullity at most one by its invertible ordinary block. But $K-51I$
-has nullity at least $s-2$ by its columns in $C$. This contradicts
-equality of the two Gram spectra.
-
-In (1), any isolated row expresses the sole row of $H_{E,C}$ as a
-combination of the two rows of $K_{F,C}$, since its exceptional link
-is nonzero. Hence the $f$ leaf neighbours together with $E$ have
-rank at most two on $C$. We get $(f+1)s\le102$, $f\le2$,
-$u\le27$ and $r\ge23$. This gives both full-rank conditions. Indeed,
-if the exceptional columns were proportional on $R$, their mutual
-squared inner product would be at least 81. Together with 294 for
-the different-colour pairs and 9 for an ordinary edge this exceeds
-375. The other rank condition is automatic.
-
-The improved inequality $(f+1)s\le51$ now excludes row leaves.
-Thus $u\le25$, $r\ge25$. The column side has at most two distinct
-neighbours of leaves, so $v\le11$. By (2) the minimum row degree is
-at least three, giving $u\le16$, $r\ge34$. Hence there is at most one
-column leaf neighbour, so $v\le10$. Now (2) gives $d\ge4$, $u\le12$
-and $r\ge38$. There are no column leaves, and $v\le9$.
-Formula (2) on the column side forces
-$\operatorname{rank}S\le13\cdot11/51<3$. It also gives $v\ge6$.
-At $v=6$ the row degree bound improves to $d\ge6$ and $u\le8$,
-contradicting the product bound. Thus $v\ge7$.
-
-The active graph of a rank-two Hermitian matrix with zero diagonal is
-complete multipartite. More generally this holds up to rank three.
-After a possible overall sign change the matrix is a Gram matrix for
-a form with one positive square and one or two negative squares.
-The active vectors are nonzero isotropic vectors. Scale each first
-coordinate to one. The remaining coordinates form a unit vector, and
-two of the original vectors are orthogonal precisely when these unit
-vectors coincide. This proves the assertion. With minimum degree two
-a complete multipartite graph on $v\ge7$ vertices has at least
-$2(v-2)>9$ edges, a contradiction. Indeed for a cap $b\ge v/2$
-on part sizes, the largest sum of their squares comes from sizes
-$b,v-b$, by transferring vertices to the larger parts.
-
-## 3. Two row exceptions and pure columns
-
-Here $k=2$, $l=0$, the two exceptions have different colours, and the
-ordinary row weight $e$ satisfies $1\le e\le8$. Thus
-$r\ge49-2e\ge33$. Restricting $GH=HK$ to $R$ and writing
-$Y=H_{R,*}$ gives
-
-$$3YS=G_{R,E}H_{E,*}. \tag{3}$$
-
-If all 51 columns are active, the column graph has at least ten
-tree components because it has at most 41 edges. The distinct leaf
-neighbours give at least ten columns of $Y$ in a subspace of dimension
-two by (3), impossible since $10r>102$. Thus $S$ has an isolate.
-
-The isolated column in (3) makes the two nonzero columns of $G_{R,E}$
-proportional. After a phase change, $YS$ is a nonzero column times
-the difference of the two exceptional rows. The number $v$ of active
-columns therefore satisfies
-
+The [moment inequality](third-moment.md) gives
+$\mathcal L\ge Q/(1+2\sqrt{2Q}/153)$, using the spectral bound
+on the cubic moment. Hence $Q<531$ and $k\le3$ since $m\ge17$.
+For $k>0$ let
 $$
-v\ge34-\tfrac23\sqrt{75-9e}>28. \tag{4}
+ C=B-U^*D^{-1}U,\qquad t=\operatorname{tr}(U^*D^{-1}U).
+$$
+The trace measures the total squared lengths of the projections.
+We have
+$$
+ t\ge \frac{3km}{51+6e/m}. \tag{1}
+$$
+Indeed, for a column $g$ of $U$ take $a_i=g_i/|g_i|$. Then
+$|a^*g|\ge\sqrt3 m$ and $a^*Da\le51m+6e$ since
+$|T_{ij}|\le|T_{ij}|^2$. Apply Cauchy–Schwarz to each
+$g^*D^{-1}g$. The same argument works separately on any union
+of connected components of the support of $T$.
+
+For $k=3$ we have $e\le10$ since $Q\ge432+9e$. But (1) then
+gives $51t>371.1$. This is impossible, since $\det D\le51^m$
+and $\det C\le(51-t/k)^k$. For $k=1,2$ the moment inequality
+on $D$ and the latter bound on $C$ give
+$$
+ \mathcal L\ge\frac{9e}{1+2\sqrt{2e}/51}+51t+\frac{t^2}{2k}. \tag{2}
+$$
+Substitute (1). The result is increasing for $0\le e\le59$.
+Indeed the derivative of the first term exceeds four, and the
+magnitude of the other derivative is at most $58\cdot36/51^2<1$.
+At $(k,e)=(1,34),(2,10)$ the result exceeds 373 and 371.5,
+respectively. Hence
+$$
+ \begin{array}{c|cc}
+ k&1&2\\\hline
+ e\text{ at most}&33&9 .
+ \end{array} \tag{3}
 $$
 
-Indeed the exceptional rows agree in at most
-$17+\tfrac23|G_{12}|$ places, using $1,2$ as their labels, and
-$|G_{12}|^2\le369-294-9e$ since $Q\equiv0\pmod9$ here.
-On $C$ the exceptional rows agree.
-By (1) with empty $F$, the row leaf neighbours are proportional to them
-there. In particular $(f+2)s\le51$. The rank-one property also controls
-the leaves of the column graph.
+We need two more consequences when $k=2$. Then $5.64<t<7.1$
+by (1) and (2). Since $\operatorname{tr} C<96.36$ and
+$\det C\ge51^2\exp(-371.1/51^2)>2255$, both eigenvalues of
+$C$ exceed 40. For the numerical comparison use the degree-three
+Taylor lower bound for the exponential and
+$40(96.36-40)<2255$.
 
-**Absorbing a star.** All leaves of $S$, if any, have the same
-neighbour $j$, since $2r>51$ and $\operatorname{rank}(YS)=1$.
-Suppose there are $b>0$ such leaves. Then $Y_{*,j}$ spans the image
-of $YS$. Every other column of $S$ can be adjusted at coordinate $j$
-to lie in the kernel of $Y$. Remove $j$ and the leaves. The remaining
-$w=v-b-1$ active vertices each have degree at least
-
-$$ d_0=\left\lceil51/(u+2)\right\rceil-1 $$
-
-in the remaining graph, by the projection test on the adjusted column.
-Indeed each remaining vertex has some neighbour other than $j$.
-We also have $b+wd_0/2\le41$.
-
-Now enlarge $C$ to $C^+$ by adding the $b$ leaves. These columns of
-$H$ are mutually orthogonal. On $C^+$ the only possibly nonzero row
-of $S_{*,C^+}$ is $j$. By (3) that row is a combination of
-$H_{E,C^+}$. Substituting in (1), now with the term
-$3H_{I,j}S_{j,C^+}$ on the right, again gives relations supported on
-row neighbours and $E$. Hence
-
+Also $Q<432$. To see this, write $a=|B_{12}|$ and
+$\|U\|_F^2=294+9w$ with $w\ge0$. At most $2e$ ordinary vertices
+touch an edge. On the rest $D^{-1}=I/51$, while on the active part
+it dominates $I/(51+3\sqrt{18})$. Thus
 $$
-(d+2)(w+1)\ge51,\qquad (f+2)(50-w)\le102. \tag{5}
+ 51t\ge294-2.4e+7.2w ,
+$$
+since the active part carries at most $12e+9w$ squared link mass
+and $51/(51+3\sqrt{18})>0.8$. The off-diagonal entry of $C$ has
+modulus at least $(a-t/2)_+$, by positivity and trace $t$ of
+the subtracted matrix. Thus $\det C\le(51-t/2)^2-(a-t/2)_+^2$.
+This adds at least $1.1(a-t/2)_+^2$ to (2), since
+$51^2/(51-t/2)^2>1.1$. Completing the square gives
+$1.1(a-t/2)_+^2\ge0.6a^2-1.32t^2/4$. Therefore
+$$
+ \mathcal L
+ \ge294+5.3e+7.2w+0.6a^2-0.32t^2/4
+ \ge294+0.6(Q-294)-0.1e-0.08t^2 .
+$$
+Here the ordinary term in (2) exceeds $7.7e$.
+At $Q\ge432$ the result exceeds 371.1, proving the claim.
+
+## 3. Reading relations from the two Grams
+
+Suppose a side has two exceptions. The exceptional pair has inner
+product of modulus less than 11. Indeed $B\succeq C\succ40I$ under
+the determinant hypothesis. Under $Q\le375$ its squared modulus is
+at most $375-294-9=72$ by §1. After rephasing, two ternary vectors
+agreeing on $r$ entries have real inner product at least $(3r-51)/2$.
+
+Let $I,J$ be the ordinary sets on rows and columns and $E,F$ the
+exceptional sets of sizes $k,l$ respectively. On these ordinary sets
+use $G_{I,I}=51I+3T$, $K_{J,J}=51I+3S$. In the graph of each
+perturbation join vertices at a nonzero entry. Write $u,v$ for
+the numbers of active vertices, $R,C_0$ for the two sets of
+ordinary isolates, and $r,s$ for their sizes. The weight of each
+edge is its squared modulus, at least one.
+
+We use three facts. First, for a graph of weight $e$ with $f$
+distinct neighbours of leaves we have $u\le e+f$, since each
+nontrivial tree component needs such a neighbour. Second, on
+$I\times C_0$ the identity $GH=HK$ becomes
+$$
+ 3T H_{I,C_0}+G_{I,E}H_{E,C_0}=H_{I,F}K_{F,C_0}. \tag{4}
+$$
+If $H_{R,F}$ has full column rank then, on restricting to $R$,
+the rows of $K_{F,C_0}$ belong to the span of $H_{E,C_0}$. Every
+row of $T$ thus extends by $k$ common coordinates to a relation
+on the $s$ orthogonal columns. The rows at neighbours of leaves
+together with $E$ have rank at most $k$ there, so $(f+k)s\le51k$.
+Rank at least two for $T$ gives $(u+k)(v+l)\ge102$ by §1.
+
+Third, the [degree lemma, §1](degree-bound.md) gives
+$$
+ \sum_i d_i\ge x(u-k),\qquad x=51/(v+l), \tag{5}
+$$
+for the positive support degrees in this situation, provided each
+is at least $x/2$. This is automatic for $k=1$ and for $k=2$ with
+$x>3$, as $d_i\ge x-k$ and $d_i$ is integral. At $k=2$ we can
+always replace $x$ by $2x/3$. Only the abstract degree lemma is
+used, so the proof does not rely on any later application of it.
+All three facts also apply with the sides exchanged.
+
+**Two exceptions on both sides.** Here $u,v\le18$, so $r,s\ge31$.
+Both rank conditions hold, since proportionality on 31 entries
+would force inner product modulus at least 21. Take $u\ge v$.
+Then $(u+2)(v+2)\ge102$ gives $u\ge9$, but (5) gives
+$18\ge34(u-2)/(v+2)>18$.
+
+## 4. One row exception and two column exceptions
+
+Now $u\le50$, $v\le18$, $s\ge31$. Write $e$ for the row weight.
+In (4) the rows of $H_{I,C_0}$ at the $f$ distinct neighbours of
+row leaves belong to the span of $H_{E,C_0}$ and $K_{F,C_0}$.
+Thus $(f+1)s\le153$, $f\le3$, and $u\le e+f\le36$.
+In particular $r>0$. At any isolated row the exceptional link is
+nonzero, so $H_{E,C_0}$ is itself in the span of $K_{F,C_0}$.
+Consequently $(f+1)s\le102$, $u\le35$ and $r\ge15$.
+On the column side the corresponding full rank condition holds
+since $E$ has just one index. Hence for the column leaf neighbour
+count $f'$ we have $(f'+2)r\le102$. This gives $f'\le4$,
+$v\le13$ and $s\ge36$, so $f\le1$.
+
+**Independent exceptional columns on $R$.** If $H_{R,F}$ has rank
+two, (5) gives $u\le1+66(v+2)/51\le20$. Thus $r\ge30$, $f'\le1$
+and $v\le10$. Repeating gives $u\le16$, $r\ge34$ and now $f'=0$.
+Indeed the only possible equality with $f'>0$ would have $r=34$
+and three columns of rank at most two on those rows. Both nonzero
+singular values of this submatrix must be $\sqrt{51}$ by the squared
+Frobenius norm 102. Thus its columns are orthogonal to every remaining
+column on $R$, since those rows are orthogonal of squared norm 51.
+This is impossible at length 34.
+
+Hence $v\le9$ and $u\le15$. Now $51/(u+1)>3$, so (5) on the other
+side gives $v\le2+18(u+1)/51$. Together with the first inequality
+for $u$ this gives $v\le6$ and $u\le11$. But $(u+1)(v+2)<102$.
+
+**Proportional exceptional columns on $R$.** First we prove $r\ge23$.
+If $Q\le375$ we already have $u\le e+1\le26$. Under the determinant
+hypothesis suppose $u\ge28$, so $27\le e\le33$.
+Let $a$ be the rank of the degree-one and degree-two rows of $T$
+together. Take a basis of them, starting with a leaf if possible.
+Let $p$ be the number of coordinates used by this basis.
+The images of these rows on the $s$ columns in (4) belong to the
+span of the two rows of $K_{F,C_0}$, which already contains the
+row of $H_{E,C_0}$. Thus including the exceptional coordinate gives
+at least $a-1$ independent relations on at most $p+1$ coordinates.
+Hence
+$$
+ 51(a-1)\le15(p+1).
+$$
+Without leaves $p\le2a$ gives $a\le3$. If there are $b$ degree-two
+rows their neighbours therefore occupy at most six coordinates, with
+degree sum at least $2b$. Counting excess above degree three yields
+$66\ge3u-b+\max(0,2b-18)\ge3u-9$, impossible.
+
+With $\ell>0$ leaves, $p\le2a-1$ gives $a\le2$, so $p\le3$.
+All neighbours of the short rows occur among these $p$ coordinates.
+The same count gives
+$$
+ 2e\ge3u-2\ell-b+\max(0,\ell+2b-9)
+ \ge3u-\tfrac32\ell-\tfrac92 .
+$$
+Consequently $\ell\ge53-4e/3$. As $f\le1$, no two leaves are
+adjacent. Delete the leaves from $D$ and let $z$ be the remaining
+edge weight, at most $7e/3-53$. In the Gram determinant calculation,
+restore each leaf after its neighbour. An edge of weight $w$ reduces
+the squared residual length from 51 to at most $51-9w/51$ by
+projection on that neighbour alone. Thus each costs at least $9w$
+in scaled log loss. Applying (2) to the remaining ordinary part and
+keeping the original Schur term gives
+$$
+ \mathcal L\ge9(e-\rho(z))+51t+t^2/2,\qquad
+ \rho(z)=\frac{2z\sqrt{2z}}{51+2\sqrt{2z}} .
+$$
+For $0\le z\le24$ we have $0\le\rho'(z)<0.3$, by differentiation.
+Thus $9(e-\rho(z))\ge9(27-\rho(10))>229.5$. Also
+$t\ge150/(51+198/50)$ by (1), giving $51t+t^2/2>142.9$.
+This contradiction proves $r\ge23$.
+
+Scale the two exceptional columns to ones on $R$, using also row
+scalings, and make the exceptional row one on $C_0$ by column
+scalings. The exceptional columns have mutual inner product with
+real part at least nine. This already excludes $Q\le375$ by the
+bound 72 above. For the determinant hypothesis, (4) on $R$
+now gives a common row link $\gamma=G_{i,E}$ on $R$ and
+$$ K_{1j}+K_{2j}=\gamma \quad(j\in C_0), $$
+using $1,2$ for the exceptional columns.
+
+In fact $|\gamma|^2=3$. Otherwise $|\gamma|^2\ge12$ and the
+ordinary isolates plus (1) on the active part give for the row side
+$$
+ t\ge12r/51+\frac{3(50-r)^2}{51(50-r)+198}>6.8 .
+$$
+The expression increases with $r$, and already exceeds 6.8 at 23.
+But $51t+t^2/2+t^3/153>371.1$, impossible by the first three
+terms of the Schur log loss.
+
+In the column Schur complement test the unit difference
+$(1,-1)/\sqrt2$. Before projection its squared length is at most
+$51-9$. At each ordinary isolate the two links have squared moduli
+at least three and their sum has squared modulus three. Thus the
+projection removes at least $9s/(2\cdot51)$ by the parallelogram
+law. This leaves less than 40, contradicting §2.
+
+## 5. Two row exceptions and pure columns
+
+Here $u\le18$, $r\ge31$. Write $d_S$ for the degree sum of $S$.
+It is at most $2Q/9$. Under the determinant hypothesis $Q<432$
+and $9\mid Q$, so $d_S\le94$. At $Q\le375$ we get $d_S\le82$.
+On $Y=H_{R,*}$ the intertwining identity gives
+$$
+ 3YS=G_{R,E}H_{E,*}. \tag{6}
+$$
+There is an isolated column. Otherwise the column graph has at least
+$51-47=4$ tree components. Their leaf neighbours give at least four
+columns of $Y$ in a space of dimension at most two, impossible since
+$4r>102$.
+
+At the isolate the two exceptional rows may be scaled to agree.
+Then $G_{R,E}=(g,-g)$ with every $|g_i|^2\ge3$. Thus $YS$ has rank
+one, and the two exceptional rows agree at every isolated column.
+If $z$ is their inner product, then $v\ge34-2\operatorname{Re}z/3$.
+Under the determinant hypothesis, testing the unit difference of
+the exceptional rows in the Schur complement gives
+$$
+ 40<51-\operatorname{Re}z-6r/51.
+$$
+Thus $v\ge30$. At $Q\le375$ use $|z|^2\le72$ to get $v\ge29$.
+In both cases
+$$ d_S\le94,\qquad v\ge29,\qquad d_S-2v\le34. \tag{7}$$
+
+Let $f$ count distinct neighbours of row leaves. Since $H_{E,*}$
+has two identical rows on $C_0$, (4) with $F$ empty gives
+$(f+2)(51-v)\le51$. Also $f\ge u-9$.
+
+**No column leaves.** Put $x=51/(u+2)$ and $y=\min(4,x)$.
+We claim $d_S\ge y(v-y)$. Indeed any $a$ independent columns
+of $S$ have at least $a-1$ independent combinations in $\ker Y$
+by (6). Thus the union of their supports has size at least
+$(a-1)y$. In the proof of the [degree lemma](degree-bound.md),
+this gives $\sum_{i\in B}(y-d_i)\le y$ on the chosen basis of
+short columns. The proof then gives the claim with $y$ in place of
+the common coordinate allowance, since all degrees are at least
+$2\ge y/2$. It follows that
+$v\le94/y+y\le39.5$ since $y\ge51/20$. Hence $f\le2$,
+$u\le11$ and $y\ge51/13$. Repeating gives $v<29$, impossible.
+
+**Column leaves.** They all have one neighbour $j$, since their
+neighbour columns in $Y$ lie in a common line by (6) and $2r>51$.
+Remove the $\ell$ leaves and $j$, leaving $w=v-\ell-1$ active vertices.
+Each has another neighbour besides any edge to $j$.
+The original isolates together with the leaves form $50-w$
+orthogonal columns $C^+$. On them the only possible nonzero row
+of $S$ is $j$. By (6) that row belongs to the span of $H_{E,C^+}$.
+Thus (4), now with the additional term $3H_{I,j}S_{j,C^+}$ on the
+right, extends every row of $T$ by $E$ to a relation on $C^+$.
+Consequently
+$$
+ (u+2)(w+1)\ge102,\qquad (f+2)(50-w)\le102. \tag{8}
+$$
+Conversely, column $j$ of $Y$ spans the image of $YS$. Any column
+of $S$ can be adjusted at $j$ to lie in $\ker Y$. The remaining
+graph therefore has the one-coordinate form of the degree lemma.
+Counting its edges and the leaf edges gives
+$$
+ d_S\ge2\ell+x(w-1)=2v-2+(x-2)w-x,\qquad x=51/(u+2).
 $$
 
-The row minimum degree satisfies $d\le3$, since $du\le16$ and
-$d<u$. Thus $w\ge10$. If $T$ has no leaves, then $u\le8$ and
-$d_0\ge5$, giving $41\ge b+5w/2\ge28+3w/2$, impossible.
-If it has a leaf, then $d=1$, $w\ge16$ and $(f+2)s\le51$ on
-the original $C$, so $s\le17$ and $v\ge34$.
-
-If $u\ge15$, at least $4u-48\ge12$ row vertices are in single-edge
-components. Indeed a connected graph of size $a\ge3$ and edge count
-$c$ has $a\le3(2c-a)$, and the total excess $2c-a$ summed over
-active components is at most $16-u$. This gives $f\ge12$,
-contradicting (5) since $u\le16$ gives $d_0\ge2$ and $w\le40$.
-Thus $u\le14$, $d_0\ge3$ and
-$41\ge b+3w/2\ge33+w/2$. We must have $w=16$. Now (5) gives
-$f\le1$, whence $u\le9$ and $d_0\ge4$, again impossible.
-
-**Short columns without leaves.** We now know $v\le41$, so $s\ge10$.
-Consequently $f\le3$ and $u\le11$. Let $b$ count columns of $S$
-of degree two, and $a$ be their rank. A basis of these columns uses at
-most $2a$ coordinates. At least $a-1$ independent combinations lie in
-the kernel of $Y$ by (3). The projection bound gives
-
-$$ a-1\le2a(u+2)/51, $$
-
-so $a\le2$. All $b$ short columns have their neighbours among at
-most $2a$ vertices. Those vertices have total degree at least $2b$.
-Counting the excess above degree three and subtracting one for each
-degree-two vertex gives
-
+If $u\ge10$, then $f\ge u-9$ implies
+$v\ge51-51/(u-7)$ and $w\ge50-102/(u-7)$ by (8).
+Thus
 $$
-82\ge\sum\deg\ge3v-b+\max(0,2b-6a)\ge3v-3a .
+ d_S\ge \frac{102}{u-7}+
+ \frac{51}{u+2}\left(49-\frac{102}{u-7}\right)>94 .
 $$
+After clearing positive denominators the last comparison is a
+concave quadratic inequality, strict at 10 and 18.
 
-Thus $v\le29$, so $s\ge22$ and $(f+2)s\le51$ excludes row leaves.
-Now $u\le8$, so the same projection bound gives $a\le1$ and then
-$v\le28$, contradicting (4). This completes the proof.
+If $u\le9$, (7) gives $w\le(36+x)/(x-2)<16$. Now $51/(w+1)>3$,
+so the full degree lemma on the row side with $C^+$ gives
+$51(u-2)\le18(w+1)$. Hence $u\le7$ and $w\le11$.
+Each active row has degree at least $51/(w+1)-2>2$ by the
+projection test, so $u\le6$. Now $w\le(36+x)/(x-2)<10$,
+contradicting (8).
+
+This excludes every possibility with two exceptions. Finally,
+one exception gives $Q\equiv3\cdot50\equiv6\bmod9$, precluding
+a pure opposite side. This proves the theorem.

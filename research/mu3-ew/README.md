@@ -130,10 +130,13 @@ with $Q=375$ and squared determinant $48^{25}54^{24}\cdot2604$.
 The [paper, §4](../../paper/paper.tex) gives $Q\ge231$ and an upper
 ratio of $0.9655$. Here is the proof of the improved bounds.
 
-* **Mixed.** Up to energy 375, [the two-exception argument](two-exceptions.md)
-  leaves one exceptional row and one exceptional column.
-  [Replacing the corner](one-exception.md) forces a matching on at
-  least one side, $Q=375$, and determinant at most that of the example.
+* **Mixed.** In this class both extrema are exact, $Q\ge375$ and
+  $|\det H|^2\le48^{25}54^{24}\cdot2604$. Under either $Q\le375$
+  or a determinant at least as large as the example, the
+  [projection theorem](two-exceptions.md) leaves one exceptional
+  row and one exceptional column. The [corner argument](one-exception.md)
+  forces a matching on at least one side and proves both inequalities.
+  The determinant conclusion has no energy hypothesis.
 * **Pure.** Write $G=51I+3T$, $K=51I+3S$ with zero-diagonal Hermitian
   Eisenstein matrices. Join vertices at nonzero entries. Suppose
   $Q<351$. The two graphs each have total edge weight $Q/9\le38$.
@@ -149,7 +152,5 @@ ratio of $0.9655$. Here is the proof of the improved bounds.
   turns the energy and support bounds into the upper ratio above.
   It counts triangles using the two endpoints of each edge.
 
-This does not decide the exact determinant or the exact minimum energy.
-Any strict determinant improvement by a mixed matrix requires $Q\ge378$,
-since the squared modulus of each off-diagonal inner product is divisible
-by three.
+Any strict improvement over the example in either objective would
+therefore have to be pure on both sides. The global extrema remain open.

@@ -8,8 +8,8 @@ We use the energy bounds in the [overview](README.md).
 Energy $Q\ge351$ alone gives only $0.95026$ from the
 [paper's determinant envelope](../../paper/paper.tex). The point
 of the third moment is to account for how many triangles the
-ordinary supports can carry and for the concentration of energy
-in the exceptional links.
+ordinary supports can carry. The [mixed optimum](one-exception.md)
+uses just the general inequality in §1 of this note.
 
 ## 1. The moment inequality
 
@@ -38,58 +38,11 @@ $$ (1-0.5573/51)^{50}(1+50\cdot0.5573/51)<0.945^2. $$
 
 In the rest of the proof $Q<396$.
 
-## 2. Mixed colours
+For mixed colours the [matching theorem](one-exception.md) gives
+squared determinant at most $48^{25}54^{24}\cdot2604$, below
+$0.945^2\,51^{51}$. Thus it remains to treat the pure case.
 
-If $Q\le375$, the [matching theorem](one-exception.md) gives squared
-determinant at most $48^{25}54^{24}\cdot2604$, below $0.945^2\,51^{51}$.
-Otherwise $378\le Q\le393$ by divisibility by three.
-On a mixed side there are at most two exceptions, since three or
-more would cost at least 432. Use that side for $A$. We show
-
-$$ C\le16200+130(Q-378). \tag{2} $$
-
-This implies the target in (1). In fact
-$153Q^2/(2601\cdot0.1134)-153Q$ exceeds 16200 at 378 and has
-derivative greater than 230 thereafter.
-
-**One exception.** Write the ordinary block as $3T$ and the
-exceptional link column as $(1-\omega)a$. Put
-$m=(Q-150)/9\in\{26,27\}$ by the colour congruences. Write
-$e=\operatorname{tr}(T^2)/2$ and $|a_i|^2=1+b_i$. Then
-$b_i\ge0$ and $B=\sum b_i=3(m-e)$. Block multiplication gives
-
-$$ C/27=\operatorname{tr}(T^3)+a^*Ta. $$
-
-The first term is at most $(2e)^{3/2}$ by the eigenvalues.
-By Cauchy–Schwarz on the ordered edges, the second is at most
-
-$$
-\sqrt{2e}\sqrt{2e+2eB+B^2}\le\sqrt{2e}(e+B+1).
-$$
-
-Here the graph has at most $e$ edges and maximum degree at most $e$,
-so $\sum_{i\sim j}(1+b_i)(1+b_j)\le2e+2eB+B^2$ on ordered pairs.
-Thus $C\le27\sqrt{2m}(3m+1)<16300$, proving (2) since $Q\ge384$.
-
-**Two exceptions.** Write the diagonal blocks of $A$ as $M,N$
-of sizes 49 and 2, and the link block as $U$. Put $L=\|U\|_F^2\ge294$,
-$E=Q-L$, $a=\operatorname{tr}(N^2)/2$. Then $\operatorname{tr}(N^3)=0$
-and $\|N\|_{\rm op}=\sqrt a$. Block multiplication again gives
-
-$$
-\begin{aligned}
-C&\le (2E)^{3/2}+3L(\sqrt{2(E-a)}+\sqrt a)\\
- &\le (2E)^{3/2}+3(Q-E)\sqrt{3E}.
-\end{aligned}
-$$
-
-The latter is increasing for $0\le E\le Q-294<Q/3$. Substitute
-$E=Q-294$ to get $(2E)^{3/2}+882\sqrt{3E}$. This function is
-less than 16200 at $E=84$ and its derivative is at most
-$3\sqrt{198}+1323/\sqrt{252}<130$ for $84\le E\le99$.
-This proves (2).
-
-## 3. Charging weighted triangles in a pure Gram
+## 2. Charging weighted triangles in a pure Gram
 
 Suppose both sides are pure, so $A=3T$, where $T$ is Hermitian
 with zero diagonal and Eisenstein entries. Put $q=Q/9$, so

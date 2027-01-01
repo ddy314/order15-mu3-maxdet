@@ -63,14 +63,27 @@ inside a matrix whose determinant ratio tends to one.
 
 ## The number of completions after random deletions
 
-Delete $t=o(n^{2/5})$ uniformly random rows of any ternary
+Delete a uniform set of $t=o(\sqrt n)$ rows of any ternary
 Hadamard matrix. Call a triple closed if its entrywise product
-is constant. If $L$ closed triples are deleted in full, then
-with probability tending to one there are **exactly $3^L$
-completions**, identifying permutations and third-root scalings
-of the added rows. The [classification](critical-deletions.md)
-uses the expansion of a product of two rows in the conjugate
-basis. Every new line belongs to a single closed triple.
+is constant. Let $\mathcal H$ be the closed triples among the
+deleted rows. With probability tending to one their incidence
+graph is a forest and the number of completions is exactly
+$$
+             \sum_{M\text{ matching in }\mathcal H}2^{|M|},
+$$
+where a matching is any set of disjoint triples. We identify
+permutations and third-root multiples of the added rows.
+The [proof](forest-square-root.md) uses the identity
+$w^2=\bar w$ for a ternary row and the expansion of a product
+of two rows in the conjugate basis. Every new line belongs to a
+single closed triple.
+
+For $t=o(n^{2/5})$ the $L$ deleted closed triples are
+[disjoint](critical-deletions.md) with high probability,
+giving $3^L$ completions. At $t\sim c n^{2/5}$ each intersecting
+pair replaces nine choices by five. The number of such pairs
+has a Poisson limit when the total count of intersecting pairs
+divided by $n^3$ has a limit.
 
 If $t\sim c n^{1/3}$ and the fraction of pairs lying in a
 closed triple tends to $\alpha$, then $L$ converges in law
@@ -79,6 +92,15 @@ probability of uniqueness is $e^{-\alpha c^3/6}$. Fourier
 matrices are the worst case. Approaching that case forces
 agreement with a Fourier matrix on all but $o(n)$ rows, up
 to the usual equivalences.
+
+At every sufficiently large power of three there are also
+[matrices designed for unique recovery](large-rigid-deletions.md).
+One family allows an arbitrary deletion of one row per part in
+a partition into parts of fixed size. Another allows a uniform
+random deletion of up to $cn/((\log n)^3(\log\log n)^2)$ rows
+with probability of recovery tending to one, for an absolute
+$c>0$. In both cases the only ternary lines orthogonal to all
+the retained rows are those deleted.
 
 For any $n-k$ orthogonal ternary rows, the
 [partial recovery theorem](deletion-rigidity.md) shows that

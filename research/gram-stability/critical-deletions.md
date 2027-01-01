@@ -36,6 +36,11 @@ is attained by the ternary Fourier matrices. Near equality forces
 agreement with a Fourier matrix on almost all rows, up to the
 usual equivalences. Section 6 makes this last statement quantitative.
 
+The [matching formula](forest-square-root.md) allows
+intersecting triples and extends the classification to
+$t=o(\sqrt n)$. In particular it gives the first correction
+to $3^L$ at the scale $n^{2/5}$.
+
 The [random recovery bound](deletion-rigidity.md) also covers
 partial orthogonal arrays. For full matrices we can describe
 the ambiguity itself, because products of two rows have an exact

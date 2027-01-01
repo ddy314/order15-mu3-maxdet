@@ -12,8 +12,8 @@ $$
 $$
     \inf_{n\ge1}\frac{D_3(n)}{n^{n/2}}>0.
 $$
-In fact the ratio is $1-O(n^{-\rho})$ for an absolute
-$\rho>0$ at every sufficiently large multiple of $139968$.
+In fact the ratio is $1-O(n^{-1/9+o(1)})$ at every
+sufficiently large multiple of $3888$.
 The [rectangular construction](uniform-orders.md) varies both
 grid dimensions, so that the product selects a usable interval.
 A sparse set of cells fixes the residues of all margins.
@@ -26,8 +26,9 @@ On [almost every multiple of 3888](almost-all-orders.md)
 the ratio is $1-O_\epsilon(n^{-1+\epsilon})$ for any fixed
 $0<\epsilon<1/3$, with $O_\epsilon(x^{1-\delta_\epsilon})$
 exceptions up to $x$, for some $\delta_\epsilon>0$.
-Both proofs use a [short interval estimate](shifted-products.md)
-for products of shifted primes.
+This stronger rate uses a [short interval estimate](shifted-products.md)
+for products of shifted primes. The uniform result needs only
+one nearby prime in a fixed progression at a suitable center.
 
 **Sharp upper limits away from multiples of three.** We obtain
 $$
@@ -347,5 +348,5 @@ This has the following applications.
 
 For the determinant alone, [rectangular grids](uniform-orders.md)
 give the stronger log loss $O(1)$ at every order. On the
-multiples of $139968$ they also make the normalized singular
-values uniformly $1+O(n^{-\rho/2})$ on the same matrix.
+multiples of $3888$ they also make the normalized singular
+values uniformly $1+O(n^{-1/18+o(1)})$ on the same matrix.

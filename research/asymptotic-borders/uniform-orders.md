@@ -8,22 +8,24 @@ $$
  \mathcal E(W)=\frac{\|WW^*-nI\|_F^2}{n^2}=\frac{2Q(W)}{n^2}.
 $$
 
-**Theorem.** There are absolute constants $\rho,c>0$ and a fixed
+**Theorem.** There is an absolute constant $c>0$ and a fixed
 integer $L$ such that at **every** sufficiently large multiple
 $n$ of $L$ there is a ternary matrix with
 $$
-            \mathcal E(W)\ll n^{-\rho},\qquad
-            d_3(n)\ge 1-O(n^{-\rho}).
+            \mathcal E(W)\ll n^{-1/9+o(1)},\qquad
+            d_3(n)\ge 1-O(n^{-1/9+o(1)}).
 $$
 At every positive integer $n$ we have $d_3(n)\ge c$.
-One may take $L=3\cdot36^3=139968$.
+One may take $L=3\cdot36^2=3888$.
 
-The main point is to use two independently varying grid dimensions
-$t,s$ just below $n^{1/4}$. Their products sample enough centers to
-avoid the exceptional set in the [shifted products lemma](shifted-products.md).
-Only $O(t+s)$ cells of a grid need the orders from that lemma.
-All other cells use the finer spacing available at multiples
-of a common modulus by [inflation](inflation.md).
+Two independently chosen grid dimensions $t,s$ of size
+$x^{2/9}$ allow us to use one nearby prime at scale $x^{5/9}$.
+A failed search for this prime forces an entire interval of
+exceptional centers, so a logarithmic exceptional-set saving
+suffices. Only a sparse subset of cells in the grid need the
+order from this prime. All other cells use the finer spacing
+available at multiples of a common modulus by
+[inflation](inflation.md).
 
 ## 1. A rectangular grid estimate
 
@@ -78,146 +80,158 @@ $\sqrt{tsB}+\sum d_{ij}\le2\sqrt{tsB}$. The Gram error added
 is therefore $O(\sqrt{NtsB}+tsB)$ in Frobenius norm.
 Since $tsB/N=B/\bar m$, this proves the estimate.
 
-## 2. Choosing a center and prescribing a residue
+## 2. Finding a grid with one nearby prime
 
-Put $b=36$, $F=b^2=1296$. Fix $\gamma=1/10$ and take a positive
-exceptional exponent $\delta<1$ in the shifted products lemma
-for this $\gamma$. Choose
-$$
-           0<\eta<\min(1/100,\delta/20).
-$$
-Let $x$ be a sufficiently large real target and take
+Put $b=36$. Let $x$ be a sufficiently large real target and take
 $K=108^e=x^{o(1)}$ as in the uniform inflation theorem, so all
 positive multiples of $K$ up to $20x$ are ternary Hadamard orders.
 We will obtain, for **any** integer $r$, an order $N$ and a
-ternary matrix $W$ of that order satisfying
+ternary matrix $W$ of that order with
 $$
- \frac{N}{bF}\in\mathbb Z,\qquad
- \frac{N}{bF}\equiv r\pmod K,\qquad
- |N-x|\le x^{1/2-2\eta+o(1)},\qquad
- \mathcal E(W)\le x^{-4\eta+o(1)}.                     \tag{1}
+ \frac{N}{b^2}\in\mathbb Z,\qquad
+ \frac{N}{b^2}\equiv r\pmod K,\qquad
+ |N-x|\le x^{4/9+o(1)},\qquad
+ \mathcal E(W)\le x^{-1/9+o(1)}.                         \tag{1}
 $$
 
-Let $Y=x^{1/4-\eta}$ and $M=x/(F^2Y^2)$. Independently choose
-$u,v\in[Y,2Y]$ of the form $(p+1)/2$ with $p$ prime and
-$p\equiv1\bmod12$. There are $\gg Y/\log Y$ choices for each,
-by the prime number theorem in this fixed progression.
-Then $\gcd(uv,K)=1$ and
+Set
 $$
-                   t=bu,\quad s=bv
+             Y=x^{2/9},\quad M=\frac{x}{b^3Y^2},\quad
+             H=\lceil x^{1/9}\rceil.
 $$
-are ternary Hadamard orders by the [conference construction](sign.md).
+We call an integer $u$ available if $2u-1$ is a prime congruent
+to one modulo twelve. Then $u$ is coprime to $K$, and $bu$ is
+a ternary Hadamard order by the [conference construction](sign.md).
 
-Set $H=\lceil M^\gamma\rceil$ and use the integer centers
+We claim there are available $u,v\in[Y,2Y]$ and an available
+$g$ with
 $$
-          y+10H,\qquad y=\left\lfloor\frac{x}{F^2uv}\right\rfloor.
+            y+5H\le g\le y+15H,\qquad
+            y=\left\lfloor\frac{x}{b^3uv}\right\rfloor .   \tag{2}
 $$
-Here $y$ lies between $M/4-1$ and $M$. Different products $uv$
-give different centers, since even successive integers up to
-$4Y^2$ give a spacing at least $x/(16F^2Y^4)\to\infty$ before
-taking floors. Each product occurs at most $x^{o(1)}$ times.
-Indeed the divisor bound $\tau(m)\ll_\epsilon m^\epsilon$
-follows from $a+1\le p^{\epsilon a}$ for sufficiently large
-primes $p$ and the bounded ratios $(a+1)/p^{\epsilon a}$ for
-the finitely many remaining primes.
-Thus we sample at least $x^{1/2-2\eta-o(1)}$ centers.
+We use only the fixed-modulus case of
+[D. Koukoulopoulos, *Primes in short arithmetic progressions*,
+Theorem 1.3](https://dms.umontreal.ca/~koukoulo/documents/publications/shortaps.pdf#page=3).
+For any fixed $A>0$, at most $O_A(M/\log^A M)$ integer
+centers $a\in[1,4M]$ have no prime congruent to one modulo twelve
+in $(a,a+H]$. Indeed take $Q=12$ and $\epsilon=1/15$ in that
+theorem with upper endpoint $4M$. Its condition on $Q$ holds
+since $H\asymp M^{1/5}$ and $1/5>1/15+1/15$.
 
-The shifted products lemma, applied on a bounded number of
-dyadic intervals with lower endpoints between $M/8$ and $M$,
-has $O(M^{1-\delta})$ exceptional centers. Its modulus condition
-holds since $\log K=o(\log M)$. As
-$(1/2+2\eta)(1-\delta)<1/2-2\eta$, we may choose a good center.
-Hence for every $w\bmod K$ with $w\equiv1\bmod3$ there is an
-integer $z_w$ with
+Consider integers $d\in[Y^2,4Y^2]$ and set
+$y_d=\lfloor x/(b^3d)\rfloor$. Call $d$ bad if there is no
+available $g$ in $[y_d+5H,y_d+15H]$. Every such $d$ forces
+all the integer centers in $[2y_d+12H,2y_d+14H]$ to be
+exceptional. For large $x$ these centers lie in $[1,4M]$
+since $M/4-1\le y_d\le M$. These intervals have bounded
+overlap, since the unfloored values at consecutive integers
+are spaced by at least
 $$
-        z_w\equiv w\bmod K,\qquad y+5H\le z_w\le y+15H,
-        \qquad F z_w\text{ a ternary Hadamard order}.         \tag{2}
+                 \frac{x}{16b^3Y^4}\asymp H .
 $$
-The last fact follows by taking the tensor product of two
-conference constructions for the two shifted primes.
+Consequently there are $O_A(M/(H\log^A M))=
+O_A(Y^2/\log^A Y)$ bad products.
 
-Choose the unique integer $z\in[by,by+K)$ with $uvz\equiv r\bmod K$.
-Our desired order is $N=bFuvz$, giving the first three assertions
-of (1), since $|z-bx/(F^2uv)|\le K+b$. The remaining task is
-to fill a $t$ by $s$ grid with mean cell order $Fz/b$ and small
-squared deviations. The upward shift of the center in (2) will
-keep every special cell above a common baseline without moving
-that baseline far below $Fz/b$.
+There are $\gg Y/\log Y$ available numbers in $[Y,2Y]$ by
+the fixed-progression prime number theorem. The number of
+ordered pairs with bad product is at most
+$$
+   \left(\#\{d\text{ bad}\}\sum_{d\le4Y^2}\tau(d)^2\right)^{1/2}
+       \ll_A Y^2(\log Y)^{(3-A)/2},
+$$
+where $\tau$ counts positive divisors. Indeed $\tau(d)^2$
+is at most the number of ordered factorizations into four
+positive integers, by $(a+1)^2\le\binom{a+3}{3}$ at each
+prime power. Sum trivially over the fourth factor and use
+three harmonic sums. Taking $A=10$ proves (2).
+
+Set $t=bu$, $s=bv$. Choose the unique integer
+$z\in[by,by+K)$ with $uvz\equiv r\bmod K$. Then
+$N=b^2uvz$ gives the first three assertions of (1), since
+$|z-bx/(b^3uv)|\le K+b$. We will fill a $t$ by $s$ grid with
+mean cell order $z$ and small squared deviations.
 
 ## 3. Balancing the rectangular grid
 
-Work in units of $F$. We need a $bu$ by $bv$ array of integers
+We will twice use an elementary rounding fact. Nonnegative
+integer margins $r_i,c_j$ with common positive total $S$ can
+be realized by a nonnegative integer matrix with entries at
+most $\lceil r_i c_j/S\rceil$. Start with the real matrix
+$r_i c_j/S$. The bipartite graph of its fractional entries,
+if nonempty, has all nonisolated vertices of degree at least
+two because the margins are integral. On an even cycle
+alternately increase and decrease entries by the same amount
+until one of them first reaches an integer. This preserves
+all sums, stays within the original floors and ceilings and
+terminates.
+
+Work in units of $b$. We need a $bu$ by $bv$ array of integers
 with row sums $vz$ and column sums $uz$, each entry giving a
-ternary Hadamard order after multiplication by $F$. Initially
+ternary Hadamard order after multiplication by $b$. Initially
 put
 $$
                   A=K(\lfloor y/K\rfloor-4)
 $$
 in every cell. This positive integer is divisible by $K$ and
-$4K\le z/b-A<6K$.
+$4K\le z/b-A<6K$. View the array as $u$ by $v$ blocks of
+size $b$ by $b$.
 
-View the array as $u$ by $v$ blocks of size $b$ by $b$.
-Partition $[0,uv)$ into $u$ intervals of length $v$ and also
-into $v$ intervals of length $u$. Let $w_{ij}$ be the length
-of the intersection of interval $i$ of the first partition
-and interval $j$ of the second. This integer array has row sums
-$v$, column sums $u$ and at most three nonzero entries in any
-row or column, since $1/2\le u/v\le2$.
+For each block row choose an integer $r_i$ and for each block
+column an integer $c_j$ satisfying
+$$
+ g r_i\equiv vz\bmod K,\qquad g c_j\equiv uz\bmod K,
+ \qquad \sum_i r_i=\sum_j c_j,\qquad
+                      K\le r_i,c_j\le 6K .
+$$
+Indeed, first take representatives in $[K,2K)$ using that
+$g$ is coprime to $K$. Their totals agree modulo $K$.
+Raise the smaller total to the larger by distributing the
+required multiples of $K$ as evenly as possible on the smaller
+side. The final average on that side is at most $4K$ since
+$u/v\in[1/2,2]$, so the displayed bounds hold.
 
-For each block with $w_{ij}>0$, choose $h_{ij}\in\{1,2,3\}$
-congruent to $w_{ij}z$ modulo three. Express $w_{ij}z$ modulo
-$K$ as a sum of $h_{ij}$ residues congruent to one modulo
-three, by taking the first $h_{ij}-1$ residues equal to one.
-For each of these residues $w$, replace all entries on a
-separate cyclic diagonal of the block by $z_w$ from (2).
-A cyclic diagonal consists of all positions with a fixed
-column minus row index modulo $b$.
+Use the rounding fact to select a zero-one array of blocks
+with these margins. This is possible since the unrounded
+entries are at most $36K^2/(YK)=o(1)$. In each selected
+block replace the entries on its main diagonal by $g$.
+All row and column sums are now correct modulo $K$.
+There are $O(K)$ special cells in any row or column, each
+increased by $O(H)$ since $K=o(H)$.
 
-The row and column sums are now correct modulo $K$, since
-each cyclic diagonal meets every row and column of its block
-once. There are at most nine special cells in any row or
-column, each increased by $O(H)$ in our units, as $K=o(H)$.
 All rows in block row $i$ have the same remaining requirement
 $KR_i$, and all columns in block column $j$ have the same
-remaining requirement $KC_j$. Because $H=o(Y)$ and
+remaining requirement $KC_j$. Since $KH=o(KY)$ and
 $4K\le z/b-A<6K$, these integers satisfy
 $$
   3bv\le R_i\le6bv,\qquad 3bu\le C_j\le6bu,\qquad
-                \sum_i R_i=\sum_j C_j=S .
+                \sum_i R_i=\sum_j C_j .
 $$
+Use the rounding fact again to get a nonnegative integer
+$u$ by $v$ array $a_{ij}$ with margins $R_i,C_j$ and
+$a_{ij}\le12b$. In block $(i,j)$ add $Ka_{ij}$ to each
+position whose column index minus row index is one modulo $b$.
+This achieves the exact margins without touching the special
+cells.
 
-There is a nonnegative integer $u$ by $v$ array $a_{ij}$ with
-these margins and $a_{ij}\le12b$. Start from $R_i C_j/S\le12b$.
-If fractional entries occur, form the bipartite graph of their
-positions. All its nonisolated vertices have degree at least two
-because the margins are integral. On an even cycle alternately
-increase and decrease the entries by the same amount until one
-of them first reaches an integer. This preserves all sums, stays
-within the original floors and ceilings and terminates.
+All nonspecial entries remain positive multiples of $K$, with
+the resulting orders well below $20x$. These cells admit exact
+ternary Hadamard matrices by inflation. The special cells have
+order $bg$, also exact by (2).
 
-In each block add $K a_{ij}$ along one unused cyclic diagonal.
-This achieves the exact margins. All nonspecial entries
-remain positive multiples of $K$, with the resulting orders
-well below $20x$. These cells have exact ternary Hadamard
-matrices by inflation. The special cells have them by (2).
-
-Apply §1 with $m_0=FA$. There are $O(Y)$ special cells, each
+Apply §1 with $m_0=bA$. There are $O(YK)$ special cells, each
 within $O(H)$ of $m_0$, and $O(Y^2)$ other cells within $O(K)$.
-All cell orders are asymptotic to $\bar m=Fz/b\asymp M$.
-Hence
+All cell orders are asymptotic to $\bar m=z\asymp M$. Hence
 $$
  \mathcal D=\frac{B}{\bar m}
- \ll \frac{YH^2+Y^2K^2}{M}
- \le x^{-4\eta+o(1)} .
+ \ll \frac{YKH^2+Y^2K^2}{M}
+ \le x^{-1/9+o(1)} .
 $$
-Here $YH^2/M\ll x^{-3/20-13\eta/5}$ and
-$Y^2K^2/M=x^{-4\eta+o(1)}$.
 This proves (1).
 
 ## 4. Hitting the prescribed order and adding bounded borders
 
-Let $n$ be a sufficiently large multiple of $L=3bF$.
-Use (1) with $x=n/9$ and $r=n/(3bF)$. Then $N\equiv n/3\bmod K$.
+Let $n$ be a sufficiently large multiple of $L=3b^2$.
+Use (1) with $x=n/9$ and $r=n/(3b^2)$. Then $N\equiv n/3\bmod K$.
 Choose $M_1$ a nearest multiple of $K$ to $x$ and set
 $M_2=n/3-N-M_1$. Both are positive multiples of $K$ below
 $20x$, hence both admit exact ternary Hadamard matrices.
@@ -227,13 +241,13 @@ $N,M_1,M_2$ on its three cyclic diagonals. Its total order
 is exactly $n$. Use a copy of the matrix from (1) in each
 cell of order $N$ on the first diagonal and exact matrices
 on the other two diagonals. All orders differ from $x$ by
-at most $x^{1/2-2\eta+o(1)}$. Taking their minimum as $m_0$
+at most $x^{4/9+o(1)}$. Taking their minimum as $m_0$
 gives
 $$
-       \mathcal E(W)\ll 3x^{-4\eta+o(1)}
-                    +x^{1-4\eta+o(1)}/x = n^{-4\eta+o(1)}.
+       \mathcal E(W)\ll 3x^{-1/9+o(1)}
+                    +x^{8/9+o(1)}/x = n^{-1/9+o(1)}.
 $$
-In particular $\rho=3\eta$ suffices. The eigenvalues $1+u_i$
+The eigenvalues $1+u_i$
 of $WW^*/n$ have $\sum u_i=0$ and $\sum u_i^2=\mathcal E(W)$.
 Expanding $\log(1+u_i)$ proves the asserted ratio bound.
 

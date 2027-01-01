@@ -30,8 +30,8 @@ assertion with $c_0=a^{L-1}/2$. This constant is small. For
 $r=1,2$ the lower bounds are $a$ and $a^2$ on sets of positive
 density in the corresponding residue classes. The [rectangular construction](uniform-orders.md) gives a
 positive lower bound at **every** order. To remove the
-exceptional set it uses a larger step and a weaker exponent
-in the deficit bound.
+exceptional set it gives the weaker deficit $O(N^{-1/9+o(1)})$
+on the same progression.
 
 **Idea.** The [enlargement theorem](inflation.md) supplies a
 complete progression of exact ternary Hadamard orders with a

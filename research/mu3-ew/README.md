@@ -39,6 +39,35 @@ replaces the alphabet constraint by a specified action on a
 finite quotient. This is an equivalence, leaving full attainment
 open in that range.
 
+## Stability and a gap below equality
+
+For the continuous problem, [the inverse theorem](ehlich-stability.md)
+shows that approaching $1029/(256e^2)$ in $\det G/n^n$ is equivalent
+to approaching a balanced four-block matrix to within $o(n)$
+in Frobenius norm. The proof varies the proportions of replicated
+vectors and the entries of a small random sample of pairs.
+
+Write $g=\log(F_4/\det G)$ for the actual finite-order gap.
+The [quantitative result](ehlich-modulus.md) bounds the distance
+by $O(n\sqrt g)$ if the four sizes can vary and by $O(ng^{1/4})$
+for balanced sizes. Both exponents are sharp in the continuous
+class. For ternary factors we have both row and column partitions,
+and the relation $GH=HK$ excludes sparse errors on the two sides.
+
+In fact for each $n\ge26$ let $B_n$ be the squared determinant
+bound for its residue class, respectively $n^n$,
+$(2n-1)(n-1)^{n-1}$ and $F_4$ for residues $0,1,2$.
+The [isolation theorem](ehlich-isolation.md) gives an absolute
+$c>0$ such that
+$$
+           |\det H|^2=B_n
+        \quad\text{or}\quad |\det H|^2\le e^{-c/n}B_n .
+$$
+The order of this gap is sharp. At $n=12q^2+2$ for $q=3^a\ge27$
+the optimal logarithmic gap is $\Theta(1/n)$.
+At any exact factor a single change of entry gives gap
+$3/n+O(n^{-3/2})$.
+
 ## Determinant bounds from the individual row energies
 
 For a positive semidefinite Hermitian matrix $M$ of order $v$

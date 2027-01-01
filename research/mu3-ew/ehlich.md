@@ -47,6 +47,13 @@ permutation of rows and columns. In particular no phase choices
 are necessary in the conclusion. As $n\to\infty$ the maximum
 divided by $n^n$ tends to $1029/(256e^2)$.
 
+The [inverse theorem](ehlich-stability.md) shows that every
+asymptotically optimal sequence approaches this pattern.
+The [quantitative estimate](ehlich-modulus.md) works with the
+finite-order gap. For ternary factors the
+[isolation theorem](ehlich-isolation.md) rules out nonzero
+logarithmic gaps smaller than $c/n$ for an absolute $c>0$.
+
 ## 2. The cost of one vector
 
 A maximizer exists by compactness. It is positive definite, since

@@ -48,9 +48,18 @@ Over all orders, [every rational ratio](spectrum.md) $t/n\ge4/3$
 occurs. This is exactly the range when both change multipliers
 occur. In $(1,4/3)$ both the [attained ratios](exact-lift.md) and
 the omitted rational numbers are dense. For example $6/5$ cannot
-occur. A prescribed short ratio reduces to a finite list of possible
-matrix sizes with rational feasibility conditions. Membership in
-this short range is not settled by the arithmetic test alone.
+occur. The finite list of integer candidates $(m,j)$ for a short
+ratio $R$ comes from $m$ rectangles and the trace of an involution.
+It satisfies
+$$
+ R=\frac{4mj^2}{m^2+3j^2},\qquad 1\le j\le m,\qquad j\equiv m\bmod2 .
+$$
+For each $0<\alpha<19/80$ the [converse construction](large-spectrum.md)
+realizes **every** such pair with $m$ sufficiently large and
+$1+m^{-\alpha}\le R<4/3$. Among distinct short candidate ratios
+with $m\le M$, at most an $O_\alpha(M^{-\alpha})$ fraction are missed.
+For small parameters and the remaining interval near one we have
+a rational feasibility condition, without a general decision algorithm.
 
 The numerical spectrum is unchanged if distances are
 [minimized over equivalences](equivalence-distance.md). Every
@@ -67,6 +76,27 @@ $\|A\|_{\rm op}^2\le\lambda$. The [square lifting theorem](lifting-lemma.md)
 removes denominators one prime at a time, completes the other
 Fourier modes, then removes zeros and signs. These existence
 proofs use very large auxiliary dimensions.
+
+## Families of matrices
+
+Use fixed labels here and divide distances by $n$.
+Join distinct matrices when their normalized distance is below
+$4/3$. The [determinant ratio](determinant-cycles.md) on each such
+edge is determined by its two integers and its orientation. These
+graphs are four-colourable. If we keep only edges of length
+strictly between one and $4/3$, three colours suffice and there
+are no triangles or five-cycles. The product of the ratios around
+each cycle gives further arithmetic restrictions.
+
+When this graph of distances below $4/3$ is connected, there is
+an [exact test of bounded dimension](short-connected.md) for the
+whole metric, including all longer distances. This is a rational
+feasibility statement. For [closest neighbours](minimum-spheres.md)
+with sparse overlaps the existence question reduces completely to
+checking square classes of cycle products. A four-point example
+shows why pairwise feasibility alone is insufficient. A separate
+[linear test](star-metrics.md) handles a central minimum rectangle
+with several strongly overlapping but mutually disjoint neighbours.
 
 ## Stability near paired matrices
 

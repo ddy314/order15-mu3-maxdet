@@ -14,7 +14,10 @@ matrices divided by their order, allowing all orders.
 * In $(1,4/3)$ both $\mathcal D$ and the omitted rational numbers
   are dense. For any fixed rational in this interval, membership
   is equivalent to the existence of rational block data of one
-  of finitely many explicit sizes, given in Section 3.
+  of finitely many explicit sizes, given in Section 3. For any
+  $0<\alpha<19/80$ the [arithmetic criterion](large-spectrum.md)
+  alone suffices for all sufficiently large candidate sizes $m$
+  with $R\ge1+m^{-\alpha}$.
 * Arbitrary finite families of these configurations can be combined
   at a single order, with distances adding across the families.
 

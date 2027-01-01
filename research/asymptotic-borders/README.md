@@ -8,13 +8,31 @@ $$
  Q(H)=\sum_{i<j}|(HH^*)_{ij}|^2=\tfrac12\|HH^*-nI\|_F^2.
 $$
 
-**Sharp upper limit away from multiples of three.** In the
-residue class $2\bmod3$ we obtain
+**Sharp upper limits away from multiples of three.** We obtain
 $$
- \limsup_{\substack{n\to\infty\\ n\equiv2\bmod3}}
- \frac{D_3(n)}{n^{n/2}}=\frac{\sqrt{1029}}{16e}.
+ \limsup_{\substack{n\to\infty\\ n\equiv r\bmod3}}
+ \frac{D_3(n)}{n^{n/2}}=
+ \begin{cases}
+   \sqrt{2/e} & r=1,\\
+   \sqrt{1029}/(16e)&r=2 .
+ \end{cases}
 $$
-The upper bound is due to
+Both constants are attained asymptotically along sequences
+with consecutive ratios tending to one. Convergence over the
+entire residue classes remains open.
+
+For $r=1$ the [Barba limit](barba-limit.md) starts with a
+[54-point matrix](barba-seed.md) having one large singular
+value and thirteen missing directions. Each diagonal correction
+is separated into differences of matrices with a common
+skew-Hermitian relation. A sequence of affine planes makes the
+corresponding Gram cross terms vanish on nearly all directions.
+For every $\epsilon>0$ the upper ratio is reached to within
+$O_\epsilon(x^{-\rho})$ at some order $n\equiv1\bmod3$ in
+$[x,x+O_\epsilon(x^{61/80+\epsilon})]$ for every large $x$,
+where $\rho=\rho(\epsilon)>0$.
+
+For $r=2$ the upper bound is due to
 [Munemasa and Núñez Ponasso](https://arxiv.org/pdf/2611.27591).
 Our [construction with four groups](four-block-limit.md) gives
 $|\det H|^2=(1029/256)(n-2)^n$ for every $n=12q^2+2$ with $q$
@@ -24,9 +42,9 @@ null vectors. Expressing it as a sum of ternary Hadamard
 matrices lets us enlarge it while preserving exactly the
 six distinguished directions. Two rows and columns complete
 the construction. The [two-plane construction](four-dense.md)
-reaches the same constant along orders with consecutive ratios
-tending to one. Convergence along all orders in the class remains
-open.
+reaches the same constant to within $O(x^{-1/2})$ at some
+order $n\equiv2\bmod3$ in $[x,x+O(x^{61/80})]$ for every
+large $x$.
 
 **Sharp rate at obstructed multiples of three.** Among orders $n$ for which equality in the
 Hadamard bound is impossible, let $\Delta_n=1-D_3(n)/n^{n/2}$.

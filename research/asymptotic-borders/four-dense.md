@@ -204,7 +204,25 @@ $$
 $$
 Multiplication by $(m/n)^n=e^{-2}(1+O(1/n))$ proves (1).
 
-## 5. Density without a theorem on primes
+## 5. Short intervals and elementary density
+
+With $q=27$ fixed, take $y=\sqrt{(x-2)/(12q^2)}$.
+There is a prime $v\equiv1\bmod3$ in
+$[y,y+O(y^{21/40})]$. Apply the
+[prime argument for the other progression](dense.md) with
+$3(u+i\,k!)+1$ in place of $3(u+i\,k!)+2$. The forms are
+still admissible since the common residue at the prime three
+is now one and the other admissibility checks are unchanged.
+This uses [Alweiss and Luo, Theorem 1.1](https://arxiv.org/pdf/1707.05437#page=4).
+It gives, for every sufficiently large $x$,
+$$
+ x\le n\le x+O(x^{61/80}),\qquad
+ \frac{|\det H|}{n^{n/2}}=\frac{\sqrt{1029}}{16e}
+                               +O(x^{-1/2}).
+$$
+
+Here is a way to obtain vanishing relative gaps without
+using any prime estimates.
 
 Take $q=3^a$, $v=4^d$, $a\ge3$, $q^2\le\sqrt v$.
 Then $q^2/v\to0$ as these orders increase. For an elementary

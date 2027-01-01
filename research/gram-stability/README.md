@@ -54,7 +54,7 @@ It satisfies
 $$
  R=\frac{4mj^2}{m^2+3j^2},\qquad 1\le j\le m,\qquad j\equiv m\bmod2 .
 $$
-For each $0<\alpha<19/80$ the [converse construction](large-spectrum.md)
+For each $0<\alpha<7/29$ the [converse construction](large-spectrum.md)
 realizes **every** such pair with $m$ sufficiently large and
 $1+m^{-\alpha}\le R<4/3$. Among distinct short candidate ratios
 with $m\le M$, at most an $O_\alpha(M^{-\alpha})$ fraction are missed.

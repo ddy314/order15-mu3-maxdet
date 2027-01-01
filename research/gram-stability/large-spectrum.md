@@ -1,6 +1,6 @@
 # When the arithmetic test alone constructs the distance
 
-**Theorem.** Fix $0<\alpha<19/80$. For positive integers $m,j$ with
+**Theorem.** Fix $0<\alpha<7/29$. For positive integers $m,j$ with
 $1\le j\le m$ and $j\equiv m\bmod2$, put
 $$
  d=m/j,\qquad \lambda=(d^2+3)/4,\qquad R=m/\lambda .
@@ -26,9 +26,9 @@ near one. There is no claim that the order $n$ is small.
 **Counting distinct ratios.** Let $\mathcal R_M$ consist of the
 distinct numbers in $(1,4/3)$ passing the integer test with $m\le M$.
 The fraction of these numbers that do not occur is
-$O_\alpha(M^{-\alpha})$ for every $0<\alpha<19/80$.
+$O_\alpha(M^{-\alpha})$ for every $0<\alpha<7/29$.
 
-To see this, take $\alpha<\alpha'<19/80$. Throughout the interval
+To see this, take $\alpha<\alpha'<7/29$. Throughout the interval
 we have $j^2=m^2/(4m/R-3)\asymp m$. For a given $m$, the integers
 $j$ with $1<R<1+m^{-\alpha'}$ lie in an interval of length
 $O(m^{1/2-\alpha'})$ by this formula. Thus at most
@@ -71,35 +71,25 @@ are on the claimed rectangles.
 The construction splits $m$ coordinates into groups. On the constant
 directions we set the diagonal of the involution. On the remaining
 directions we exchange an orthonormal basis along edges of a simple
-graph, one exchange per edge. We choose just two prime group sizes.
-They represent $m$ exactly, supply bases with entries near scaled
-third roots, and give rationality after a change of weights.
-Only the entrywise inequalities use approximation.
+graph, one exchange per edge. We choose two coprime odd squares
+as group sizes. They represent $m$ exactly and make constant
+unit vectors rational. The [unitary estimate from a bipartite
+graph](https://github.com/dongxuelian2/order15-mu3-maxdet/blob/5a6c02fc0934c661b0c1714f71d60d47dc57cc71/research/asymptotic-borders/edges.md) supplies the other basis vectors
+at every large size. Only the entrywise inequalities use
+approximation.
 
 ## 2. Two group sizes suffice
 
 Set $\delta=R-1$, so $m^{-\alpha}\le\delta<1/3$ and
-$d\asymp \sqrt m$. Choose two distinct primes $p<q$, both
-congruent to one modulo twelve, in the interval
+$d\asymp \sqrt m$. Choose squares $p<q$ of consecutive
+odd positive integers, both squares in the interval
 $$
  \left(\frac d2(1+\delta/12),\ \frac d2(1+\delta/8)\right). \tag{2}
 $$
-To justify the choice we use
-[Alweiss and Luo, Theorem 1.1](https://arxiv.org/pdf/1707.05437#page=4).
-For any fixed reduced residue class $a\bmod L$, two distinct
-primes in it lie within $O_L(x^{21/40})$ of every sufficiently
-large $x$. Indeed, use the fixed linear forms
-$$
- L_i(u)=L(u+i\,k!)+a,\qquad 1\le i\le k ,
-$$
-with $k$ sufficiently large for the theorem to guarantee at least
-two prime values at exponent $0.525$. The forms are admissible.
-For primes at most $k$ they coincide modulo the prime and are
-not identically zero. For larger primes at most $k$ residues are
-forbidden. Take $X=\lfloor x/L\rfloor$ and apply the theorem on
-$[X-X^{21/40},X]$. All offsets are fixed. Applying this observation
-at the midpoint of (2) with $a=1,L=12$ works because (2) has
-length $d\delta/48\gg d^{1-2\alpha}$ and $1-2\alpha>21/40$.
+Indeed its length is $d\delta/48\gg d^{1-2\alpha}$, larger
+in order than the $O(\sqrt d)$ gaps of odd squares, since
+$\alpha<1/4$. The two square roots differ by two and are odd,
+so $p,q$ are coprime.
 
 Since
 $$
@@ -170,48 +160,26 @@ coefficient since the integral coordinate has zero cross entries.
 At $i$ the last coefficient is at most one. Different blocks have
 zero cross entries. This proves (5).
 
-## 4. A basis from the cubic character
+## 4. A basis whose entries approximate zero or a third root
 
-Let $a$ be either prime group size, and let $w$ be its weight.
-We will give an orthonormal basis with first vector $v$ constant,
-$v\in K^a$, such that every other vector $g$ satisfies
+Fix $2\alpha<\rho<14/29$. Let $a$ be either group size, with
+weight $w$. We need an orthonormal basis with first vector
+$v=\mathbf1/\sqrt a$ and, for every other vector $g$,
 $$
  \sqrt w\,g\in K^a,\qquad
- \operatorname{dist}(\sqrt a\,g_x,\{0\}\cup\mu_3)=O(a^{-1/2}) \tag{6}
+ \operatorname{dist}(\sqrt a\,g_x,\{0\}\cup\mu_3)=O(a^{-\rho})
+ \quad\text{for all }x. \tag{6}
 $$
-uniformly over all coordinates and vectors.
+By [the unitary estimate, (2) and Section 3](https://github.com/dongxuelian2/order15-mu3-maxdet/blob/5a6c02fc0934c661b0c1714f71d60d47dc57cc71/research/asymptotic-borders/edges.md)
+there is such a basis without the algebraic condition, at every
+sufficiently large order. In that construction the coordinates
+are edges. Local conference matrices on the two partitions of
+the edges control the entries of their product. A feedback
+step adjusts the order and a rotation fixes the first column.
+The proof below obtains the field condition exactly.
 
-Take a nontrivial cubic character $\chi$ on $\mathbb F_a^\times$,
-extended by zero. Put $C_{xy}=\chi(x-y)$. Then
-$$
- C\mathbf1=C^*\mathbf1=0,\quad CC^*=aI-J,\quad
- C^2=\tau\bar C,\qquad \tau=\sum_z\chi(z)\chi(1-z).
-$$
-For the Gram identity the ratios $(x-z)/(y-z)$ for $x\ne y$
-run through every field element except one as $z\ne y$ varies.
-For the square identity substitute the difference of the endpoints
-as scale, using $\sum\chi^2=0$ on the diagonal. Since $\chi(-1)=1$
-the matrix is symmetric and normal, so comparison of the two
-expressions for $C^2(C^2)^*$ gives $|\tau|^2=a$. This gives the
-constant vector $v=\mathbf1/\tau$ over $K$.
-
-The matrix $Z=C/\sqrt a+J/a$ is unitary. Its scaled entries are
-within $1/\sqrt a$ of zero or a third root. Multiply its rows by
-third roots to make its first column $u$ close to
-$z=\mathbf1/\sqrt a$. The difference per coordinate is at most
-$1/a$ except at the unique zero of the original character column,
-where it is $O(1/\sqrt a)$. Thus $\|u-z\|_2=O(1/\sqrt a)$.
-Multiply $u$ by a phase close to one so that $z^*u=\cos\theta$
-is real and nonnegative. Write $z=u\cos\theta+f\sin\theta$ and
-rotate $u$ to $z$ in the orthonormal pair $u,f$, fixing its
-perpendicular complement. Omit the rotation if the vectors agree.
-Each other column changes by a multiple of
-$-u\sin\theta+f(\cos\theta-1)$ of coefficient modulus at most one.
-This changes each entry by $O(1/a)$ since
-$\|u\|_\infty=O(1/\sqrt a)$ and $\theta=O(1/\sqrt a)$.
-Replace the first column $z$ by its phase multiple $v$.
-
-**Exact rationality after rescaling.** A unitary over $K$ takes
+**Exact rationality after rescaling.** Since $a$ is a square,
+$v$ has rational entries. A unitary over $K$ takes
 the first coordinate vector $e$ to $v$. For instance, with
 $h=e-v$ use $I-hh^*/(h^*e)$, which is unitary since
 $2\operatorname{Re}(h^*e)=h^*h$. Its other columns give a basis
@@ -236,7 +204,7 @@ the latter by skew-Hermitian matrices over $K$, using density in the
 plane and density of the rational multiples of $\omega-\bar\omega$
 on the imaginary axis. The transforms preserve the field and
 converge. Hence we can approximate the other columns built
-from $Z$ to entrywise error at most $1/a$ while keeping the exact
+above to entrywise error at most $1/a$ while keeping the exact
 first column and the required rationality. This proves (6).
 
 ## 5. Where to exchange the remaining basis vectors
@@ -307,8 +275,8 @@ $$
 On nonedges (4) gives $|a_{ik} W_{ik}|\le1/2$, inside the inscribed
 disk of $\mathcal T$ regardless of the constant phases. On edges,
 by (6), the entry of $dM/2$ is $a_{ik}(\zeta+e)$ for some
-$\zeta\in\{0\}\cup\mu_3$ and $|e|\le\beta+O(d^{-1/2})$. Since
-$\alpha<1/4$, we have $d^{-1/2}=o(\delta)$. Consequently
+$\zeta\in\{0\}\cup\mu_3$ and $|e|\le\beta+O(d^{-\rho})$. Since
+$\rho>2\alpha$, we have $d^{-\rho}=o(\delta)$. Consequently
 $a_{ik}(1+2|e|)<1$ uniformly. Convexity and the same inscribed
 disk put the entry in $\mathcal T$. This proves (1) and completes
 the construction.

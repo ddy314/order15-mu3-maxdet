@@ -15,7 +15,7 @@ matrices divided by their order, allowing all orders.
   are dense. For any fixed rational in this interval, membership
   is equivalent to the existence of rational block data of one
   of finitely many explicit sizes, given in Section 3. For any
-  $0<\alpha<19/80$ the [arithmetic criterion](large-spectrum.md)
+  $0<\alpha<7/29$ the [arithmetic criterion](large-spectrum.md)
   alone suffices for all sufficiently large candidate sizes $m$
   with $R\ge1+m^{-\alpha}$.
 * Arbitrary finite families of these configurations can be combined

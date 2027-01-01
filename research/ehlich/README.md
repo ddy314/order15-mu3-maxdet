@@ -1,96 +1,69 @@
-# A symmetry obstruction at order 511
+# The order-511 Ehlich problem as a lattice construction
 
-[Problem 6](https://arxiv.org/pdf/2610.27175v3#page=11) asks whether a
-real sign matrix can attain the Ehlich bound at any order greater than
-three congruent to three modulo four. The survey gives 511 as a lower
-threshold. Here is one reason to avoid large cyclic symmetries there.
+[Problem 6 of Egan et al.](https://arxiv.org/pdf/2610.27175v3#page=11)
+asks whether any real sign matrix of order $n>3$ congruent to
+three modulo four attains the Ehlich bound. At 511 the optimal
+block Gram has seven groups of 73. Its three eigenvalues are
+$508=4\cdot127$, $800$ and $289$. The first acts on the space
+of vectors whose sum in each group is zero.
 
-**Conditional result.** If a matrix $X$ attains the bound at 511, every
-prime divisor of its signed permutation automorphism group belongs to
-$\{2,3,5,7\}$. In particular, an array of $7\times7$ circulant blocks
-of size 73 cannot work. This leaves open equality with smaller symmetries
-or with just the unavoidable simultaneous sign change.
+After normalization, changing signs to binary entries divides the
+first eigenvalue by four. This gives a construction over
+$\mathbb F_{127}$. No group of automorphisms is prescribed.
 
-## Fixed rows
+* [Recovering the seven simplices](roots.md) gives a necessary and
+  sufficient condition on one 252-dimensional totally isotropic
+  subspace. Any 504 independent roots of its lattice force the whole
+  root system $A_{72}^{\,7}$ by the determinant $73^7$. A test on seven
+  residue columns then recovers the binary matrix, uniquely up to
+  column order.
+* [Completing partial arrays](completion.md) starts with the small
+  table of block sums instead. All binary columns supplied by a single
+  isotropic subspace fit together. Finding 504 of them suffices for 511.
+  With eight missing there is an exact parity test. Up to nine missing,
+  a completion is unique if it exists, for fixed row groups and table.
 
-Write $n=7m$ and $a=n-3$. The equality target for the orders tested here is
+The two results describe all normalized solutions. They leave open
+whether there is one. Both are written proofs.
 
-$$
-G= aI + 4(I_7\otimes J_m)-J_n.
-$$
+## A consequence for symmetries
 
-Here $J_d$ is all ones. See [Browne et al., Theorems 24–25](https://arxiv.org/pdf/2104.06756#page=19).
-Normalize both $XX^T$ and $X^TX$ to $G$ independently by signed
-permutations. This conjugates the symmetry group.
+The same subspace gives a short proof of the obstruction that motivated
+this problem. Every prime dividing the signed permutation automorphism
+group of a solution at 511 belongs to $\{2,3,5,7\}$.
 
-By Cauchy's theorem it suffices to exclude elements of prime order $p>7$.
-Such an element consists of signed permutations $P,Q$ with $PX=XQ$.
-Both preserve $G$. Its absolute entries distinguish the seven blocks,
-so the underlying permutations preserve the block partition and hence
-preserve $G$ itself. All signs in either permutation must agree since
-$G$ has no zero entries. Odd order forces positive signs. Both sides
-have the same cycle counts by similarity via $X$, and $p>7$ implies
-each block is fixed setwise. In particular $p\le m$.
+**Proof.** If a larger prime $\ell$ divides the group order, take an
+element of order $\ell$ by Cauchy's theorem. Write it as $PX=XQ$
+in the sign normalization of [the first note](roots.md).
+Both signed permutations preserve the Gram $508I+4HH^T-J$.
+Absolute entries distinguish the groups. After removing the underlying
+permutations, all signs on each side agree because all Gram entries
+are nonzero. Odd order forces positive signs. Each group is fixed
+setwise since $\ell>7$, so $\ell\le73$. Both sides move coordinates
+by invertibility.
 
-Let $f_i$ count fixed rows in block $i$, $f=\sum f_i$, $h=\max f_i$.
-Restrict $X$ to the fixed rows and one moving column orbit. Its $p$
-columns coincide, so its squared spectral norm is $pf$. The principal
-Gram on those rows is bounded above by $(a+4h)I$, by dropping the
-negative all-ones term. Consequently
-
-$$
-pf\le a+4h,\qquad (7p-4)r\le a,\qquad r=m\bmod p .
-$$
-
-Indeed $f_i\equiv r\pmod p$ and $f\ge 6r+h$. If any $f_i>r$ then
-$h\ge r+p$, costing at least $p(p-4)$ more in the second inequality.
-At $m=73$, all 16 primes from 11 through 71 fail the second test.
-Even $p=11$ gives $73\cdot7=511>508$. For $p=73$ we must have $f=0$.
-
-## Moving orbits
-
-When the minimum $f_i=r$ is forced there are $c=7\lfloor m/p\rfloor$
-moving orbits on each side. Order each orbit by its permutation,
-making the moving-by-moving part an array of circulants. Evaluate each
-circulant on the same nontrivial Fourier mode $z$, a primitive $p$-th
-root. The resulting $c\times c$ matrix $F(z)$ has integer-polynomial
-entries in $z$. Blocks joining fixed and moving coordinates contribute
-zero on this mode. Every orbit lies in one Gram block, so both all-ones
-terms in $G$ vanish on the mode. Thus
+Let $f_i$ count fixed rows in group $i$, $f=\sum f_i$ and $h=\max f_i$.
+The fixed rows on a moving column orbit give $\ell$ identical sign
+columns. Their squared operator norm is $\ell f$, while the row Gram
+restricted to the fixed rows is bounded above by $(508+4h)I$.
+Writing $r=73\bmod\ell$ gives $f\ge6r+h$, so
 
 $$
-F(z)F(z)^*=aI_c,\qquad d(z)d(z^{-1})=a^c,\qquad d=\det F.
+(7\ell-4)r\le508.
 $$
 
-Suppose a prime $q\ne p$ has $q^k\equiv-1\pmod p$. Then the exponent
-of $q$ in $a^c$ must be even. To see this, work modulo
-$\Phi_p(x)=1+x+\dots+x^{p-1}$. The determinant identity holds in this
-quotient since it holds at all nontrivial $p$-th roots. After reduction
-modulo $q$, the quotient is reduced because $x^p-1$ is squarefree there.
-If $q\mid a^c$, Frobenius gives $d(x)^{1+q^k}=0$, hence $d(x)=0$
-modulo $q$. All coefficients of the unique degree-below-$p-1$ remainder
-are divisible by $q$. Dividing $d$ by $q$ removes two factors from
-the right side, since the integral quotient is free over the integers.
-Iteration proves the parity claim.
+For $\ell=11,13,17,19,23,29,31$ the left sides are respectively
+$511,696,575,2064,628,2985,2343$. For $37\le\ell\le71$ we have
+$r\ge2$ and $2(7\cdot37-4)=510$. At 73 there can be no fixed group
+pointwise, since $73\cdot73>508+4\cdot73$.
 
-At $p=73$, $c=7$, $a=508=4\cdot127$, and $127^{18}\equiv-1\pmod{73}$.
-The exponent of 127 is seven, a contradiction.
-
-## Reproduction and limits
-
-Run `python research/ehlich/symmetry.py` with standard Python 3. The
-script tests prime divisors above seven for five orders of Cohn's form
-$112t^2\pm28t+7$. It does not apply all other known necessary conditions.
-
-| Order | Primes excluded by fixed rows (count) | Primes excluded by the norm | Primes above 7 left |
-|---:|---:|---|---|
-| 511 | 16 | 73 | none |
-| 931 | 25 | none | 11, 13, 19 |
-| 1099 | 27 | 31, 157 | 11, 13, 17, 19 |
-| 1687 | 44 | 241 | 11, 13, 17, 19 |
-| 1911 | 50 | none | 11, 13, 17, 19 |
-
-Surviving primes need not be realizable. At 511 a next test is to
-consider order seven acting transitively on the Gram blocks. The
-all-ones block terms can then survive Fourier projection, so that case
-requires a different determinant calculation.
+Hence $P$ acts by seven 73-cycles. The subspace $C=AL/127L$ of
+the first note is $P$-invariant and self-dual in the zero-sum space.
+Extend scalars to an algebraic closure of $\mathbb F_{127}$. On this
+space each nontrivial 73rd root $\zeta$ occurs with multiplicity seven,
+and the dot product pairs its eigenspace perfectly with the one for
+$\zeta^{-1}$, annihilating all others. The action is diagonalizable
+since $127\ne73$. Self-duality forces the dimensions of the two parts
+of $C$ to sum to seven. But $127^{18}\equiv-1\pmod{73}$, so a power
+of Frobenius interchanges the two parts of the subspace defined
+over $\mathbb F_{127}$. They have the same dimension, a contradiction.

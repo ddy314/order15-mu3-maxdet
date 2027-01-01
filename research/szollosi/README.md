@@ -1,8 +1,26 @@
-# An eight-row border from unequal sixth-root Fourier energies
+# Sixth-root matrices from partial columns and Fourier borders
 
 [Problem 9 in the survey](https://arxiv.org/pdf/2610.27175v3#page=12)
 asks for a matrix in $BH(2p,6)$ for every prime $p$. Here $BH(n,6)$
 consists of matrices over the sixth roots of unity with row Gram matrix $nI$.
+
+## Arbitrary partial columns
+
+The [column completion theorem](completion.md) needs no symmetry.
+For even $n$, any $n-2$ orthogonal columns over the sixth roots
+extend to a full matrix. For $3\nmid n$, with three missing, a
+test over $\mathbb F_3$ decides between a full extension and no
+further column at all. A $10\times7$ example proves sharpness.
+
+At order 134 one may therefore start with 131 columns passing
+the test. The rank over $\mathbb F_4$ then gives the exact number
+of completions, up to scaling and reordering new columns. Another
+way to construct such columns is to choose two subspaces, over
+$\mathbb F_4$ and $\mathbb F_{67}$. All sixth-root lines that
+satisfy the resulting linear conditions are mutually orthogonal.
+
+## An eight-row border
+
 The [survey's Appendix C](https://arxiv.org/pdf/2610.27175v3#page=22)
 points to 106. [Schumer, Theorems 1.1, 1.2 and 5.1](https://hexagonmath.org/pdf/2612.04056v1)
 reports 106 and 118 and proposes an eight-row border for 134.
@@ -22,7 +40,7 @@ We use the two-circulant form of [Czifra, Matolcsi and Szöllősi,
 equations (14)–(15)](https://arxiv.org/pdf/2511.11230#page=9),
 with both circulants developed over the same abelian group.
 
-## The construction
+### The construction
 
 Write $z=e^{\pi i/3}$, $\omega=z^2$ and $\mu_6=\langle z\rangle$.
 For a finite abelian group $G$ of order $m$ put $n=2m+8$. Use the convention

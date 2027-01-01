@@ -40,7 +40,8 @@ $n=27\cdot3^a+18$, $a\ge1$. A projection argument gives the
 lower bounds at every obstructed order. For the upper bounds,
 apply a three-point Fourier change of basis to a direct sum of
 Hadamard and weighing matrices. Only a corner of order 18 needs
-to be replaced.
+to be replaced. [Rotating a column group](border-rotation.md)
+gives $Q=189n-2430$ and deficit $189/(2n)+O(n^{-2})$.
 
 Here is how the results depend on the choice of orders.
 

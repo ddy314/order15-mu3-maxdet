@@ -14,11 +14,13 @@ $$
  \min_H Q(H)=\Theta(n),\qquad \Delta_n=\Theta(1/n).
  \tag{1}
 $$
-In fact the construction below has $Q(H)=567(n-18)$ and
+The basic construction below has $Q(H)=567(n-18)$ and
 $$
  \frac{|\det H|}{n^{n/2}}=1-\frac{567}{2n}+O(n^{-2}).
 $$
-The constants are for this construction. Optimality here is in
+The [rotated border](border-rotation.md) improves this to
+$Q(H)=189n-2430$ and ratio $1-189/(2n)+O(n^{-2})$ without
+changing the orders. Optimality here is in
 the order of magnitude. The [projection lower bound](optimal-power.md)
 gives $Q(H)\ge n/2$ and $\Delta_n=\Omega(1/n)$ at every
 obstructed order. In particular

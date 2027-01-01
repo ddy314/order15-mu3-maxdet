@@ -153,5 +153,6 @@ and the diagonal switch. On the last three diagonal blocks the
 required product is positive. Thus only type zero occurs. Its
 upper bound is 16 by projection to two letters, proving the
 maximum. This example shows how the short binary products can
-supply a complete type. A construction for the open order must
-also allow the other types.
+supply a complete type. A full solution within this prescription
+would need the other types as well. The [complete design at
+145](even.md) uses a different prescription.

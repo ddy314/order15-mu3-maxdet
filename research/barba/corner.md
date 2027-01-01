@@ -34,7 +34,7 @@ $$
 Thus $P$ is a rectangular $2$-$(k,\lambda,\alpha)$ design when
 $\lambda>1$. The first and last block rows of (1) have weight
 $k$ and mutual intersection $\lambda$. We give
-[explicit inputs](corner-examples.md) at both open orders.
+[explicit inputs](corner-examples.md) at orders 85 and 145.
 
 **Theorem.** For these inputs the completions, with the new
 rows labeled, are in bijection with the binary matrices $R$ of

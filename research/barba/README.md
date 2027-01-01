@@ -1,10 +1,30 @@
-# Barba equality from two orthogonal families and partial designs
+# Barba equality for every even prime power, including order 145
 
 [Problem 5 of Egan et al.](https://arxiv.org/pdf/2610.27175v3#page=11)
 asks whether the real Barba bound is attained whenever $2v-1$ is a
-square. Write $\sqrt{2v-1}=2q+1$ with $q\ge2$. We start with
-two equivalent ways to build an equality matrix. Neither requires
-an automorphism.
+square. Write $\sqrt{2v-1}=2q+1$ with $q\ge2$.
+
+**[The construction for even prime powers](even.md)** gives a
+symmetric $(2q^2+2q+1,q^2,q(q-1)/2)$ design for every $q=2^e$.
+In particular at $q=8$ it gives all 145 blocks, with size 64 and
+intersection 28. The resulting real sign matrix has Gram
+$144I+J$, proving
+
+$$
+\boxed{D_{145}=17\cdot12^{144}.}
+$$
+
+Label the affine lines avoiding the origin by the nonzero points
+of a binary field plane. The square of the incidence matrix $C$
+counts intersections of lines and conics. The pairs with a single
+intersection are exactly the ones of $C$. Thus the two matrices
+$(C^2\pm C)/2$ required by orthogonality are binary. A Hadamard
+border completes the construction. The proof includes the
+required Hadamard orders and the determinant upper bound.
+
+With the [odd prime power construction](permutations.md) this
+covers every prime power $q$. The case $q=6$, giving order 85,
+remains open in these notes.
 
 ## Building the rows
 
@@ -85,7 +105,7 @@ rows whose product sums to $\pm20$. We give such a matrix.
 Deleting any one of the 24 new blocks gives a family passing
 every local integrality test.
 
-**An example at 145.** The [tensor square](tensor.md) of an array
+**A different starting family at 145.** The [tensor square](tensor.md) of an array
 from the affine plane of order three yields 81 blocks. We add 36
 more and prove that the largest extension has 120 blocks. At 119
 all the local integrality tests below still pass. At 120 no point
@@ -122,8 +142,9 @@ whole simplex from the roots](roots.md) of the associated lattice.
 This uses a connected spanning set of roots and one residue check.
 At 145 the ordinary simplex scaled by six shows why the residue matters.
 
-These are written proofs. They do not supply the 78 or 138 blocks,
-or decide equality at either open order.
+All results here are written proofs. The partial families at 145
+illustrate completion questions for specified blocks. The
+[full construction](even.md) chooses its own initial blocks.
 
 ## From signs to designs
 

@@ -118,5 +118,6 @@ given vectors under reflections, which preserve their integral span.
 
 Thus the search can start from differences rather than blocks.
 The second test is essential since the metric alone forgets which
-residue class is meant to contain the blocks. Neither open order is
-decided here.
+residue class is meant to contain the blocks. At order 145 the
+[finite field construction](even.md) gives a passing subgroup
+by taking the image of its incidence matrix on the zero-sum space.

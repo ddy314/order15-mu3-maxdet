@@ -6,6 +6,9 @@ design. It suffices to construct **one** of its two Gram matrices.
 The second partition and all the required group counts follow by
 integrality. No permutations of the groups are assumed.
 
+The [construction for even prime powers](even.md) realizes this
+interior for every $q=2^e\ge4$, including the case of order 145.
+
 Write $q=2t$, $t\ge2$, and put
 
 $$

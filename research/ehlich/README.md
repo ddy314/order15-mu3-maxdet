@@ -16,7 +16,14 @@ $\mathbb F_{127}$. No group of automorphisms is prescribed.
   integral table of block sums. At 511 **every** allowed table and
   isotropic subspace can occur together in an exact rational Gram
   factor with denominators avoiding any prescribed finite set of
-  primes. An explicit subspace can never occur in an integral factor.
+  primes. At every admissible order a short vector gives a choice of
+  subgroup that can never occur in an integral factor.
+* [Growing an arithmetic solution](families.md) puts **every** solution
+  of the two norm equations on a Pell sequence of increasing orders.
+  It preserves the norm representations and the table of block sums
+  modulo any chosen integer. In each such nonempty residue class
+  every polynomial identity on the five arithmetic parameters follows
+  from the two norm equations.
 * [The rank test](marked.md) keeps arbitrary partial columns fixed.
   All local integrality conditions reduce to linear independence of
   at most seven deficit vectors, one per group. The proof uses a

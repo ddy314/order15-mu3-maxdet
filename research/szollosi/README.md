@@ -1,8 +1,28 @@
-# Sixth-root matrices from partial columns and Fourier borders
+# Sixth-root matrices from paired rows, partial columns and Fourier borders
 
 [Problem 9 in the survey](https://arxiv.org/pdf/2610.27175v3#page=12)
 asks for a matrix in $BH(2p,6)$ for every prime $p$. Here $BH(n,6)$
 consists of matrices over the sixth roots of unity with row Gram matrix $nI$.
+
+## Paired rows at order 134
+
+An involution simultaneously permuting rows and columns can fix
+at most 66 rows unless it is the identity. At equality the
+[involution theorem](involution.md) solves the entire difference
+part of the construction using a cubic character of $\mathbb F_{16}$.
+The sum part has a corner consisting of 17 blocks of order two.
+Each block is either Hadamard or all ones. We give a necessary
+and sufficient condition covering both choices and a complete
+example at order 14.
+
+With all 17 blocks Hadamard, any 34 orthogonal sixth-root rows
+of length 66 give 68 orthogonal rows of length 134. The remaining
+rows are determined by words of length 66. For a construction
+using 22 triples, a [perfect matching test](pairs.md) applies
+before choosing the last twelve initial words. We construct
+**74 orthogonal rows** and prove that this is the maximum with
+our particular first 68 held fixed. A full construction at 134
+remains open here.
 
 ## Arbitrary partial columns
 

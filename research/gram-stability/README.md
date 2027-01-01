@@ -61,6 +61,31 @@ shows that even at orders admitting exact matrices, there can
 be $n-3$ orthogonal rows admitting no further ternary row,
 inside a matrix whose determinant ratio tends to one.
 
+## The number of completions after random deletions
+
+Delete $t=o(n^{2/5})$ uniformly random rows of any ternary
+Hadamard matrix. Call a triple closed if its entrywise product
+is constant. If $L$ closed triples are deleted in full, then
+with probability tending to one there are **exactly $3^L$
+completions**, identifying permutations and third-root scalings
+of the added rows. The [classification](critical-deletions.md)
+uses the expansion of a product of two rows in the conjugate
+basis. Every new line belongs to a single closed triple.
+
+If $t\sim c n^{1/3}$ and the fraction of pairs lying in a
+closed triple tends to $\alpha$, then $L$ converges in law
+to a Poisson variable of mean $\alpha c^3/6$. The limiting
+probability of uniqueness is $e^{-\alpha c^3/6}$. Fourier
+matrices are the worst case. Approaching that case forces
+agreement with a Fourier matrix on all but $o(n)$ rows, up
+to the usual equivalences.
+
+For any $n-k$ orthogonal ternary rows, the
+[partial recovery theorem](deletion-rigidity.md) shows that
+if $k=o(\log n)$, deleting $n^{1/3-\epsilon}$ random rows,
+$0<\epsilon<1/3$, creates no new admissible lines beyond
+the deleted ones with probability tending to one.
+
 ## Comparing two matrices directly
 
 [The distance theorem](separation.md) works without assuming a Gram

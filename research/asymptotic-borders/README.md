@@ -8,6 +8,27 @@ $$
  Q(H)=\sum_{i<j}|(HH^*)_{ij}|^2=\tfrac12\|HH^*-nI\|_F^2.
 $$
 
+**A positive lower bound at every order.** We prove
+$$
+    \inf_{n\ge1}\frac{D_3(n)}{n^{n/2}}>0.
+$$
+In fact the ratio is $1-O(n^{-\rho})$ for an absolute
+$\rho>0$ at every sufficiently large multiple of $139968$.
+The [rectangular construction](uniform-orders.md) varies both
+grid dimensions, so that the product selects a usable interval.
+A sparse set of cells fixes the residues of all margins.
+The remaining cells ensure the exact sums, using a progression
+of ternary Hadamard orders. A bounded number of borders handles
+every other order. This gives a small constant, with no
+expectation of sharpness.
+
+On [almost every multiple of 3888](almost-all-orders.md)
+the ratio is $1-O_\epsilon(n^{-1+\epsilon})$ for any fixed
+$0<\epsilon<1/3$, with $O_\epsilon(x^{1-\delta_\epsilon})$
+exceptions up to $x$, for some $\delta_\epsilon>0$.
+Both proofs use a [short interval estimate](shifted-products.md)
+for products of shifted primes.
+
 **Sharp upper limits away from multiples of three.** We obtain
 $$
  \limsup_{\substack{n\to\infty\\ n\equiv r\bmod3}}
@@ -324,5 +345,7 @@ This has the following applications.
   singular values within $\exp(-c\log n/\log\log n)$ of one
   after normalization **on the same matrix**, for any fixed $c>0$.
 
-These all-order bounds do not imply convergence of the unpowered
-determinant ratio to one.
+For the determinant alone, [rectangular grids](uniform-orders.md)
+give the stronger log loss $O(1)$ at every order. On the
+multiples of $139968$ they also make the normalized singular
+values uniformly $1+O(n^{-\rho/2})$ on the same matrix.

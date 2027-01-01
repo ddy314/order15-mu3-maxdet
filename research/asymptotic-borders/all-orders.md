@@ -10,8 +10,10 @@ $$
 $$
 In particular $D_3(n)/n^{n/2}\ge \exp(-n^\epsilon)$ for every
 fixed $\epsilon>0$ once $n$ is sufficiently large in terms of
-$\epsilon$. This is a bound on the logarithmic loss. It does
-not give a positive constant lower bound for the unpowered ratio.
+$\epsilon$. This short argument uses exact orders and a single border.
+The [rectangular construction](uniform-orders.md) improves the
+logarithmic loss to $O(1)$ by first building nearly optimal
+matrices at every multiple of a fixed integer.
 
 The proof combines the [uniform existence theorem](inflation.md)
 with a way to add $d$ rows and columns at a cost $O(d)$ in

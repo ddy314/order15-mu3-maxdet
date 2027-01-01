@@ -141,6 +141,25 @@ $BW(9s-2,6s-2)$ construction exists at $n=18s-3$. In that class
 the log ratio is then $-15/(4n)+O(n^{-3/2})$. The construction
 assumption applies only to this matching lower estimate.
 
+## When the Hadamard bound is attainable
+
+The [second determinant theorem](low-energy.md) goes in the
+opposite direction. At **every** order $n\ge3$ admitting a
+$BH(n,3)$, the second largest distinct determinant modulus is
+$$
+ n^{n/2}\sqrt{1-3(n-1)/n^2}.
+$$
+For $n\ge6$ the entire equality class consists of single-entry
+changes of ternary Hadamard matrices. The proof uses the two
+colour partitions to recover $n-1$ orthogonal rows or columns.
+
+There is a wider recovery theorem for $3\mid n$, $n\ge10^4$.
+Mixed matrices with $Q<15n/2-9\sqrt n-3$ are precisely the
+one- and two-entry changes. In the pure case $Q>0$ implies
+$Q\ge9n/2$, and below $6n-18\sqrt{2n}$ all nontrivial Gram
+components are complete bipartite with the same product of
+part sizes. These implications require no existence hypothesis.
+
 ## Order 51
 
 **Theorem.** For every ternary matrix of order 51,

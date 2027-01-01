@@ -6,6 +6,34 @@ orthogonal basis. There are two different questions. How far apart
 can good matrices be in their actual entries? When a Gram pattern is
 specified, how much freedom remains in the matrix that realizes it?
 
+## The cost of moving between exact matrices
+
+For $X$ ternary Hadamard and $Y$ arbitrary at distance $t=pn$,
+the [distance profile](paths.md) gives
+$$
+ Q(Y)/n^2\ge 3p(1-p),\qquad
+ \frac{|\det Y|^2}{n^n}\le
+ \left(1-\frac{3(n-t)}{n^2}\right)^t
+ \le e^{-3p(1-p)} .
+$$
+For each fixed rational $0<p<1$ the first and last bounds are
+the exact infimum and supremum over all orders. The proof moves
+the determinant to a matrix indexed by the edits.
+
+Every single-entry path between distinct exact matrices must
+reach energy at least $(3/4-o(1))n^2$ and a determinant ratio at
+most $e^{-3/8}+o(1)$. Both constants are sharp, even between
+inequivalent matrices. For any exact endpoints at distance
+strictly above $n$ and equal to $n+o(n)$, completing one rectangle
+at a time attains both optimal profiles along a shortest path.
+
+There are also [strict local maxima](far.md) with determinant
+ratio tending to one whose distance to **every** exact matrix
+is at least $n^{3/2-o(1)}$, at orders where exact matrices exist.
+Even reducing their energy by a fixed fraction requires this
+many changes. The construction replaces a unitary by a rank-one
+map while preserving orthogonality between different groups.
+
 ## Comparing two matrices directly
 
 [The distance theorem](separation.md) works without assuming a Gram

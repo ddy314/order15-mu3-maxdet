@@ -60,8 +60,20 @@ $1+m^{-\alpha}\le R<4/3$. Among distinct short candidate ratios
 with $m\le M$, the fraction missed is at most $M^{-1/2+o(1)}$.
 The proof uses the ternary Hadamard orders from PR #2 as local
 group sizes and absorbs the remainder in the constant directions.
-For small parameters and the remaining interval near one we have
-a rational feasibility condition, without a general decision algorithm.
+In fact all these constructions can use **equal squares**.
+
+The [projection theorem](projection-density.md) gives a test over
+the real numbers. Put $d=m/j$ and $r=(m-j)/2$. Ask for a Hermitian
+projection $P$ of order $m$ with diagonal $r/m$ and $dP_{ik}$ in
+the triangle of third roots for all $i\ne k$. If the off-diagonal entries
+can all be placed strictly inside, the [square construction](projection-squares.md)
+realizes the distance exactly. If even the closed triangle is
+impossible, the candidate is excluded. Both tests are finite
+polynomial feasibility questions over the reals. The possible
+gap is when every feasible projection touches the boundary.
+The key step uses rotations of just two coordinates to approximate
+a complex projection by one over $\mathbb Q(\omega)$ without
+changing the diagonal or the projection equation.
 
 The numerical spectrum is unchanged if distances are
 [minimized over equivalences](equivalence-distance.md). Every

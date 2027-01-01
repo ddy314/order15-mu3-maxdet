@@ -17,7 +17,9 @@ matrices divided by their order, allowing all orders.
   of finitely many explicit sizes, given in Section 3. For any
   $0<\alpha<1/2$ the [arithmetic criterion](large-spectrum.md)
   alone suffices for all sufficiently large candidate sizes $m$
-  with $R\ge1+m^{-\alpha}$.
+  with $R\ge1+m^{-\alpha}$. For all candidate sizes there is
+  also a [sufficient test over the reals](projection-squares.md),
+  using the density of projections with a specified diagonal.
 * Arbitrary finite families of these configurations can be combined
   at a single order, with distances adding across the families.
 

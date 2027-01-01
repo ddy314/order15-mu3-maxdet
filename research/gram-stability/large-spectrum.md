@@ -312,4 +312,15 @@ $c=\lceil\sqrt m\rceil$. These are positive rational numbers.
   Within each group the off-diagonal entries of $dM/2$ equal
   $-1/2$, the midpoint of the side opposite one.
 
-This proves (1) and completes the construction.
+This proves (1). The [projection theorem](projection-density.md)
+and its [square version](projection-squares.md) allow us to take
+**all the changed rectangles to be equal squares**. Indeed,
+between distinct groups and at individual points the triangle
+inequalities above are strict. For the nonedges use
+$(1/2+o(\delta))/(1+\delta/12)<1/2$.
+In each pair of opposite entries at least one is scaled up in
+modulus when passing from $L$ to $M$, so the inequalities for
+$dL/2$ are strict there as well. The remaining off-diagonal
+entries of $dL/2$ are side midpoints. The projection
+$(I+L)/2$ therefore satisfies the hypothesis after an arbitrarily
+small conjugation by diagonal phases as in the square version.

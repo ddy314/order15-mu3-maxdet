@@ -19,21 +19,46 @@ that test silent. We instead use the two Gram matrices simultaneously.
 An isolated column gives a linear relation, and a small spectral component
 can force a vector of prescribed shape in every component on the other side.
 
-## A bound from the number of nonorthogonal partners
+## Orders coprime to three
+
+[The continuous bound](ehlich.md) allows arbitrary complex
+off-diagonal entries equal to $-1$ or of modulus at least two,
+with diagonal $n$ and positive semidefiniteness. The unique
+maximizing pattern up to permutation has three balanced groups
+for $5\le n\le24$ and four from 25. Projecting each Gram vector
+onto all the others forces every large entry to link two
+identical sets of neighbours. In the ternary specialization
+$n\equiv2\bmod3$ this recovers the upper bound of
+[Munemasa and Núñez Ponasso](https://arxiv.org/pdf/2611.27591).
+
+Ternary equality at $n\ge26$ in this residue class requires
+$n=4s$. On the four block constants the required action can be
+constructed exactly when both $3s-2$ and $7s-2$ are Eisenstein
+norms. On the sum-zero spaces the [lattice criterion](four-discriminant.md)
+replaces the alphabet constraint by a specified action on a
+finite quotient. This is an equivalence, leaving full attainment
+open in that range.
+
+## Determinant bounds from the individual row energies
 
 For a positive semidefinite Hermitian matrix $M$ of order $v$
-with diagonal one, suppose every row has at least $d\ge1$
-nonzero off-diagonal entries, all nonzero entries having
-modulus at least $a$. If $0<a\le\min(1/4,3/v)$ then
-the [minimum degree theorem](cliques.md) gives
+with diagonal one, let $0<a<1$ be a lower bound for the
+moduli of the nonzero off-diagonal entries. Set
+$d_i=\sum_{j\ne i}|M_{ij}|^2/a^2$. Then the
+[weighted degree theorem](cliques.md) gives
 $$
- \det M\le ((1+da)(1-a)^d)^{v/(d+1)} .
+ \det M\le\prod_i ((1+a d_i)(1-a)^{d_i})^{1/(d_i+1)} .
 $$
-Equality forces disjoint cliques of size $d+1$ with all edge
-entries equal to $a$ after diagonal unitary conjugation.
-The proof tests a matrix inverse on the phases of its entries.
+Equality forces disjoint cliques with all edges equal to $a$
+after diagonal unitary conjugation. The proof bounds each
+diagonal entry of an inverse by testing on neighbouring
+vertices. It gives a quantitative loss for extra modulus,
+open paths of length two and inconsistent phases. If each
+row has at least $d$ nonorthogonal partners, we may replace
+every $d_i$ by $d$, with equality requiring all clique sizes
+to be $d+1$.
 
-In particular if $3\mid n$, $n\ge12$, the rows have one
+In particular if $3\mid n$, $n\ge6$, the rows have one
 colour and every row has at least two nonorthogonal partners,
 $$
  Q\ge9n,\qquad |\det H|^2\le ((n+6)(n-3)^2)^{n/3}.
@@ -193,10 +218,12 @@ The [volume proof](partial-volume.md) works at every odd
 multiple $n$ of three. Let $P(n)$ be the product of the primes
 $p\equiv2\bmod3$ occurring to odd order in $n$. A family of
 $n-k$ orthogonal rows, $k\ge1$, requires $3^{k-1}P(n)\le k^k$.
-For $k=5$ a sharp geometric bound improves $k^k$ to $6^4$,
-excluding $P(n)\ge17$. The proof uses small volumes of a
-complementary frame and is independent of the determinant
-bounds below.
+For $3\nmid k$ the [connected volume theorem](connected-volume.md)
+improves $k^k$ to $(k+1)^{k-1}$, giving $6^4$ at $k=5$ and
+excluding $P(n)\ge17$. It characterizes regular simplex lines
+by equality. For complementary frames within three percent of
+the bound it also forces exact equality and identifies every
+possible completion.
 
 **Theorem.** For every ternary matrix of order 51,
 

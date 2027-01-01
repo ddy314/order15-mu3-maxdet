@@ -15,7 +15,11 @@ $$
 
 **Theorem.** For $n$ odd, $1\le k\le n$, one has
 $$
- 3^{k-1} P(n)\le k^k .
+ 3^{k-1} P(n)\le
+ \begin{cases}
+ (k+1)^{k-1}&3\nmid k,\\
+ k^k&3\mid k.
+ \end{cases}
 $$
 In particular the number of missing rows grows at least as
 $(1-o(1))\log P(n)/\log\log P(n)$ as $P(n)\to\infty$.
@@ -68,116 +72,70 @@ block is divisible by three, and the rest of the first row and
 column by $\pi$. Each determinant term is therefore divisible
 by $3^{k-1}$, since two factors of $\pi$ give a factor of three.
 Together with (1), coprimality to $P(n)$ and the Hadamard
-inequality on a positive principal minor, this proves the first
-bound. The asymptotic assertion follows on taking logarithms.
+inequality on a positive principal minor, this proves the bound with $k^k$
+for every $k$. The asymptotic assertion follows on taking logarithms.
 
 For $1\le k\le4$ one has $k^k/3^{k-1}<17$. If $k=5$ and
 $P(n)\ge17$ the positive minors in (1) are at least
-$3^4\cdot17=1377$. The geometric assertion will exclude this.
+$3^4\cdot17=1377$. The geometric bound excludes this.
 
-## 2. Large volumes force real pairings
+## 2. Why the simplex replaces the orthogonal basis
 
-Let $k=5$ and suppose every positive principal minor of order
-five exceeds $1296$. By divisibility by $3^4$ each is at least
-$1377$. Multiply columns of $B$ by third roots to make all
-column colours zero. This is possible since $n-5\equiv1\bmod3$,
-and leaves all principal minors unchanged. Then
+The columns represented by $R$ form a tight frame in dimension
+$k$. If $3\nmid k$ then $R_{ij}\equiv k\bmod\pi$ precludes
+an orthogonal splitting. For $k\ge2$ the
+[connected volume theorem](connected-volume.md) gives
 $$
- R_{ij}\equiv -1 \pmod3 .
+ \min_{\substack{|I|=k\\\det R_I>0}}\det R_I\le(k+1)^{k-1}.    \tag{2}
 $$
-View $R$ as the Gram of vectors of squared norm five in
-$\mathbb C^5$. Proportional vectors are identical. Indeed their
-pairing has norm $25$, so is five times an Eisenstein unit since
-five is inert. The residue forces this unit to be one.
-Every independent subset extends to a basis among these vectors.
+For $k=1$ this holds directly. Together with §1 this proves
+the theorem. More generally, if the frame splits into orthogonal
+components of dimensions $k_1,\ldots,k_b$ with no further
+splitting, the right side in (2) becomes
+$$
+             k^k\prod_{i=1}^b\frac{(k_i+1)^{k_i-1}}{k_i^{k_i}}.
+$$
+Every $nk_i/k$ must be an integer. If there is more than one
+component, then all $c_j$ in §1 agree modulo three, by comparing
+across components. In this case $R$ is divisible by three
+entrywise and the lower bound on a positive minor at odd order
+improves to $3^kP(n)$.
 
-First consider two distinct vectors. Their Gram determinant is
-$25-|R_{ij}|^2$. The Gram determinant of any other three
-vectors is at most $108$. If any pairing among them has squared
-modulus at least four, the bound is $5(25-4)=105$ by Fischer's
-inequality. Otherwise they have Gram $6I-J$ by the residue rule.
-So a pairing of squared modulus at least $13$ between the two
-distinct vectors would give a basis determinant at most
-$12\cdot108=1296$, impossible. Writing a pairing as $-1+3z$
-leaves just
-$$
- -1,\quad 2,\quad \eta,\quad\bar\eta,\qquad
- \eta=(1+3i\sqrt3)/2 .
-$$
-Indeed $|z|<\sqrt3$ forces zero or a unit. The last two
-possibilities have squared modulus seven.
+## 3. Recognizing the limiting configuration
 
-Suppose a pair of squared modulus seven occurs in a basis.
-For each third vector in that basis let $T$ be the three-vector
-Gram. If either further pairing differs from $-1$, then
-$\det T\le64$. Indeed write $z_1,z_2,z_3$ for the cyclic
-pairings, so
-$$
- \det T=125-5\sum |z_i|^2+2\operatorname{Re}(z_1z_2z_3).
-$$
-For just one nonreal pairing, the other two are $-1,2$ or
-$2,2$, giving $63$ or $54$. With two nonreal pairings and
-third modulus $t=1,2,\sqrt7$, the upper bound
-$55-5t^2+14t$ is at most $64$.
+Suppose $3\nmid k$, $k\ge2$. Either the minimum in (2) is
+at most $0.97(k+1)^{k-1}$ or equality holds in (2).
+Indeed the entries have integer squared moduli, so this is
+[the rigidity statement in §5](connected-volume.md).
 
-For either remaining basis vector write $x$ for its column
-of pairings with the triple. Its squared projection onto the
-span of the triple is $x^*T^{-1}x\ge3/8$. If all pairings are
-$-1$ this follows from
+In the latter case, after multiplying columns by third roots
+and permuting them one has
 $$
- \mathbf1^* T^{-1}\mathbf1\ge9/(\mathbf1^*T\mathbf1)\ge9/24
+              R=((k+1)I_{k+1}-J_{k+1})\otimes J_l,
+                 \qquad n=(k+1)l.                              \tag{3}
 $$
-since at least one of the three cyclic pairings has real
-part $1/2$. Otherwise use $\|x\|^2\ge6$ and
-$\operatorname{tr}T=15$. The Schur complement thus bounds the
-basis determinant by $64(5-3/8)^2=1369$, a contradiction.
+To see this, the equality statement for tight frames first gives
+(3) up to arbitrary phases. Each inner product between different
+lines is then an Eisenstein unit. Divisibility of
+$(k+1)^{k-1}$ by $3^{k-1}$ forces $k\equiv2\bmod3$.
+Thus each such unit is $-1\bmod\pi$, hence a negative third
+root. Fixing the reference phase on one line recovers third-root
+phases on all other lines, and a second reference then does the
+same on the first. This proves (3).
 
-Consequently all three remaining basis vectors pair to both
-ends of the nonreal pair by $-1$. The pair Gram $U$ has
-determinant $18$ and $\mathbf1^*U^{-1}\mathbf1=1/2$.
-Its Schur complement has diagonal $9/2$ and off-diagonal
-moduli at least $3/2$. Its determinant is at most
-$(3/2)^3\cdot20$. Indeed after division by $3/2$ the diagonal
-is three and the off-diagonal moduli are one or $\sqrt3$.
-One large entry gives the bound $3(9-3)=18$, and three unit
-entries give at most $27-9+2=20$. The full determinant is at
-most $18(3/2)^3\cdot20=1215$. Thus only real pairings occur.
+If $n$ is odd then $k$ is even and $l$ is an Eisenstein norm.
+In fact (1) shows that the inert-prime valuations of
+$(k+1)^{k-1}$ and $n$ agree modulo two. Also each row of the
+rescaled $B$ has equal sums on the $k+1$ groups of length $l$,
+since $BR=0$. If these common sums are $z_i$, applying
+$B^*B=nI-R$ to the all-ones direction gives
+$\sum_i|z_i|^2=l^2$. When $3\nmid l$ no $z_i$ vanishes, so
+$l^2\ge (k+1)l-k$. Hence either $l=1$ or $l\ge k$.
 
-## 3. The graph and the rank
-
-Take one representative of each distinct vector. Join two
-when their pairing is two. We claim there is no induced path
-on three vertices. Its Gram would be
-$$
- T=\begin{pmatrix}5&2&-1\\2&5&2\\-1&2&5\end{pmatrix},
- \qquad \det T=72 .
-$$
-It is positive definite and has largest eigenvalue below
-eight, since the eigenvalues are $6,(9\pm\sqrt{33})/2$.
-Extend the triple to a basis. As before, for each remaining
-vector its squared projection $x^*T^{-1}x$ is $1/2$ if
-$x=-\mathbf1$ and strictly greater than $6/8$ otherwise.
-The first value follows from
-$T^{-1}\mathbf1=(1/4,0,1/4)^T$. If either projection has the
-larger cost, the basis determinant is strictly less than
-$72(5-6/8)(5-1/2)=1377$. If both have the smaller cost, the
-Schur complement has diagonal $9/2$ and off-diagonal entry
-$\pm3/2$, giving determinant $72\cdot18=1296$ for the basis.
-This proves the claim.
-
-Each component is therefore a clique. There must be more than
-five representatives, since with exactly five, scaling the
-vectors by the square roots of their multiplicities gives a
-square matrix $Z$ with $ZZ^*=nI$ by $R^2=nR$. Its columns
-would be orthogonal, contrary to the residue rule.
-
-Take any six representatives and write $s_i$ for the clique
-sizes they induce. Their Gram is
-$$
- 3I+3\bigoplus_i J_{s_i}-J_6 .
-$$
-It is singular by rank. The rank-one determinant formula
-requires $\sum_i s_i/(s_i+1)=3$. But $s_i/(s_i+1)\le s_i/2$,
-with equality only at one. Hence every pairing in this set
-is $-1$. Any five now have Gram $6I-J_5$, of determinant
-$6^4$. This contradiction proves the sharp bound.
+The geometry also identifies the completion problem in (3).
+The missing orthogonal space consists of the block constants
+whose values sum to zero. Consequently $B$ extends to a ternary
+Hadamard matrix exactly when there is a ternary Hadamard matrix
+of order $k+1$. Repeating each coordinate of its noninitial rows
+$l$ times gives the missing rows after normalizing its first row
+to ones. Conversely every completion must have that form.

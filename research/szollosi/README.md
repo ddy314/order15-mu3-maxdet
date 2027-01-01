@@ -19,6 +19,14 @@ way to construct such columns is to choose two subspaces, over
 $\mathbb F_4$ and $\mathbb F_{67}$. All sixth-root lines that
 satisfy the resulting linear conditions are mutually orthogonal.
 
+For **any** number of missing columns and $3\nmid n$, the
+[ternary lifting theorem](lifting.md) gives an exact interpretation of
+the sign reduction. Any completion over $\mathbb F_3$ lifts to an
+exact rational Hermitian Gram factor integral at any prescribed
+finite set of primes. Through three missing columns the ternary test
+decides actual completion. With four missing, a $10\times6$ example
+passes it but admits just one additional sixth-root line.
+
 ## A six-row border
 
 The [six-row construction and converse](six.md) start with the

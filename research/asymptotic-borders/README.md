@@ -180,7 +180,7 @@ Hence the determinant ratio of (3) is $1-5/(2q)+O(q^{-2})$.
 ## 4. Vanishing relative gaps in the same residue class
 
 **Theorem.** For every sufficiently large real $x$ one can choose
-$n\ge x$ with $n/x\to1$ and $n\equiv15\bmod18$ such that
+$x\le n\le x+O(x^{61/80})$ with $n\equiv15\bmod18$ such that
 $$
  0<1-D_3(n)/n^{n/2}=O(x^{-1/2}).
 $$
@@ -198,8 +198,8 @@ on seven points of the ternary cube. Its Fourier transform has exactly
 six zeros and constant modulus elsewhere. Those six characters specify
 the border. This gives the claimed estimate at $n=27q^2+6$ for
 every odd prime power $q\equiv2\bmod3$ with $q+1\ge1884$.
-Such primes have vanishing relative gaps. We get no estimate of
-this strength for every intervening order.
+The resulting gaps have relative size $O(x^{-19/80})$. For the
+intervening orders we obtain the different bounds in Section 6.
 
 ## 5. Why change the core?
 
@@ -214,3 +214,26 @@ In (1) the three missing dimensions are prescribed from the start.
 The border fills them exactly. The [obstruction for this family](spread-obstruction.md)
 explains why some directional error remains and which hypotheses
 one would have to change to remove it.
+
+## 6. Uniform estimates over all orders
+
+Two conclusions hold without **any** restriction on the order.
+The [determinant estimate](all-orders.md) is
+$$
+ \frac{D_3(n)}{n^{n/2}}\ge\exp(-C_\epsilon n^{15/29+\epsilon})
+ \qquad(\epsilon>0).
+$$
+Here we tensor two character matrices and border using independent
+pairs of a column and a correlated row. The first moment of the
+determinant factors over permutation cycles.
+
+For $0<\alpha<7/29$ and every large $n$, there is also a
+[unitary matrix](flat.md) $U$ with every entry of $\sqrt n U$
+within $n^{-\alpha}$ of a third root. There is a ternary $H$
+with $\|H/\sqrt n-U\|_{\rm op}\le n^{-\alpha/2}$. In particular
+the smallest possible condition number tends to one. The proof
+returns deleted outputs of a larger unitary matrix to its deleted
+inputs with carefully chosen phases. This controls each singular
+value individually. These two uniform estimates may use different
+matrices. Neither yields convergence of the unpowered determinant
+ratio to one at all orders.

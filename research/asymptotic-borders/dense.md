@@ -9,19 +9,23 @@ Q(H)=O(q^3),\qquad
 $$
 
 In particular, for every sufficiently large real $x$ we may choose
-$b\ge x$ with $b/x\to1$, $b\equiv15\bmod18$, and
+$x\le b\le x+O(x^{61/80})$, $b\equiv15\bmod18$, and
 
 $$
 0<1-\frac{D_3(b)}{b^{b/2}}=O(x^{-1/2}).
 $$
 
-For this consequence use the [prime number theorem in arithmetic
-progressions, Theorem 4.12](https://kskedlaya.org/ant/chap-primes-in-ap.html)
-for $2\bmod3$ to choose the first prime
-$q\ge\sqrt{(x-6)/27}$ in that progression. Then $b=27q^2+6$ has
-the required size. Indeed for any fixed $\epsilon>0$ the number of
-such primes in $[y,(1+\epsilon)y]$ is asymptotic to
-$\epsilon y/(2\log y)$ as $y\to\infty$. Since $q$ is odd, $b\equiv15\bmod18$. The
+For this consequence put $y=\sqrt{(x-6)/27}$. There is a prime
+$q\equiv2\bmod3$ in $[y,y+O(y^{21/40})]$. To see this apply
+[Alweiss and Luo, Theorem 1.1](https://arxiv.org/pdf/1707.05437#page=4)
+with exponent $0.525$ and a fixed $k$ large enough to ensure a
+prime value among the forms $3(u+i\,k!)+2$, $1\le i\le k$.
+For primes at most $k$ the forms coincide modulo the prime and
+are not identically zero. For a larger prime at most $k$ residues
+are forbidden. This gives admissibility. Use the interval
+$[X-X^{21/40},X]$ with $X=\lceil y/3+2y^{21/40}\rceil$.
+The resulting prime gives $b=27q^2+6=x+O(x^{61/80})$ with $b\ge x$.
+Since $q$ is odd, $b\equiv15\bmod18$. The
 Eisenstein norm obstruction in the [main note](README.md) gives
 strict inequality from Hadamard's bound at all these orders.
 

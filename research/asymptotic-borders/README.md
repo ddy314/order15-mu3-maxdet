@@ -66,41 +66,44 @@ Arrange the support in two parts, leaving just one small loop, and
 put quadratic phases on the support so the inverse transform is ternary.
 Sections 1–3 construct the ingredients. Section 4 verifies the product.
 
-## 1. A finite system of lines
+## 1. A graph with affine lines as neighbourhoods
 
-Label $(a,b,c)\in\mathbb F_3^3$ by $9a+3b+c$, using digits $0,1,2$.
-The following table specifies a graph with neighbourhoods $N(i)$.
+We need a symmetric neighbour relation on $\mathbb F_3^3$ with exactly
+one loop and with every neighbourhood an affine line. Let $a,b,e$ be a
+basis of this space. In the following construction $u$ ranges over
+$\{a,-a\}$ and $v$ over $\{b,-b\}$ independently.
 
-| $i$ | $N(i)$ | $i$ | $N(i)$ | $i$ | $N(i)$ |
-|---:|:---|---:|:---|---:|:---|
-| 0 | 0, 1, 2 | 9 | 8, 14, 20 | 18 | 7, 17, 24 |
-| 1 | 0, 3, 6 | 10 | 4, 15, 20 | 19 | 5, 12, 22 |
-| 2 | 0, 16, 23 | 11 | 20, 21, 25 | 20 | 9, 10, 11 |
-| 3 | 1, 12, 26 | 12 | 3, 17, 19 | 21 | 6, 11, 22 |
-| 4 | 10, 14, 15 | 13 | 7, 16, 25 | 22 | 19, 21, 26 |
-| 5 | 19, 23, 24 | 14 | 4, 9, 26 | 23 | 2, 5, 8 |
-| 6 | 1, 17, 21 | 15 | 4, 10, 25 | 24 | 5, 16, 18 |
-| 7 | 8, 13, 18 | 16 | 2, 13, 24 | 25 | 11, 13, 15 |
-| 8 | 7, 9, 23 | 17 | 6, 12, 18 | 26 | 3, 14, 22 |
+Start with the plane spanned by $a,b$, together with the six points
+$\pm e$, $u-e$ and $v+e$. Make the following undirected joins.
 
-Each triple consists of distinct points summing coordinatewise to
-zero, so is an affine line. Adjacency is symmetric, with the sole loop
-at zero. The graph is connected, as the following ordering gives each
-vertex after zero a preceding neighbour.
+* Give zero a loop and join it to $e$ and $-e$.
+* Join $u$ to $e,-u,u-e$ and join $v$ to $-e,-v,v+e$.
+* Join $u+v$ to $-u-v,u-e,v+e$.
 
-$$
-0,1,2,3,6,16,23,12,26,17,21,13,24,5,8,19,14,22,18,11,7,25,9,4,20,15,10.
-$$
+Repeated specifications of the same edge count once. These fifteen
+vertices form one connected component. The neighbourhoods at
+$0,e,-e$ are the three coordinate lines through zero. Those prescribed
+at $u,v,u+v$ each consist of three distinct points summing to zero.
+At $u-e$ the neighbourhood is $u+\langle b\rangle$, and at $v+e$
+it is $v+\langle a\rangle$. In particular every neighbourhood is a line.
 
-Assign labels $h_{ij}\in\mathbb F_3$ to directed edges so that
-$h_{ji}=-h_{ij}$ and $\sum_{j\in N(i)}h_{ij}=1$. On a spanning tree
-rooted at zero, satisfy each equation from the leaves upwards by the
-edge to the parent, setting all non-tree labels to zero. The last
-equation follows because $27=0$ in $\mathbb F_3$.
+The remaining twelve points form four disjoint lines
+$u+e+\langle b\rangle$ and $v-e+\langle a\rangle$. Pair the lines
+arbitrarily and, for each pair, join every point on one line to every
+point on the other. This gives two further components of size six and
+leaves zero as the only loop.
 
-For any affine parametrization of $N(i)$ the three labels are values
-of a polynomial $-u^2+bu+c$, since the sum of the values of a quadratic
-on $\mathbb F_3$ is minus its leading coefficient. We will repeatedly use
+Writing $N(i)$ for the neighbourhood of $i$, choose directed labels
+$h_{ij}\in\mathbb F_3$ with $h_{ji}=-h_{ij}$ and
+$\sum_{j\in N(i)}h_{ij}=1$. In each component choose a rooted spanning
+tree, set all labels outside the tree to zero and solve from the leaves
+upwards, using the edge to the parent. The root equation follows because
+each component has size divisible by three.
+
+For any affine parametrization of $N(i)$, its labels are the values
+of a polynomial $-u^2+bu+c$ in the line parameter $u\in\mathbb F_3$.
+Indeed the sum of the three values is minus the quadratic coefficient.
+We will use the identity
 
 $$
 \frac{\mathrm i}{\sqrt3}\sum_{u\in\mathbb F_3}\omega^{-u^2+bu+c}
@@ -269,8 +272,8 @@ $$
 
 This proves the energy estimate, since $r/q\le3^{-t}$. In the
 least-power choice, $3^{10t}\le n\le5\cdot3^{10t}$.
-If $1+x_j$
-are the eigenvalues of $HH^*/n$, then $\sum_j x_j=0$ and
+If $1+x_j$ are the
+eigenvalues of $HH^*/n$, then $\sum_j x_j=0$ and
 $\sum_j x_j^2=2Q(H)/n^2=o(1)$. Thus $\max_j|x_j|=o(1)$ and the
 logarithm expansion gives
 

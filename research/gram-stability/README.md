@@ -16,6 +16,16 @@ leading change of energy and log determinant for every bounded edit.
 The array is $2H-HH^*H/n$. It gives a direct prescription for improving
 entries by rounding.
 
+[At the distance threshold](trades.md) there is an inverse theorem.
+For two ternary Hadamard matrices differing at exactly $n$ sites, the
+changes fill either one rectangle or three equal rectangles disjoint in
+rows and columns. The proof gives the cross phases and a unitary that
+implements the change. Both cases occur. For $t=n+o(n)$ and $E=o(n^2)$
+put $\Delta=|t-n|+\sqrt E$. Either this description holds up to
+$O(\Delta)$ exceptional entries or the difference has operator norm
+$O((n\Delta)^{1/4})$. An explicit example with the entire diagonal
+changed shows why this last alternative is essential.
+
 A rectangle inequality strengthens this for the paired examples below.
 Allowing for one neutral change at the exceptional corner, let $t$ be
 the distance to the nearer version. The energy increases by at least

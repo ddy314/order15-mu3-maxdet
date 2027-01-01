@@ -17,6 +17,14 @@ at order 85.
 | 85 | 36 | 15 | 21 | 78 | One or two, decided by rank modulo three |
 | 145 | 64 | 28 | 36 | 138 | One per admissible extension of the given residues |
 
+**Local integrality.** Keep any partial design fixed. Ask for an
+exact rational Gram factor whose denominators avoid any prescribed
+finite set of primes. The [local criterion](local.md) reduces this
+to primitivity of one vector. Through eight missing blocks it is
+equivalent to actual completion. With nine missing it can pass even
+when only one more block is possible. A 25-point example proves
+this by three congruences.
+
 **Construction.** In the zero-sum space modulo $d$, start with a
 self-dual subgroup on which the quadratic form $\sum x_i^2/2$
 vanishes. All blocks whose centered residues lie in this subgroup

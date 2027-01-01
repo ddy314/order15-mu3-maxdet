@@ -210,8 +210,8 @@ dimension $p$ over $\mathbb F_4$ by self-duality. Put
 $r=\operatorname{rank}_{\mathbb F_4}P$. The kernel of projection
 of the full row space onto the given positions has dimension $p-r$.
 It lies in the last $h$ positions and is totally isotropic for the
-Hermitian form, since $HH^*=0\bmod2$. Thus $p-r\le\lfloor h/2\rfloor
-\le1$.
+Hermitian form, since $HH^*=0\bmod2$.
+Thus $p-r\le\lfloor h/2\rfloor\le1$.
 
 When $r=p$ the extension is unique. For $r=p-1$ let $U$ be the
 given column span over $\mathbb F_4$. Then $U^\perp/U$ is a

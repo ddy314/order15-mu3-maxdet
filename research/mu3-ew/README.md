@@ -19,6 +19,31 @@ that test silent. We instead use the two Gram matrices simultaneously.
 An isolated column gives a linear relation, and a small spectral component
 can force a vector of prescribed shape in every component on the other side.
 
+## A bound from the number of nonorthogonal partners
+
+For a positive semidefinite Hermitian matrix $M$ of order $v$
+with diagonal one, suppose every row has at least $d\ge1$
+nonzero off-diagonal entries, all nonzero entries having
+modulus at least $a$. If $0<a\le\min(1/4,3/v)$ then
+the [minimum degree theorem](cliques.md) gives
+$$
+ \det M\le ((1+da)(1-a)^d)^{v/(d+1)} .
+$$
+Equality forces disjoint cliques of size $d+1$ with all edge
+entries equal to $a$ after diagonal unitary conjugation.
+The proof tests a matrix inverse on the phases of its entries.
+
+In particular if $3\mid n$, $n\ge12$, the rows have one
+colour and every row has at least two nonorthogonal partners,
+$$
+ Q\ge9n,\qquad |\det H|^2\le ((n+6)(n-3)^2)^{n/3}.
+$$
+Both bounds are attained together at $n=3(p^{2a}+1)$ for
+every prime $p\equiv5\bmod6$ and integer $a\ge1$.
+The [construction](positive-triangles.md) realizes the two
+eigenvalues on the constant and nonconstant directions of
+the triangles by quadratic and cubic characters.
+
 ## An upper bound and its inverse construction
 
 **Theorem.** At all sufficiently large $n\equiv15\pmod{18}$, put

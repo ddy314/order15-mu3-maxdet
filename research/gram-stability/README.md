@@ -42,16 +42,33 @@ When $n$ has no prime divisor congruent to one modulo three, the gap
 extends up to $4n/3$. In particular the first two positive distances
 at every order $3^r$ with $r\ge1$ are exactly $n$ and $4n/3$.
 
-The [construction from the compressed equation](exact-lift.md)
-shows how strongly this depends on the order. For every $p=9^r$,
-$r\ge1$, there are two exact ternary Hadamard matrices at distance
-$$
- t=n\frac{p(p+3)}{p^2+3/4}>n.
-$$
-Thus $t/n$ approaches one from above. We prescribe a small matrix
-of block averages first, complete it on the other Fourier modes,
-then remove zeros and signs while preserving those averages. The
-result is an existence proof with very large auxiliary dimensions.
+## Which distances actually occur?
+
+Over all orders, [every rational ratio](spectrum.md) $t/n\ge4/3$
+occurs. This is exactly the range when both change multipliers
+occur. In $(1,4/3)$ both the [attained ratios](exact-lift.md) and
+the omitted rational numbers are dense. For example $6/5$ cannot
+occur. A prescribed short ratio reduces to a finite list of possible
+matrix sizes with rational feasibility conditions. Membership in
+this short range is not settled by the arithmetic test alone.
+
+The numerical spectrum is unchanged if distances are
+[minimized over equivalences](equivalence-distance.md). Every
+finite fixed-label configuration has an exact copy, in normalized
+distances, among equivalence classes after sufficiently large
+enlargement by a power of three.
+
+The key construction realizes block averages. For any rectangular
+matrix $A$ with entries in the triangle of third roots and in
+$\mathbb Q(\omega)$, the [norm test](rectangular-lift.md) gives
+an embedding with blocks of side $h$ in order $n=\lambda h^2$
+for some $h$ **if and only if** $\lambda>0$ is rational and
+$\|A\|_{\rm op}^2\le\lambda$. The [square lifting theorem](lifting-lemma.md)
+removes denominators one prime at a time, completes the other
+Fourier modes, then removes zeros and signs. These existence
+proofs use very large auxiliary dimensions.
+
+## Stability near paired matrices
 
 A separate rectangle inequality applies to the paired examples below.
 Allowing for one neutral change at the exceptional corner, let $t$ be

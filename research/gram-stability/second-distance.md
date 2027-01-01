@@ -38,8 +38,10 @@ strength as a whole row of errors. This gives the rectangles directly.
 Section 3 gives a converse that constructs a trade from block sums.
 The [linear error theorem](repair.md) shows that the rectangle
 description survives Gram errors, with a sharp order of accuracy.
-In the [construction in the other direction](exact-lift.md) we
-realize distances with $t/n$ approaching one strictly from above.
+The [converse construction](exact-lift.md) shows that the positive
+values of $t/n$ are dense in $[1,\infty)$ over all orders. The
+[exact spectrum theorem](spectrum.md) answers the converse above
+the threshold and gives the remaining rational conditions below it.
 
 ## 1. A missing corner is impossible
 
@@ -86,6 +88,13 @@ $$
 But the two values belong to $\{0\}\cup n\mu_3$, so they coincide.
 The rows have identical change sets and are proportional there.
 This proves the disjoint rectangle description including rank one.
+
+In fact when the multiplier is known to be common, the argument
+works up to $t<3n/2$. If the two values disagree, take real parts
+in the direction of a nonzero one. The absolute projected difference
+is at least $n$, but each differing summand contributes at most $3/2$.
+This would give $n\le2(t-n)$. The equal-area proof below only
+requires $t<2n$.
 
 ## 2. Orthogonality makes all areas equal
 

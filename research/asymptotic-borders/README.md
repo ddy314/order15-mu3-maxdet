@@ -1,4 +1,4 @@
-# Two exceptional directions suffice for asymptotic optimality
+# Ternary determinants at obstructed orders and the spacing of exact orders
 
 Let $\omega=\exp(2\pi i/3)$, $\mu_3=\{1,\omega,\omega^2\}$,
 and let $D_3(n)$ be the largest absolute determinant of an order-$n$
@@ -7,6 +7,24 @@ matrix over $\mu_3$. For such a matrix put
 $$
  Q(H)=\sum_{i<j}|(HH^*)_{ij}|^2=\tfrac12\|HH^*-nI\|_F^2.
 $$
+
+There are three different scales in these notes.
+
+* **An exact enlargement theorem.** For every positive integer $m$
+  there is a ternary Hadamard matrix of order $m108^e$ with
+  $e=O(\log m/\log\log m)$ as $m$ grows. The
+  [proof by complementary sequences](inflation.md) uses a
+  [local sign identity](sign.md). In particular the gaps between
+  consecutive exact orders near $x$ are $x^{o(1)}$.
+  The [all-orders consequences](all-orders.md) concern arbitrary
+  integers, including those where equality is impossible.
+* **The class of orders 15 and 51.** The construction below has
+  determinant ratio tending to one, with deficit $O(n^{-1/2})$.
+  Section 4 gives such orders with vanishing relative gaps.
+* **A faster rate at other obstructed odd orders.** A
+  [construction with growing blocks](beyond.md) gives
+  $Q=O(n^{19/13})$ and deficit $O(n^{-7/13})$ on an infinite
+  sequence. Those orders are divisible by nine.
 
 **Theorem.** Take $q=2^{2r+1}$ for any integer $r\ge0$ and
 $n=3(q^2+1)$. Then $n\equiv15\bmod18$, no $BH(n,3)$ exists,
@@ -215,35 +233,32 @@ The border fills them exactly. The [obstruction for this family](spread-obstruct
 explains why some directional error remains and which hypotheses
 one would have to change to remove it.
 
+The [rank and scale bounds](rank-and-scale.md) give a second
+obstruction. If one adds or deletes a fixed positive number of
+coordinates, a correction of rank $\omega(\sqrt n)$ is required to
+reach $Q=o(n^{3/2})$. In the finite criterion with $0<h<b$, the
+energy is $\Omega(n^{3/2})$ even when the block sizes grow.
+
+The [construction breaking this scale](beyond.md) therefore uses
+$h=b$. In a pair of Fourier bases it makes every interaction
+between opposite colours cancel. Only nine small diagonal terms
+remain before applying the auxiliary order-nine matrix.
+
 ## 6. Uniform estimates over all orders
 
-Two conclusions hold without **any** restriction on the order.
-The [determinant estimate](all-orders.md) is
-$$
- \frac{D_3(n)}{n^{n/2}}\ge\exp(-C_\epsilon n^{15/29+\epsilon})
- \qquad(\epsilon>0).
-$$
-Here we tensor two character matrices and border using independent
-pairs of a column and a correlated row. The first moment of the
-determinant factors over permutation cycles.
+Write $L(n)=\exp(C\log n/\log\log n)$ with a sufficiently large
+absolute constant $C$. The [uniform existence theorem](inflation.md)
+bounds the distances to exact orders on either side of $n$ by $L(n)$.
+There are two applications.
 
-The [graph construction](edges.md) attains the same power of
-$n$ in the exponent while controlling every singular value on
-the **same matrix**. More precisely for every $0<\rho<14/29$
-and all sufficiently large $n$ one can arrange
-$$
- \frac{|\det H|}{n^{n/2}}\ge e^{-n^{1-\rho}},\qquad
- \max_i\big|s_i(H)/\sqrt n-1\big|\le n^{-\rho/2}.
-$$
-Here the order is the number of edges in a bipartite graph.
-At each endpoint we use a local unitary whose size is the degree.
-There is at most one intermediate edge contributing to any entry.
-We adjust the order by deleting entire complete bipartite graphs
-and use feedback to remove the small remainder.
+* A [correlated border](all-orders.md) gives
+  $\log(n^{n/2}/D_3(n))\le L(n)$ for every sufficiently large $n$.
+* For every fixed $0<\alpha<1/2$ and every sufficiently large $n$,
+  the [unitary construction](flat.md) produces a unitary $U$ with
+  each entry of $\sqrt n U$ within $n^{-\alpha}$ of a third root.
+  It also gives a ternary $H$ with
+  $\|H/\sqrt n-U\|_{\rm op}\le n^{-\alpha/2}$.
+  In particular the best possible condition number tends to one.
 
-The same proof gives an exactly unitary $U$ with each entry of
-$\sqrt n\,U$ within $n^{-\rho}$ of zero or a third root.
-When zero is forbidden the [other unitary construction](flat.md)
-gives an error at most $n^{-\rho/2}$. These uniform results do
-not yield convergence of the unpowered determinant ratio to one
-at all orders.
+The two estimates may use different matrices. They do not imply
+that the unpowered determinant ratio tends to one at all orders.

@@ -1,70 +1,24 @@
-# Two conference factors and a correlated border
+# A subpolynomial bound on log determinant loss at every order
 
-Let $D_3(n)$ denote the largest absolute determinant of an $n\times n$
-matrix over $\mu_3=\{1,\omega,\omega^2\}$. For every $\epsilon>0$
-there is a constant $C_\epsilon$ such that, at **every** order,
+Let $D_3(n)$ denote the largest absolute determinant of an $n$-square
+matrix over $\mu_3=\{1,\omega,\omega^2\}$. At every sufficiently
+large integer $n$,
 $$
- \frac{D_3(n)}{n^{n/2}}
- \ge \exp\big(-C_\epsilon n^{15/29+\epsilon}\big).
+ 0\le\log\frac{n^{n/2}}{D_3(n)}
+ \le\exp\left(O\left(\frac{\log n}{\log\log n}\right)\right).
  \tag{1}
 $$
-Neither the order nor its prime divisors are restricted.
-The proof uses the distribution of primes in almost all short
-intervals at one scale and averages over primes at a second scale. The resulting
-order approximation works for every target. A separate bordering
-argument avoids a logarithmic loss when changing the order.
+In particular $D_3(n)/n^{n/2}\ge \exp(-n^\epsilon)$ for every
+fixed $\epsilon>0$ once $n$ is sufficiently large in terms of
+$\epsilon$. This is a bound on the logarithmic loss. It does
+not give a positive constant lower bound for the unpowered ratio.
 
-## 1. An order approximation on either side
+The proof combines the [uniform existence theorem](inflation.md)
+with a way to add $d$ rows and columns at a cost $O(d)$ in
+log determinant, with no factor $\log n$. Each added row is
+chosen together with its corresponding column.
 
-Fix $15/29<\theta<1$, and put $P=n^\theta$, $Q=n/P$.
-For fixed $a,b\in\{0,1\}$ and either choice of side, there are primes
-$p\equiv q\equiv1\pmod3$ with $p\asymp P$, $q\asymp Q$ such that
-$$
- (p+a)(q+b)=n+O(P)
-$$
-on the chosen side, for every sufficiently large $n$.
-
-Our only prime distribution input is
-[Koukoulopoulos, Theorem 1.3](https://arxiv.org/pdf/1405.6592#page=3).
-With the modulus bound there fixed at three, its consequence is
-as follows. For fixed sufficiently small $\eta>0$ and $A>0$, if
-$2\le h\le x$ and $9x^{1/15+\eta}\le h$, then all but
-$O_{\eta,A}(x/(\log x)^A)$ integers $u\in[1,x]$ satisfy
-$$
- \sum_{\substack{u<p\le u+h\\p\equiv1\bmod3}}\log p
- \ \ge c_\eta h
-$$
-for a positive $c_\eta$. Indeed the exceptional pairs of a modulus
-and an integer in that theorem include the exceptional starts at
-modulus three. In particular $[Q,2Q]$ contains $\gg Q/\log Q$
-primes $q\equiv1\bmod3$. Apply the same result with
-$x=\lfloor2Q\rfloor$ and $h=\lfloor Q/2\rfloor$, taking any
-nonexceptional integer start between $Q$ and $3Q/2$.
-
-For each of these $q$ define
-$$
- t_q=\frac n{q+b}-a,\qquad u_q=\lfloor t_q\rfloor,\qquad
- H=\left\lfloor\frac{P}{100Q}\right\rfloor.
-$$
-We have $H\asymp P^{2-1/\theta}$ and $2-1/\theta>1/15$.
-Choose $\eta>0$ smaller than this excess. Then $x=\lceil2P\rceil$,
-$h=H$ satisfy the hypotheses for large $n$. The values of $t_q$
-are separated by at least
-$n/(2Q+1)^2\ge P/(9Q)$. Thus the integer intervals
-$[u_q-2H,u_q+2H]$ are disjoint and lie in $[1,x]$.
-
-For approximation from below seek $p\equiv1\bmod3$ in
-$(u_q-2H,u_q]$. Failure makes every integer starting point from
-$u_q-2H$ through $u_q-H$ exceptional at length $H$.
-For approximation from above seek $p\equiv1\bmod3$ in
-$(u_q,u_q+2H]$. Failure likewise makes every integer start from
-$u_q$ through $u_q+H$ exceptional. If every $q$ failed, there
-would be $\gg HQ/\log Q\gg P/\log P$ distinct exceptions,
-contradicting the bound with $A=3$. For a successful $q$ the sign
-is correct by the floor convention and the error in the product
-is at most $(2H+1)(2Q+1)=O(P)$. This proves the approximation.
-
-## 2. Bordering an arbitrary ternary weighing matrix
+## 1. A correlated border for any ternary weighing matrix
 
 Suppose $W$ has order $N$, entries in $\{0\}\cup\mu_3$, and
 $WW^*=sI$ with $s>0$. For $0\le d\le N$ one has
@@ -122,36 +76,24 @@ Some ternary outcome therefore has absolute determinant at least
 the modulus of the original expectation. Since $|\det W|=s^{N/2}$,
 (3) proves (2).
 
-## 3. Applying the two estimates
+## 2. Using an exact core
 
-For a prime $p\equiv1\bmod3$ take a character $\chi$ of order three
-on $\mathbb F_p^\times$ and set $\chi(0)=0$. The matrix
-$(\chi(x-y))_{x,y\in\mathbb F_p}$ bordered by ones with a zero
-corner is a weighing matrix of order $p+1$ and weight $p$.
-Indeed finite rows sum to zero before bordering and the inner
-product of distinct finite rows is $-1$, since the ratio
-$(x-z)/(y-z)$ runs through $\mathbb F_p\setminus\{1\}$
-for $z\ne y$. Tensor the two matrices from Section 1 with $a=b=1$,
-approximating from below. This gives
+Take the largest order $N\le n$ with a ternary Hadamard matrix.
+The [spacing bound](inflation.md) gives
 $$
- N=(p+1)(q+1)\le n,\quad s=pq,\quad
- d=n-N=O(P),\quad n-s=O(P).
+ d=n-N\le\exp\left(O\left(\frac{\log n}{\log\log n}\right)\right)=n^{o(1)}.
 $$
-In particular $d\le N$ for large $n$. From (2),
+In particular $d\le N$ for large $n$. Apply (2) with $s=N$ to get
 $$
  \frac{D_3(n)}{n^{n/2}}
- \ge \left(\frac{s}{n}\right)^{N/2}
- \left(\frac{N-d+1}{\sqrt{8sn}}\right)^d
- \ge \exp(-O(P)).
+ \ge \left(\frac{N}{n}\right)^{N/2}
+ \left(\frac{N-d+1}{\sqrt{8Nn}}\right)^d
+ \ge \exp(-O(d)).
 $$
-The first factor uses $s/n=1-O(P/n)$ and the base of the second
-is bounded below by a positive constant. Take
-$\theta=15/29+\epsilon$ for small $\epsilon>0$. This proves
-(1) after increasing the constant for finitely many orders.
-Positivity at every order follows, for example, from multilinearity
-by filling the off-diagonal zeros of the identity as above.
-
-A [different use of the same order approximation](flat.md) gives
-uniform control of every singular value at every sufficiently large
-order. An alternative [construction on edges](edges.md) gives (1) and
-stronger singular-value control on a single matrix.
+The first factor uses $\log(n/N)\le d/N$. The base of the
+second factor tends to $1/\sqrt8$. This proves (1).
+For comparison, keeping the core intact costs a nonvanishing
+fraction already at fixed positive $d$ by the
+[Schur complement bound](fixed-core.md). The
+[affine plane constructions](README.md) rebuild the core to
+make that loss tend to zero along particular obstructed orders.

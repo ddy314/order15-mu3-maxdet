@@ -26,6 +26,20 @@ With the [odd prime power construction](permutations.md) this
 covers every prime power $q$. The case $q=6$, giving order 85,
 remains open in these notes.
 
+**How many optimal matrices?** At 145 one [explicit family](count.md)
+gives exactly
+
+$$
+333\,380\,745\,157\,439\,989\,481\,472\,000
+$$
+
+classes even under signed row and column permutations and
+transposition. In general for $q=2^e\ge8$ the [recognition
+theorem](recognition.md) recovers the plane and the hyperplane
+systems from the unlabelled design. The logarithm of the number
+of classes is at least $(1/4-o(1))v\log v$ along this sequence.
+The proof distinguishes rows from columns by four-term binary sums.
+
 ## Building the rows
 
 **A common basis at 85.** In every full design there are

@@ -290,3 +290,8 @@ rows in Section 4 are $(1,1,\epsilon,-\epsilon,\eta)$.
 They give the border from order 20. Equation (4) now has 145
 rows and Gram $36I+28J$. This instance and the general proof
 require no enumeration.
+
+The orderings inside the directions and the assignment of the
+border rows can vary independently. The [recognition theorem](recognition.md)
+recovers these data up to isomorphism, allowing an [exact count
+for a family at 145](count.md).

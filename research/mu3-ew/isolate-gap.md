@@ -233,7 +233,12 @@ Thus every edge has an end in a class of size divisible by three.
 Writing $T=XRX^*$ with the class indicator
 matrix $X$ and quotient matrix $R$ shows that $(RX^*X)^2=0$
 modulo $1-\omega$. The resulting nilpotence of $T$ contradicts
-$\det((n/3)I+T)\not\equiv-1\bmod3$. This excludes the boundary.
+$\det((n/3)I+T)\not\equiv-1\bmod3$. Indeed nilpotence would give
+$(n/3)^n\equiv-1\bmod3$, whereas the determinant is the norm
+of $\det H/(1-\omega)^n$. This quotient is an Eisenstein integer
+since $3^n$ divides $|\det H|^2$ and $1-\omega$ is the only prime
+above three up to associates. An Eisenstein norm is a square
+modulo three. This excludes the boundary.
 
 ## 4. The interior ratios and the typical components of $S$
 

@@ -120,16 +120,17 @@ eigenspace.
 | Hypotheses | Energy lower bound | Proof |
 |---|---|---|
 | Mixed, $3\mid n$, no $BH(n,3)$ | $15n/2-9\sqrt n-3$ | [A basis of short relations](degree-bound.md) |
-| Pure, $n\equiv15\pmod{18}$ | $6n-18\sqrt{2n}$ | [Comparing two edges](pure-degree.md) |
+| Pure, $3\mid n$, $n$ odd and not a norm from $\mathbb Q(\omega)$ | $6n-18\sqrt{2n}$ | [Comparing two edges](pure-degree.md) |
 
-Consequently, at $n\equiv15\pmod{18}$, without any design existence
-assumption,
+Consequently, at every odd multiple of three that is not an
+Eisenstein norm, without any design existence assumption,
 
 $$ \log\frac{D_3(n)}{n^{n/2}}\le-\frac{3}{n}+O(n^{-3/2}). $$
 
-Indeed at these orders some prime congruent to two modulo three
-has odd valuation in $n^n$, ruling out $BH(n,3)$ by the norm argument
-in [§1 of the paper](../../paper/paper.tex). Both bounds imply
+Indeed a ternary Hadamard matrix at odd order would make $n^n$,
+and hence $n$, a norm. This includes the obstruction
+at $n\equiv15\bmod18$ in [§1 of the paper](../../paper/paper.tex)
+and also allows arbitrarily many factors of three. Both bounds imply
 $Q\ge6n-18\sqrt{2n}$, and substitution in the determinant envelope
 as in [§4 of the mixed proof](degree-bound.md) gives the assertion.
 The corresponding bound in §4 of the paper is $-3/(2n)+O(n^{-3/2})$

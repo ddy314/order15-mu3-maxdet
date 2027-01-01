@@ -1,68 +1,70 @@
-# Barba equality with prescribed symmetries
+# Barba equality from partial designs and root lattices
 
-[Problem 5](https://arxiv.org/pdf/2610.27175v3#page=11) asks whether an
-odd order with square $2n-1$ always admits equality. At two orders singled
-out in the survey, the following tests rule out specific symmetries of the
-associated designs. Neither test decides unrestricted existence.
+[Problem 5 of Egan et al.](https://arxiv.org/pdf/2610.27175v3#page=11)
+asks whether the real Barba bound is attained whenever $2v-1$ is a
+square. Write $\sqrt{2v-1}=2q+1$. The following results apply to
+all integers $q\ge2$, without a symmetry assumption.
 
-Run `python research/barba/orbits.py` from the repository root with standard
-Python 3. The experiment is separate from the order-15 verification suite.
+**Completion.** Take $k$-subsets of a labeled $v$-set with every two
+meeting in exactly $\lambda$ points. Any $v-7$ such subsets extend to
+a symmetric design. The guarantee is sharp in the family. The
+[completion proof](completion.md) also gives an exact test with eight
+missing blocks, and counts the completions with at most seven missing
+at order 85.
 
-## Reduction
+| Order $v$ | $k$ | $\lambda$ | $d=k-\lambda$ | Enough blocks | Number of completions at that threshold |
+|---:|---:|---:|---:|---:|---|
+| 85 | 36 | 15 | 21 | 78 | One or two, decided by rank modulo three |
+| 145 | 64 | 28 | 36 | 138 | One per admissible extension of the given residues |
+
+**Construction.** In the zero-sum space modulo $d$, start with a
+self-dual subgroup on which the quadratic form $\sum x_i^2/2$
+vanishes. All blocks whose centered residues lie in this subgroup
+already have the right intersections. Alternatively [recover the
+whole simplex from the roots](roots.md) of the associated lattice.
+This uses a connected spanning set of roots and one residue check.
+At 145 the ordinary simplex scaled by six shows why the residue matters.
+
+These are written proofs. They do not supply the 78 or 138 blocks,
+or decide equality at either open order.
+
+## From signs to designs
 
 By [Browne et al., Theorem 12](https://arxiv.org/pdf/2104.06756#page=10),
-a real sign matrix $X$ attaining Barba's bound can be normalized to have
-$XX^T=X^TX=(n-1)I+J$. Apply the theorem to both orientations, since
-signing rows preserves the column Gram and conversely. Thus $XJ=JX$
-and, up to a global sign, every line sum is $s=\sqrt{2n-1}$.
-The binary matrix $A=(J-X)/2$ has line sums $k=(n-s)/2$ and distinct
-rows meet in $\lambda=k-(n-1)/4$ positions. The converse follows by
-expanding the Gram. The parameters $(n,k,\lambda)$ are $(85,36,15)$
-and $(145,64,28)$.
-
-Take $n=5p$ and suppose the design admits an automorphism of order $p$.
-Its permutations on rows and columns are conjugate as linear maps via
-the invertible $X$. If $f$ rows are fixed, restriction to those rows
-and one moving column orbit gives $p$ identical sign columns. Hence
-$pf\leq\|X\|_2^2=2n-1<p^2$. Since $p$ divides $f$, both actions are free.
-
-In cyclic coordinates each of the 25 blocks is circulant. Let $Q$ give
-the number of ones per row in each block. Restricting $AA^T$ to the
-orthonormal basis of normalized orbit indicators gives
+an equality matrix $X$ can be normalized to have
+$XX^T=X^TX=(v-1)I+J$. Row operations of this kind preserve the
+column Gram and conversely. Thus $X$ commutes with $J$ and, after
+a global sign, every line sum is $2q+1$. For $A=(J-X)/2$ this gives
 
 $$
-Q\mathbf 1=k\mathbf 1,\qquad QQ^T=(k-\lambda)I_5+p\lambda J_5.
+v=2q^2+2q+1,\qquad k=q^2,\qquad
+\lambda=q(q-1)/2,\qquad d=q(q+1)/2,
 $$
 
-## Two exact tests
+$$
+A^TA=AA^T=dI+\lambda J,\qquad
+A\mathbf1=A^T\mathbf1=k\mathbf1.
+$$
 
-* **85, order-17 action.** The only sorted row types are $(4,7,7,9,9)$
-  and $(5,5,8,9,9)$. No two rows, allowing all relative permutations,
-  have dot product $255$. This excludes any such action.
-* **145, order-29 action with a multiplier of order 7.** Assume an
-  additional symmetry of order 7 conjugates the cyclic generator to its
-  $a$-th power, where $a$ has order 7 modulo 29. It fixes all five orbits
-  on each side setwise. On each orbit it acts as $x\mapsto ax+b$,
-  so choosing its fixed point as origin makes it multiplication by $a$.
-  Every block support is a union of the singleton zero and four
-  seven-element orbits, with each orbit optional. Of five possible
-  quotient row types only $(8,14,14,14,14)$ survives. The weight-8
-  positions must be distinct across rows by the dot product equation.
+Conversely, $v$ incidence columns of weight $k$ meeting pairwise
+in $\lambda$ positions have the indicated column Gram.
+For $X=J-2A$ this gives $X^TX=(v-1)I+J$ and therefore equality.
 
-For the latter test, a row of five supports $(S_j)$ passes if
-$\sum_j|S_j\cap(S_j+t)|=28$ for all nonzero shifts. For two rows use
-$\sum_j|S_j\cap(T_j+t)|=28$ even at zero. It suffices to check one shift
-per multiplier orbit. Of $4\cdot6^4$ rows with the small support first,
-1,296 pass. For the first row only, scale all coordinates to fix its
-nonzero small orbit and sort the other four supports by permuting column
-orbits. This leaves 30 choices. Across them there are 218 compatible
-second rows and **zero compatible triples**. Thus this symmetry cannot
-give the five rows required. The same group of order 203 was studied in
-1988 ([R. Gjergji's bibliography, p. 2](https://kms-ks.org/wp-content/uploads/2019/03/r.pdf#page=2)).
-We make no priority claim.
+## A consequence at 85
 
-The next useful test at 145 is to retain the 29-cycles alone. For
-example, $Q=14J_5-6I_5$ passes the quotient equations. Lifting it to
-supports without the multiplier requires a substantially larger
-correlation search. At 85 a smaller symmetry or an entirely different
-construction is needed.
+The subgroup viewpoint also explains why an order-17 automorphism
+is impossible. Suppose it acts on the design. On points and blocks
+the permutations are similar via $X$. If $f$ points are fixed,
+the restriction of $X$ to them and one moving block orbit consists
+of 17 identical columns. It has squared operator norm $17f\le169$.
+As $17\mid f$, there are five free point orbits.
+
+The centered blocks span a self-dual subspace of the zero-sum space
+over $\mathbb F_3$ by [Section 2 of the proof](completion.md).
+This subspace is invariant. Averaging the 17 powers of the permutation
+is a self-adjoint projection, so its fixed part is self-dual in the
+fixed space. Indeed a fixed vector pairs with every vector just as
+it pairs with its average. The fixed space is the zero-sum space
+on five orbit values with dot product multiplied by 17. Its
+determinant is $17^4\cdot5$, a nonsquare modulo three. A split
+four-dimensional form has square determinant, a contradiction.

@@ -91,6 +91,30 @@ the loop. This recovers the entire paired normal form without assuming
 it exists at the order in question. The [constants](mixed-constants.md)
 are conservative. The other results below do not need this threshold.
 
+## Which pure matrices could improve on the paired construction?
+
+For sufficiently large $n\equiv15\bmod18$, suppose $H$ is pure
+and **neither** support has an isolate. Then the
+[comparison theorem](challengers.md) gives
+$$
+ |\det H|\ge B_*
+ \quad\Longleftrightarrow\quad Q\le Q_*
+ \quad\Longleftrightarrow\quad Q\le Q_*-24.
+$$
+Whenever these hold, $|\det H|>B_*$ strictly. On both sides the
+only components are pairs, triangles and hexagons. Without
+hexagons one must solve precisely the [factorization problem
+above](triangle-factors.md). Otherwise there are at least
+$(n-6)/27$ hexagons on each side.
+
+In either case at least one of $n-6,n+6$ must be an Eisenstein norm.
+Thus on infinite progressions the only possible improvements on
+the paired benchmark must be pure and have isolates. This is a
+comparison with a number, independent of existence of a paired
+construction. The proof uses polynomial expressions in both Gram
+matrices to separate the components that have to carry each
+eigenspace.
+
 ## Bounds at all orders under the indicated hypotheses
 
 | Hypotheses | Energy lower bound | Proof |

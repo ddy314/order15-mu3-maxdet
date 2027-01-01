@@ -12,21 +12,27 @@ $$
 Hadamard bound is impossible, let $\Delta_n=1-D_3(n)/n^{n/2}$.
 Then
 $$
- \limsup_{\substack{n\to\infty\\BH(n,3)\ \mathrm{absent}}}
- \frac{-\log\Delta_n}{\log n}=1 .
+ 0<\liminf_{\substack{n\to\infty\\BH(n,3)\ \mathrm{absent}}}
+ n\Delta_n<\infty .
 $$
 This remains true on restricting to odd multiples of three.
-The [optimal power theorem](optimal-power.md) proves
-$\Delta_n=\Omega(1/n)$ at every obstructed order and constructs
-orders with $\Delta_n=n^{-1+o(1)}$ and least energy $n^{1+o(1)}$
-in every interval $[x,x+O_\eta(x^{1-\eta})]$ for $0<\eta<1/14$
-and large $x$, using the [odd order theorem](odd-orders.md).
-The proof changes
-basis in a direct sum of **two** exact orders. Only a small
-corner needs to be filled in after the change of basis.
+The [linear energy construction](linear-energy.md) proves
+$\min_H Q(H)=\Theta(n)$ and $\Delta_n=\Theta(1/n)$ at
+$n=27\cdot3^a+18$, $a\ge1$. A projection argument gives the
+lower bounds at every obstructed order. For the upper bounds,
+apply a three-point Fourier change of basis to a direct sum of
+Hadamard and weighing matrices. Only a corner of order 18 needs
+to be replaced.
 
-Three distinctions matter for this conclusion.
+Here is how the results depend on the choice of orders.
 
+* **Intervals of orders.** The same linear energy bound holds
+  at some obstructed odd order in every interval
+  $[x,x+O(x/(\log x)^\kappa)]$ for some $\kappa>0$ and large $x$.
+  Using [two exact orders](optimal-power.md), we get
+  $\Delta_n=n^{-1+o(1)}$ and least energy $n^{1+o(1)}$
+  in the shorter intervals $[x,x+O_\eta(x^{1-\eta})]$ for
+  $0<\eta<1/14$, using the [odd order theorem](odd-orders.md).
 * **An exact enlargement theorem.** For every positive integer $m$
   there is a ternary Hadamard matrix of order $m108^e$ with
   $e=O(\log m/\log\log m)$ as $m$ grows. The
@@ -38,10 +44,8 @@ Three distinctions matter for this conclusion.
 * **The class of orders 15 and 51.** The construction below has
   determinant ratio tending to one, with deficit $O(n^{-1/2})$.
   Section 4 gives such orders with vanishing relative gaps.
-* **The two statements have different scope.** The direct sums
-  giving the optimal power have many factors of three in their
-  orders. They leave open both an $O(1/n)$ deficit and the optimal
-  power within $15\bmod18$.
+  Both direct sum constructions use orders divisible by nine.
+  The optimal rate within $15\bmod18$ remains open.
 
 **Theorem.** Take $q=2^{2r+1}$ for any integer $r\ge0$ and
 $n=3(q^2+1)$. Then $n\equiv15\bmod18$, no $BH(n,3)$ exists,

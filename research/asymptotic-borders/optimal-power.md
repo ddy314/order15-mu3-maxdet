@@ -1,4 +1,4 @@
-# The optimal power of the deficit at obstructed orders
+# Near-linear energy in shorter intervals of obstructed orders
 
 Let $D_3(n)$ be the maximum determinant modulus over matrices
 with entries in $\mu_3=\{1,\omega,\omega^2\}$, $\omega=e^{2\pi i/3}$.
@@ -28,7 +28,9 @@ The same limsup holds on restricting further to odd multiples of
 three. The constructed orders here have many factors of three.
 There is no conclusion of this strength yet for $15\bmod18$.
 The factor $\exp(C\log n/\log\log n)$ is unbounded. The theorem
-does not give a linear upper bound for the energy.
+gives a near-linear upper bound for the energy in short intervals.
+The [weighing matrix construction](linear-energy.md) gives a
+linear bound in longer intervals.
 
 ## 1. Use two exact orders at once
 

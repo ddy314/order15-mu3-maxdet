@@ -17,6 +17,21 @@ first pick 36 orthogonal rows of length 84 with column sums six,
 then find 42 orthogonal sign vectors in a prescribed subspace.
 At 145 the two counts are 64 and 74.
 
+**A forced Hadamard matrix.** For even $q$, first specify all
+blocks avoiding a point using a rectangular design and a square
+matrix. The [corner theorem](corner.md) recovers the remaining
+$q^2\times q^2$ sign corner by a matrix product. Its entries are
+signs exactly when a divisibility test passes, and the Gram
+identities then make it a regular Hadamard matrix. The reverse
+construction leaves an isometry in dimension $2q$.
+
+[Four short words](corner-examples.md) give 49 initial blocks
+at 85 and 81 at 145. At 85 evaluation at four origins explains
+why the printed input cannot extend. At 145 the rows for a
+completion have a prescribed pattern on 20 four-entry cells.
+It suffices to construct 57 of these rows satisfying linear
+conditions using moduli 20 and 4.
+
 **Projective planes.** For prime powers $q$ a
 [projective plane and a weighing matrix](plane.md) give
 $q^2+q+1$ blocks. The possible new blocks correspond exactly

@@ -18,13 +18,15 @@ The upper bound is due to
 [Munemasa and Núñez Ponasso](https://arxiv.org/pdf/2611.27591).
 Our [construction with four groups](four-block-limit.md) gives
 $|\det H|^2=(1029/256)(n-2)^n$ for every $n=12q^2+2$ with $q$
-a sufficiently large power of three. The proof constructs a
+a power of three at least 27. The proof constructs a
 singular matrix of order twelve with two prescribed ternary
 null vectors. Expressing it as a sum of ternary Hadamard
 matrices lets us enlarge it while preserving exactly the
 six distinguished directions. Two rows and columns complete
-the construction. This proves an upper limit over the residue
-class, leaving convergence along all its orders open.
+the construction. The [two-plane construction](four-dense.md)
+reaches the same constant along orders with consecutive ratios
+tending to one. Convergence along all orders in the class remains
+open.
 
 **Sharp rate at obstructed multiples of three.** Among orders $n$ for which equality in the
 Hadamard bound is impossible, let $\Delta_n=1-D_3(n)/n^{n/2}$.

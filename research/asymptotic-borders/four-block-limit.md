@@ -9,8 +9,8 @@ $$
  \limsup_{\substack{n\to\infty\\ n\equiv2\bmod3}}
  \frac{D_3(n)}{n^{n/2}}=\frac{\sqrt{1029}}{16e}.                \tag{1}
 $$
-More precisely, at every order $n=12q^2+2$ with $q$ a sufficiently
-large power of three, there is a ternary matrix $H$ with
+More precisely, at every order $n=12q^2+2$ with $q$ a power of
+three with $q\ge27$, there is a ternary matrix $H$ with
 $$
  |\det H|^2=\frac{1029}{256}(n-2)^n .                           \tag{2}
 $$
@@ -23,7 +23,9 @@ Their four-block formula has squared ratio
 $1029/(256e^2)+O(1/n)$ to the Hadamard bound. We prove (2).
 Dividing by $n^n$ and using $(1-2/n)^n=e^{-2}(1+O(1/n))$
 then proves both assertions. This does not give a limit over all
-orders in the residue class.
+orders in the residue class. The [dense construction](four-dense.md)
+gives an explicit decomposition for $q\ge27$ and reaches the same
+upper limit along orders with vanishing relative gaps.
 
 ## 1. What to build before adding two rows and columns
 
@@ -85,8 +87,8 @@ vectors $u_\pm(i,x)=\omega^{\pm x}$.
 ## 3. Writing a prescribed matrix as a sum
 
 A ternary Hadamard matrix of order $b$ is a ternary matrix
-$A$ with $AA^*=bI$. We use the following fact independently
-of the special choice of $L$.
+$A$ with $AA^*=bI$. We use the following general fact, related to the
+[sum representation for matrices divisible by the ramified prime](criterion.md).
 
 **Lemma.** Suppose such an $A$ exists, $b>1$. A ternary
 matrix $T$ of order $b$ is a sum of ternary Hadamard matrices

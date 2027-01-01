@@ -206,7 +206,11 @@ classes are distinct. On all but $o(n)$ positive oriented edges
 $jl$ of $S$ consider the seven successive values
 $H_{ij}\psi_{jl}$ at even positions and $H_{il}$ at odd positions,
 using the current vertex as $i$ and numbering from zero. They
-are constant by (1), applied in alternating orientations. On all
+are constant by (1). For an even-to-odd step use the row edge
+oriented from the odd vertex to the even one and the column edge
+$jl$. For the odd-to-even step use the row edge from the even
+vertex to the odd one and the reversed column edge $lj$, using
+$\psi_{lj}=\overline{\psi_{jl}}$. On all
 but $o(n)$ negative oriented edges the sequence has no equality at
 distance one or two, hence repeats with period three. In either
 case its endpoints coincide. By the
@@ -243,7 +247,9 @@ fraction of mixed vertices in $T$.
 If it tends to zero, $T$ satisfies the analogue of (2), with both
 signs represented by order $u$ unmixed vertices. By (3) the degrees
 on these two sets are uniformly $(A+o(1))x,(B+o(1))x$. Thus the
-argument of Section 2 applies verbatim in reverse. Every mixed
+argument of Section 2 applies in reverse. Keep the same $x=n/v$
+throughout, since $ux\asymp vx=n$ suffices for the averaging and
+the degrees on the two unmixed sets already fix $A,B$. Every mixed
 vertex of $S$ has both sign degrees comparable to $x$, so the
 count follows from (2).
 

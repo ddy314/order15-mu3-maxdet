@@ -149,7 +149,7 @@ $t_0\log(r_-/r_+)\le108t_0/r_+<13/n^2$.
 
 Finally, if $D>3n/2$, then $Q>27n/4$. The
 [moment inequality](third-moment.md) with
-$\operatorname{tr}(HH^*-nI)^3\le(2Q)^{3/2}$ gives, for nonsingular $H$,
+$\operatorname{tr}((HH^*-nI)^3)\le(2Q)^{3/2}$ gives, for nonsingular $H$,
 
 $$
  -\log(|\det H|^2/n^n)\ge

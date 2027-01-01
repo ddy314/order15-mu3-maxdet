@@ -27,6 +27,10 @@ $O(\sqrt{\Delta})$ of $Y$ in Frobenius norm. For exact ternary
 Hadamard matrices at distance exactly $n$, *only* the first two
 cases occur, with no errors. The third case really occurs for
 near-optimal determinants, even with $X$ exactly Hadamard and $t=n$.
+If both matrices are exactly Hadamard, a
+[separate argument](second-distance.md) recovers complete rectangles
+throughout $n\le t<4n/3$ and determines the next distance for
+powers of three.
 
 Here a rectangular change on $I\times J$ means the entries of $X$
 there are $\alpha_i\beta_j$ and the entries of $Y$ are

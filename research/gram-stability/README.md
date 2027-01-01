@@ -26,7 +26,34 @@ $O(\Delta)$ exceptional entries or the difference has operator norm
 $O((n\Delta)^{1/4})$. An explicit example with the entire diagonal
 changed shows why this last alternative is essential.
 
-A rectangle inequality strengthens this for the paired examples below.
+The [linear error bound](repair.md) recovers a union of complete
+rank-one rectangles with disjoint row and column sets up to
+$O_\epsilon(E/n)$ errors throughout $t\le(4/3-\epsilon)n$ when
+$E=o(n^2)$. A two-row example shows that this error scale is sharp
+even for the support. The number of rectangles may grow.
+
+For two **exact** ternary Hadamard matrices, the
+[inverse theorem below distance four thirds of the order](second-distance.md)
+forces every change to lie in a union of complete rank-one
+rectangles of equal area, with disjoint row sets and disjoint
+column sets. A test on their row sums suffices to construct the
+trade. Every distance above $n$ exceeds $n+\sqrt n/2$.
+When $n$ has no prime divisor congruent to one modulo three, the gap
+extends up to $4n/3$. In particular the first two positive distances
+at every order $3^r$ with $r\ge1$ are exactly $n$ and $4n/3$.
+
+The [construction from the compressed equation](exact-lift.md)
+shows how strongly this depends on the order. For every $p=9^r$,
+$r\ge1$, there are two exact ternary Hadamard matrices at distance
+$$
+ t=n\frac{p(p+3)}{p^2+3/4}>n.
+$$
+Thus $t/n$ approaches one from above. We prescribe a small matrix
+of block averages first, complete it on the other Fourier modes,
+then remove zeros and signs while preserving those averages. The
+result is an existence proof with very large auxiliary dimensions.
+
+A separate rectangle inequality applies to the paired examples below.
 Allowing for one neutral change at the exceptional corner, let $t$ be
 the distance to the nearer version. The energy increases by at least
 $3t(n-t-8)$. At $n\ge51$, every matrix with $0<t\le n-10$ has strictly
